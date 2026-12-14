@@ -1,0 +1,21 @@
+socials
+Copyright 2026 ArjunMal1311 (https://github.com/ArjunMal1311/socials-oss)
+
+This product includes software developed by ArjunMal1311.
+If you use, fork or build on socials, keep this NOTICE file and credit
+ArjunMal1311 in your own NOTICE, documentation or credits, as section 4(d)
+of the Apache License 2.0 requires.
+
+This product bundles directing-stickman-videos by doorlessai
+(https://github.com/doorlessai/stickman-video-director), MIT licence, in
+.claude/skills/directing-stickman-videos (see the LICENSE file there). Each
+music and sound file in its audio library keeps its own licence and credit.
+
+The video skills in .claude/skills bundle these fonts, each under the SIL Open
+Font License 1.1 (the OFL-*.txt file next to each font): Inter, Archivo, Anton,
+Great Vibes, Instrument Serif and Playfair Display.
+
+duo-explainer downloads gameplay footage at run time from "Orbital - No
+Copyright Gameplay" (free to use, monetization allowed); it is not bundled.
+Credit them in your caption and never re-upload the gameplay on its own.
+Its two cartoon characters were generated with FLUX.1-schnell.

@@ -1,0 +1,60 @@
+"""Checks every skill under .claude/skills without its video dependencies:
+the SKILL.md front matter, that each Python script compiles, and that every
+bundled font ships with its licence."""
+
+import py_compile
+import re
+from pathlib import Path
+
+import pytest
+
+SKILLS = Path(__file__).resolve().parents[1] / ".claude" / "skills"
+VENDORED = {"directing-stickman-videos"}  # third-party, checked upstream
+SKIP_DIRS = {"node_modules", ".venv", "__pycache__", "output"}
+
+skill_dirs = sorted(p for p in SKILLS.iterdir() if p.is_dir())
+own_skills = [p for p in skill_dirs if p.name not in VENDORED]
+
+
+def _front_matter(text: str) -> dict:
+    m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    assert m, "SKILL.md must start with --- front matter ---"
+    out = {}
+    for line in m.group(1).splitlines():
+        if ":" in line and not line.startswith(" "):
+            k, v = line.split(":", 1)
+            out[k.strip()] = v.strip()
+    return out
+
+
+def _files(skill: Path, pattern: str):
+    for f in skill.rglob(pattern):
+        if not SKIP_DIRS.intersection(f.relative_to(skill).parts):
+            yield f
+
+
+@pytest.mark.parametrize("skill", skill_dirs, ids=lambda p: p.name)
+def test_skill_md_names_its_folder(skill):
+    fm = _front_matter((skill / "SKILL.md").read_text())
+    assert fm.get("name") == skill.name
+    assert len(fm.get("description", "")) > 40
+
+
+@pytest.mark.parametrize("skill", own_skills, ids=lambda p: p.name)
+def test_python_scripts_compile(skill, tmp_path):
+    for f in _files(skill, "*.py"):
+        py_compile.compile(str(f), cfile=str(tmp_path / "x.pyc"), doraise=True)
+
+
+@pytest.mark.parametrize("skill", own_skills, ids=lambda p: p.name)
+def test_every_font_ships_its_licence(skill):
+    for font in _files(skill, "*.[ot]tf"):
+        family = font.stem.split("-")[0]
+        assert (font.parent / f"OFL-{family}.txt").exists(), f"{font.name} has no OFL-{family}.txt"
+
+
+@pytest.mark.parametrize("skill", own_skills, ids=lambda p: p.name)
+def test_scripts_named_in_skill_md_exist(skill):
+    text = (skill / "SKILL.md").read_text()
+    for rel in set(re.findall(r"\bscripts/[\w./-]+\.(?:py|sh)\b", text)):
+        assert (skill / rel).exists(), f"SKILL.md names {rel}, which is missing"

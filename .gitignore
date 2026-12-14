@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+
+# Env & secrets
+.env
+*.session
+
+# Runtime output
+tmp/
+data/
+reports/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Your own profiles stay local; only the example is shared
+profiles/*.yaml
+!profiles/example.yaml
+
+# The stickman-video skill's own setup (its scripts/setup.sh): Node packages and Python environment
+.claude/skills/directing-stickman-videos/node_modules/
+.claude/skills/stickman-video/.venv/

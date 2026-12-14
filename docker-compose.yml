@@ -1,0 +1,31 @@
+# `docker compose run --rm app demo` keeps its data in ./data/socials.db (SQLite), no database server.
+# Postgres is optional: `docker compose --profile postgres up -d db`, then set POSTGRES_DB in .env to
+# postgresql://socials:socials@localhost:5432/socials (or @db:5432 for the app container).
+services:
+  db:
+    profiles: ["postgres"]
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: socials
+      POSTGRES_PASSWORD: socials
+      POSTGRES_DB: socials
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U socials"]
+      interval: 3s
+      retries: 20
+
+  app:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/app/data
+      - ./profiles:/app/profiles
+
+volumes:
+  pgdata:

@@ -1,0 +1,12 @@
+socials
+Copyright 2026 ArjunMal1311 (https://github.com/ArjunMal1311/socials-oss)
+
+This product includes software developed by ArjunMal1311.
+If you use, fork or build on socials, keep this NOTICE file and credit
+ArjunMal1311 in your own NOTICE, documentation or credits, as section 4(d)
+of the Apache License 2.0 requires.
+
+This product bundles directing-stickman-videos by doorlessai
+(https://github.com/doorlessai/stickman-video-director), MIT licence, in
+.claude/skills/directing-stickman-videos (see the LICENSE file there). Each
+music and sound file in its audio library keeps its own licence and credit.

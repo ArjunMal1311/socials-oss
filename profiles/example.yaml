@@ -1,0 +1,41 @@
+# A profile: who you are, who you make reels for, and which accounts to learn from.
+# Check it:      socials profile check profiles/example.yaml   (names anything missing or vague)
+# Load it with:  socials profile apply profiles/example.yaml
+# The creator_context fields tell the idea step what to make: be concrete. If you already post, put your handle in
+# instagram_handle and run `socials instagram <slug> analyze` to see what your own reels are, then describe that.
+slug: example
+
+creator_context:
+  instagram_handle: your_handle          # your own account (used by `socials instagram <slug> analyze`)
+  identity:
+    niche: home cooking for busy people
+    content_goal: grow an audience that cooks along and buys the recipe book
+  offer:
+    what_they_make: 15-minute weeknight recipes filmed in a small apartment kitchen
+    unique_mechanism: every recipe is cooked and timed on camera, no cuts that hide steps
+  audience:
+    who: people who work full time and want home-cooked dinners without planning
+    pains:
+      - no time after work
+      - recipes that need ingredients nobody has
+  voice:
+    tone: friendly, direct, a bit funny
+    language: English
+  format_prefs:
+    face_on_camera: true
+    typical_length_seconds: 30
+  content_strategy:
+    core_topics:
+      - one-pan dinners
+      - meal prep in under an hour
+      - cheap pantry swaps
+
+settings:
+  reels_per_day: 1          # ideas are made up to reels_per_day x stock_days
+  stock_days: 7
+  min_reach_multiple: 2.0   # learn only from posts with at least 2x the account's usual reach
+
+# Instagram accounts in your niche to learn from (handles, with or without @).
+targets:
+  - example_cook_one
+  - example_cook_two

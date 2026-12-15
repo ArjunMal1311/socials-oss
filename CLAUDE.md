@@ -62,7 +62,9 @@ the reels are, then run `uv run socials profile check profiles/<slug>.yaml` and 
 
 - Anything that spends Apify credit beyond what was asked (a refresh with no `--dry-run`, topic scans).
   If the credit guard refuses, say so and stop; never bypass it.
-- Following, commenting or messaging anyone. Browser automation is not used anywhere in this project.
+- Following, commenting or messaging anyone. Browser automation is not used anywhere in this project, except the
+  `account-warmup` skill (Claude in Chrome, run by the user): it likes reels that fit the profile and only drafts
+  comments; each comment is posted only after the user's yes to that exact text.
 
 ## Code
 

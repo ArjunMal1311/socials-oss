@@ -58,7 +58,7 @@ Or with Docker only: `docker compose run --rm app demo`.
 
 ## Video skills: from script to video
 
-`.claude/skills/` holds 22 Claude Code skills that make the video. Open Claude Code (or any agent that reads
+`.claude/skills/` holds 23 Claude Code skills that make the video. Open Claude Code (or any agent that reads
 `SKILL.md` files) in this folder and ask for one by name: "cut the fillers out of take.mp4", "make a stickman video of
 idea <idea-id> for my-niche". Each one renders on your machine with free tools (ffmpeg, faster-whisper, HyperFrames),
 checks its own output and says `FAIL: <reason>` until it passes. Each has its own `requirements.txt` or `setup.sh`;
@@ -71,6 +71,7 @@ checks its own output and says `FAIL: <reason>` until it passes. Each has its ow
 | `stickman-video` | A socials script as a voiced, captioned whiteboard video; every stick figure is drawn one stroke at a time (about $2 of agent tokens a video). |
 | `duo-explainer` | A faceless Q&A reel: two cartoon characters ask and answer over gameplay, with real screenshots of the tool. |
 | `paper-story-film` | A voiceover as a documentary paper-collage film: public-domain cut-outs, torn-paper wipes, numbers counting up. |
+| `map-documentary` | A script and its voiceover as a true-story map documentary: tilted satellite flyovers on the real site, rings and pins, a route drawn on a printed atlas, giant numbers counting up. |
 
 **From your talking-head clip**
 

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" />
+<meta name="viewport" content="width=__W__, height=__H__" />
+<title>map documentary</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Serif"; src: url("fonts/InstrumentSerif-Italic.ttf") format("truetype"); font-style: italic; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter.ttf") format("truetype"); font-weight: 100 900; }
+body { margin: 0; background: #060606; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #060606; font-family: Inter, sans-serif; color: #F4F1EA; }
+#grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; mix-blend-mode: overlay; pointer-events: none; z-index: 40; }
+#vig { position: absolute; inset: 0; z-index: 41; pointer-events: none; background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 52%, rgba(0,0,0,.62) 100%); }
+.scene { position: absolute; inset: 0; opacity: 0; background: #060606; overflow: hidden; }
+.scene.light { background: #E8E0CC; color: #1D1A16; }
+
+/* the map: a flat image laid on a tilted plane, the camera moves the plane */
+.mapwrap { position: absolute; inset: 0; perspective: 1050px; perspective-origin: 50% __FOCUS__%; }
+.tilt { position: absolute; inset: 0; transform-origin: 50% __FOCUS__%; transform-style: preserve-3d; }
+.holder { position: absolute; inset: 0; transform-style: preserve-3d; }
+.cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform-style: preserve-3d; }
+.plane, .over { position: absolute; left: 0; top: 0; max-width: none; }
+.over { pointer-events: none; transform-style: preserve-3d; }
+.plane.sat { filter: contrast(1.08) saturate(.88) brightness(.9); }
+.plane.atlas { filter: grayscale(1) sepia(.55) contrast(1.12) brightness(1.04); mix-blend-mode: multiply; }
+.haze { position: absolute; left: 0; right: 0; top: 0; height: 48%; background: linear-gradient(180deg, #060606 0%, rgba(6,6,6,.88) 30%, rgba(6,6,6,0) 100%); }
+.dim { position: absolute; inset: 0; background: #000; }
+
+.rt { position: absolute; left: 0; top: 0; overflow: visible; }
+.rt path { fill: none; stroke: __AC__; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 6px rgba(0,0,0,.6)); }
+.ring { position: absolute; border-radius: 50%; border: 6px solid __AC__; background: rgba(255,255,255,.07); box-sizing: border-box; opacity: 0;
+  box-shadow: 0 0 0 2px rgba(0,0,0,.35), inset 0 0 40px rgba(0,0,0,.25); }
+.rl { position: absolute; transform: translate(-50%, -100%); padding: 6px 16px; background: __AC__; color: #fff; font-weight: 800; font-size: 30px;
+  letter-spacing: .12em; text-transform: uppercase; opacity: 0; white-space: nowrap; }
+.pin { position: absolute; width: 0; height: 0; }
+.pinx { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.pinx .pop { position: absolute; left: 0; top: 0; opacity: 0; }
+.pinx i { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 50%; background: __AC__; border: 5px solid #fff; box-sizing: border-box;
+  box-shadow: 0 0 0 10px rgba(255,255,255,.18); }
+.pinx b { position: absolute; left: 32px; top: -22px; white-space: nowrap; font-size: 34px; font-weight: 700; letter-spacing: .02em; color: #fff;
+  text-shadow: 0 2px 6px rgba(0,0,0,.9), 0 0 2px #000; }
+.light .pinx b { color: #1D1A16; text-shadow: 0 0 4px #E8E0CC; }
+.light .pinx i { border-color: #1D1A16; box-shadow: 0 0 0 10px rgba(0,0,0,.08); }
+
+/* text: kept inside the safe zone (nothing above y=250 or below y=1450) */
+.stampbox { position: absolute; left: 90px; top: 250px; display: flex; flex-direction: column; gap: 8px; opacity: 0; }
+.stampbox::before { content: ""; width: 64px; height: 4px; background: __AC__; margin-bottom: 10px; }
+.place { font-weight: 800; font-size: 34px; letter-spacing: .24em; text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+.date { font-weight: 500; font-size: 28px; letter-spacing: .2em; text-transform: uppercase; opacity: .78; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+.light .place, .light .date { text-shadow: none; }
+.numbox { position: absolute; inset: 0; }
+.big { position: absolute; left: 30px; right: 30px; top: 640px; text-align: center; font-weight: 800; font-size: 380px; line-height: 1; letter-spacing: -.045em;
+  white-space: nowrap; opacity: 0; text-shadow: 0 8px 40px rgba(0,0,0,.6); font-variant-numeric: tabular-nums; }
+.unit { position: absolute; left: 60px; right: 60px; top: 1040px; text-align: center; font-family: Serif; font-style: italic; font-size: 86px; line-height: 1; opacity: 0;
+  text-shadow: 0 4px 24px rgba(0,0,0,.7); }
+.cap { position: absolute; left: 90px; right: 90px; bottom: 470px; font-family: Serif; font-style: italic; font-size: 70px; line-height: 1.08; opacity: 0;
+  text-shadow: 0 3px 22px rgba(0,0,0,.85), 0 0 3px rgba(0,0,0,.6); }
+.light .cap { text-shadow: none; }
+.photo { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; filter: grayscale(.3) contrast(1.06) brightness(.92); }
+.credit { position: absolute; left: 90px; bottom: 420px; font-size: 22px; letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
+.kick { position: absolute; left: 90px; right: 90px; top: 700px; text-align: center; font-weight: 700; font-size: 30px; letter-spacing: .3em; text-transform: uppercase; opacity: 0; }
+.ttl { position: absolute; left: 70px; right: 70px; top: 780px; text-align: center; font-family: Serif; font-style: italic; font-size: 156px; line-height: .98; opacity: 0; }
+
+/* 3D blocks standing on the map (no opacity on them: it would flatten the box) */
+.blk { position: absolute; transform-style: preserve-3d; transform: scale3d(1, 1, .001); visibility: hidden; }
+.blk .f { position: absolute; left: 0; top: 0; display: block; background: #E9E6DF; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.blk .f.e { background: #B9B5AC; } .blk .f.n { background: #CFCBC2; } .blk .f.w { background: #DAD6CE; }
+.blk .f.tp.acc { background: __AC__; }
+.blk { --hc: transparent; }
+.blk .f.tp { box-shadow: inset 0 0 0 999px var(--hc); }
+.blk .f.s, .blk .f.n { background-image: linear-gradient(180deg, var(--hc) 0 13%, transparent 13%); }
+.blk .f.w { background-image: linear-gradient(90deg, var(--hc) 0 13%, transparent 13%); }
+.blk .f.e { background-image: linear-gradient(270deg, var(--hc) 0 13%, transparent 13%); }
+.rt.tr line { fill: none; stroke: rgba(255,255,255,.9); stroke-width: 4; stroke-linecap: round; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
+/* planes live on the map (moved by plain GSAP tweens, so every frame is exact) */
+.mvp, .swp { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+.mvp .rot, .swp .rot { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; transform-origin: 22px 22px; }
+.mvp svg, .swp svg { fill: #fff; filter: drop-shadow(0 2px 4px rgba(0,0,0,.7)); }
+.mvp svg { width: 56px; height: 56px; margin: -6px; }
+.swp svg { width: 30px; height: 30px; margin: 7px; }
+.bkl { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+.bkl b { position: absolute; left: 0; bottom: 14px; transform: translateX(-50%); white-space: nowrap; background: rgba(20,20,20,.88); color: #fff;
+  font-weight: 700; font-size: 30px; padding: 3px 14px 7px; border-radius: 5px; }
+.bkl.l b { transform: translateX(calc(-100% + 8px)); } .bkl.r b { transform: translateX(-8px); }
+
+/* caption chips (vox style) */
+.chips { position: absolute; left: 70px; right: 70px; bottom: 500px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.cl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-weight: 700; font-size: 58px; letter-spacing: -.015em; line-height: 1.12; }
+.cl span { opacity: 0; }
+.cl .ck { background: #F1ECE1; color: #141414; padding: 0 14px 6px; border-radius: 5px; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+.cl .ck.red { color: __AC__; }
+.cl .pl { color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.6); }
+.light .cl .pl { color: #1D1A16; text-shadow: none; }
+.light .cl .ck { background: #1D1A16; color: #F1ECE1; }
+.light .cl .ck.red { background: __AC__; color: #fff; }
+.cr { position: absolute; right: 40px; bottom: 440px; font-size: 18px; color: rgba(255,255,255,.62); letter-spacing: .02em; }
+.light .cr { color: rgba(0,0,0,.5); }
+.ts { position: absolute; left: 0; right: 0; pointer-events: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.ts.t { top: 0; height: 36%; -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent); }
+.ts.b { bottom: 0; height: 24%; -webkit-mask-image: linear-gradient(0deg, #000, transparent); mask-image: linear-gradient(0deg, #000, transparent); }
+
+/* vox look: clean, no grain, label chips, the number in a cream box */
+.vox #grain { display: none; }
+.vox #vig { background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 58%, rgba(0,0,0,.42) 100%); }
+.vox .haze { opacity: .6; }
+.vox .plane.sat { filter: contrast(1.06) saturate(.95) brightness(.94); }
+.vox .pinx i { left: -12px; top: -12px; width: 24px; height: 24px; background: #fff; border: 6px solid #141414; box-shadow: 0 0 0 6px rgba(255,255,255,.28); }
+.vox .pinx b { left: 0; top: -36px; transform: translate(-50%, -100%); background: rgba(20,20,20,.88); color: #fff; font-size: 32px; font-weight: 700;
+  padding: 3px 14px 7px; border-radius: 5px; text-shadow: none; letter-spacing: 0; }
+.vox .pinx.red b { background: __AC__; }
+.vox .light .pinx b { color: #fff; }
+.vox .numbox { inset: auto; left: 70px; top: 560px; background: #F1ECE1; padding: 6px 34px 22px; border-radius: 6px; opacity: 0;
+  box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+.vox .numbox .big, .vox .numbox .unit { position: static; opacity: 1; color: __AC__; text-align: left; text-shadow: none; font-family: Inter;
+  font-style: normal; font-weight: 800; letter-spacing: -.04em; line-height: .98; }
+.vox .numbox .big { font-size: 230px; }
+.vox .numbox .unit { font-size: 110px; margin-top: -6px; }
+
+/* landscape 1920x1080 */
+.landscape .stampbox { left: 80px; top: 64px; }
+.landscape .big { top: 300px; font-size: 300px; }
+.landscape .unit { top: 640px; font-size: 72px; }
+.landscape .cap { left: 80px; right: 80px; bottom: 90px; font-size: 60px; }
+.landscape .chips { left: 80px; right: 700px; bottom: 96px; gap: 10px; }
+.landscape .cl { font-size: 50px; gap: 10px; }
+.landscape .cr { right: 28px; bottom: 18px; font-size: 15px; }
+.landscape.vox .numbox { left: 80px; top: auto; bottom: 330px; }
+.landscape.vox .numbox .big { font-size: 190px; }
+.landscape.vox .numbox .unit { font-size: 96px; }
+.landscape.vox .pinx b { font-size: 30px; }
+.landscape .ttl { top: 360px; font-size: 140px; }
+.landscape .kick { top: 290px; }
+</style></head>
+<body>
+<div id="root" class="__ROOT__" data-composition-id="main" data-start="0" data-width="__W__" data-height="__H__" data-duration="__DUR__">
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .5 0"/></filter>
+  </defs></svg>
+  __SCENES__
+  <svg id="grain" viewBox="0 0 __W__ __H__"><rect width="__W__" height="__H__" filter="url(#gr)"/></svg>
+  <div id="vig"></div>
+</div>
+<script>const CUES = __CUES__; const DUR = __DUR__; const AC = "__AC__"; const FOCUS = __FOCUS__ / 100; const PERSP = 1050;</script>
+<script>__MOTION__</script>
+</body></html>

@@ -58,7 +58,7 @@ Or with Docker only: `docker compose run --rm app demo`.
 
 ## Video skills: from script to video
 
-`.claude/skills/` holds 23 Claude Code skills that make the video. Open Claude Code (or any agent that reads
+`.claude/skills/` holds 24 Claude Code skills that make the video. Open Claude Code (or any agent that reads
 `SKILL.md` files) in this folder and ask for one by name: "cut the fillers out of take.mp4", "make a stickman video of
 idea <idea-id> for my-niche". Each one renders on your machine with free tools (ffmpeg, faster-whisper, HyperFrames),
 checks its own output and says `FAIL: <reason>` until it passes. Each has its own `requirements.txt` or `setup.sh`;
@@ -95,6 +95,7 @@ checks its own output and says `FAIL: <reason>` until it passes. Each has its ow
 | `split-tool-edit` | A tool tutorial: you below, the tool's page on top, its lines highlighted as you say them. |
 | `sticky-note-edit` | Sticky notes slap on around you as each fact is said. |
 | `poster-collage` | You cut out in front of a new 1980s poster on every line. |
+| `overlay-fx` | Six effects drawn around you: a search bar that types, logos that land, a mind map, the real page behind your head, lyric captions, a wall of your videos. |
 | `grade-match` | Any clip graded to the look of a reference image or reel, with a `.cube` LUT you can reuse. |
 
 `write-script` and `agent-mode` are the skills socials itself uses (see "Agent mode" below).

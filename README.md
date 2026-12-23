@@ -93,13 +93,13 @@ Start from a script or a voiceover.
 <td width="25%" valign="top"><a href=".claude/skills/stickman-video"><img src="docs/previews/stickman-video.webp" width="190" alt="stickman-video example"></a><br><a href=".claude/skills/stickman-video"><b>stickman-video</b></a><br>A socials script as a voiced, captioned whiteboard video; every stick figure is drawn one stroke at a time. About $2 of agent tokens a video. <i>Full repo.</i></td>
 <td width="25%" valign="top"><a href=".claude/skills/duo-explainer"><img src="docs/previews/duo-explainer.webp" width="190" alt="duo-explainer example"></a><br><a href=".claude/skills/duo-explainer"><b>duo-explainer</b></a><br>A faceless Q&amp;A reel: two cartoon characters ask and answer over gameplay, with real screenshots of the tool.</td>
 <td width="25%" valign="top"><a href=".claude/skills/paper-story-film"><img src="docs/previews/paper-story-film.webp" width="190" alt="paper-story-film example"></a><br><a href=".claude/skills/paper-story-film"><b>paper-story-film</b></a><br>A voiceover as a documentary paper-collage film: public-domain cut-outs, torn-paper wipes, numbers counting up.</td>
+<td width="25%" valign="top"><a href=".claude/skills/map-timeline"><img src="docs/previews/map-timeline.webp" width="190" alt="map-timeline example"></a><br><a href=".claude/skills/map-timeline"><b>map-timeline</b></a><br>A map, your pictures and a list of dates as a history reel: the camera flies in, the shot becomes a taped photo, a timeline draws itself. Attach your own map, pictures and sound, or try it with the public-domain ones included.</td>
 </tr>
 </table>
 
 | Skill | What it does |
 |---|---|
 | [`map-documentary`](.claude/skills/map-documentary) | A script and its voiceover as a true-story map documentary: tilted satellite flyovers on the real site, rings and pins, a route drawn on a printed atlas, giant numbers counting up. |
-| [`map-timeline`](.claude/skills/map-timeline) | A map, your pictures and a list of dates as a history reel: the camera flies in, the shot becomes a taped photo, a timeline draws itself. Attach your own map, pictures and sound, or try it with the public-domain ones included. |
 
 ### From your talking clip
 

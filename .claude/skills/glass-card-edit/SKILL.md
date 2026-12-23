@@ -12,7 +12,7 @@ Input: one raw talking-head clip (any size; centre-cropped to 9:16). Best at 8-1
 cd <this skill folder>
 python3 -m venv .venv && .venv/bin/pip install --no-cache-dir -r requirements.txt
 ```
-Also needs `ffmpeg` and Node 18+ (`npx hyperframes@latest`). The cut-out model (about 170 MB) downloads on first run to `~/.rembg/models/`.
+Also needs `ffmpeg` and Node 22.19+ (`npx hyperframes@latest`). The cut-out model (about 170 MB) downloads on first run to `~/.rembg/models/`.
 
 ## Steps
 1. **Plan:** `scripts/run.sh plan <clip> <workdir>` (`MODEL=small.en` hears names better). Writes `<workdir>/plan.json` and prints the words and beats.

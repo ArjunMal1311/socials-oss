@@ -10,6 +10,7 @@ Read `README.md` first, then the doc that matches the task:
 | Models, providers, reel frames | `docs/providers.md` |
 | Which accounts get fetched, Apify credit | `docs/targets.md` |
 | Tables | `docs/database.md` |
+| Insights sync, posting, comment DMs | `docs/publishing.md` |
 | Rules with a history | `docs/design-rules.md` |
 
 ## Commands
@@ -19,6 +20,8 @@ Read `README.md` first, then the doc that matches the task:
 - Run: `uv run socials <group> [profile] <command>`; `uv run socials` prints the list.
 - "Run the pipeline for <profile>" goes to the `pipeline-runner` agent: refresh → learning → ideas.
 - Scripts written by an agent: the `write-script` skill, saved with `python -m socials.pipeline.script.save_skill_script`.
+- New or changed skill: update `docs/skills.toml` (and `docs/previews/`), then `uv run python scripts/skills_readme.py`. Never edit the
+  README's skills section by hand, and never put a real person's face in a preview without their yes.
 - Stickman / whiteboard video from a script: the `stickman-video` skill (a separate skill that uses socials' scripts, not
   part of socials). Never edit the bundled `directing-stickman-videos` by hand; the skill's `scripts/vendor.sh` rebuilds it.
 
@@ -60,11 +63,13 @@ the reels are, then run `uv run socials profile check profiles/<slug>.yaml` and 
 
 ## Never without the user's yes at that moment
 
-- Anything that spends Apify credit beyond what was asked (a refresh with no `--dry-run`, topic scans).
+- Anything that spends Apify credit beyond what was asked (a refresh with no `--dry-run`, topic scans, `voices`, `hooks` or `winners refresh` with `--yes`).
   If the credit guard refuses, say so and stop; never bypass it.
-- Following, commenting or messaging anyone. Browser automation is not used anywhere in this project, except the
-  `account-warmup` skill (Claude in Chrome, run by the user): it likes reels that fit the profile and only drafts
-  comments; each comment is posted only after the user's yes to that exact text.
+- `publish run --yes` (posts to the user's real account) and `publish autodm --activate` (sends real DMs): show the exact
+  reel, caption and where it goes, or the exact message, and wait for a yes to that one. `publish check` and `run` without
+  `--yes` are free to use.
+- Following, commenting or messaging anyone. Browser automation is not used anywhere in this project. The
+  `account-warmup` skill is a plan the user follows by hand on their phone.
 
 ## Code
 

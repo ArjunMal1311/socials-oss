@@ -23,7 +23,7 @@ from socials.db.niche_brain import InstagramNicheBrainStorage
 from socials.db.postgres_util import get_postgres_connection
 from socials.db.scouter import InstagramScouterStorage
 from socials.pipeline.context.creator_context import normalize_creator_context, render_context_block
-from socials.pipeline.ideas import checks, stock
+from socials.pipeline.ideas import checks, own_winners, stock
 from socials.pipeline.ideas.learning_fetcher import fetch_recent_unprocessed_learnings
 from socials.pipeline.ideas.share_reason import normalize_driver
 from socials.pipeline.prompts.ideas import build_prompt
@@ -43,6 +43,7 @@ SUB_SCORE_KEYS = {
     "shareability": "shareabilityScore",
     "hookPotential": "hookPotentialScore",
     "credibilitySignal": "credibilitySignalScore",
+    "ownFit": "ownFitScore",   # 0-3 against the creator's own best reels; only asked when own_winners has data
 }
 
 
@@ -160,6 +161,7 @@ def run_idea_generator(profile_slug: str, verbose: bool = False, batch_size: int
             creator_context,
             storage.get_feedback_examples(storage.USEFUL_STATUSES, USEFUL_EXAMPLES, verbose),
             storage.get_feedback_examples(storage.SKIPPED_STATUSES, SKIPPED_EXAMPLES, verbose),
+            own_winners.prompt_block(profile_slug),
         )
     except ValueError as e:
         log(str(e), True, is_error=True)
@@ -188,7 +190,8 @@ def run_idea_generator(profile_slug: str, verbose: bool = False, batch_size: int
         ids = {str(l["id"]) for l in batch if l.get("id")}
         ideas = map_ranked_ideas(ranked, profile_slug, ids, verbose)
         ideas = checks.check_ideas(ideas, {str(l["id"]): _source_text(l) for l in batch}, existing, mode, verbose)
-        ideas.sort(key=lambda i: i.get("total_score") or 0, reverse=True)
+        # equal scores: the idea closer to the creator's own best reels first
+        ideas.sort(key=lambda i: (i.get("total_score") or 0, (i.get("scores") or {}).get("ownFit") or 0), reverse=True)
         ideas = ideas[:need - saved]
 
         inserted = storage.insert_ideas(ideas, verbose) if ideas else 0

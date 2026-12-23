@@ -42,6 +42,7 @@ from socials.pipeline.script import script_generator as sg
 from socials.reels.tracking.idea_metrics import draft_snapshot
 from socials.utils.logger_util import _log as log
 from socials.utils.graph import END, Graph
+from socials.pipeline.script.show import show
 
 MAX_GENERATIONS = 2  # the first draft plus one corrected retry
 MAX_CRITIC_REWRITES = 1  # extra rewrites the critic may ask for, on top of the validation retry
@@ -133,8 +134,9 @@ def load(d: ScriptDeps, s: ScriptState) -> Dict[str, Any]:
     if not idea:
         log(f"Idea with ID {s.idea_id} not found.", True, is_error=True)
         return {"result": "failed", "reason": "idea not found"}
-    if d.scripts_storage.get_script_by_idea(s.idea_id, s.verbose):
-        log("Script already exists for this idea. Skipping.", True)
+    if saved := d.scripts_storage.get_script_by_idea(s.idea_id, s.verbose):
+        log("This idea already has a script. Here it is:", True)
+        show(saved, s.idea_id)
         return {"result": "skipped", "reason": "script already exists"}
     slug = idea.get("profile_slug")
     config = d.scouter_storage.get_profile_config(slug, s.verbose)
@@ -295,6 +297,7 @@ def save(d: ScriptDeps, s: ScriptState) -> Dict[str, Any]:
             return {"result": "failed", "reason": "insert_script returned nothing"}
         d.ideas_storage.update_idea_status(s.idea_id, "scripted", s.verbose)
         log(f"Script generated and saved. Script ID: {saved_id}", True)
+        show(record, s.idea_id)
         return {"result": "saved", "script_id": saved_id}
     except Exception as e:
         log(f"Error parsing or saving script: {e}", True, is_error=True)

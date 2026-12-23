@@ -1,6 +1,7 @@
 """Saves a script that the write-script skill (or any agent) wrote (`python -m socials.pipeline.script.save_skill_script
 <profile> <script.json>`): checks it, inserts a `scripts` row and moves the idea to 'scripted'. It refuses
-a script whose share block fails or that breaks the profile's off_limits list, flags unsourced numbers and
+a script whose share block fails, that breaks the profile's off_limits list, has no opinion of its own, or copies another
+creator's words; flags unsourced numbers and
 reused DM triggers in groundingIssues, and keeps the first save as draftSnapshot so edits can be measured.
 """
 import json
@@ -16,8 +17,10 @@ from socials.db.scripts import InstagramScriptsStorage
 from socials.utils.paths import ensure_dir_exists, get_project_root
 from socials.pipeline.ideas.share_reason import format_share_reason, normalize_driver, share_problems
 from socials.db.scouter import InstagramScouterStorage
+from socials.pipeline.script import originality
 from socials.pipeline.script.script_generator import _generate, _grounding_problems, _load_json_field, _spoken_text
 from socials.pipeline.script.graph import judge_off_limits
+from socials.pipeline.script.show import show
 from socials.reels.tracking.idea_metrics import draft_snapshot
 from socials.reels.tracking.reel_styles import slug
 
@@ -52,7 +55,8 @@ def check(payload: Dict[str, Any], record: Dict[str, Any], used_triggers: set) -
 
 
 def build_checklist(payload: Dict[str, Any], record: Dict[str, Any], grounding: List[str],
-                    first_draft: Optional[Dict[str, Any]], critic_status: str = "") -> Dict[str, Any]:
+                    first_draft: Optional[Dict[str, Any]], critic_status: str = "",
+                    closeness_status: str = "", borrowed: Optional[List[str]] = None) -> Dict[str, Any]:
     """Build the quality_checklist stored with the script: generator, share block, grounding issues, critic
     status and the first-draft snapshot.
     """
@@ -63,6 +67,8 @@ def build_checklist(payload: Dict[str, Any], record: Dict[str, Any], grounding: 
         "strongShareReason": format_share_reason(share),
         "groundingIssues": grounding,
         "findings": payload.get("findings"),
+        "thinking": payload.get("thinking"),
+        "topicVoices": payload.get("topic_voices"),
         "sources": payload.get("sources") or [],
         "toCapture": payload.get("to_capture") or [],
         "lessonsApplied": payload.get("lessons_applied") or [],
@@ -79,6 +85,10 @@ def build_checklist(payload: Dict[str, Any], record: Dict[str, Any], grounding: 
     }
     if critic_status == "unreadable":
         checklist["criticSkipped"] = True  # the off-limits check could not read the model's answer
+    if borrowed:
+        checklist["closenessWarnings"] = borrowed
+    if closeness_status == "unreadable":
+        checklist["closenessSkipped"] = True  # same, for the check against other creators' lines
     return checklist
 
 
@@ -133,11 +143,17 @@ MIN_STYLE_POSTS = 3
 MIN_SOURCE_TRANSCRIPTS = 2
 
 
-def style_problems(payload: Dict[str, Any], reference: frozenset = frozenset()) -> List[str]:
+def own_reels_read(profile: str, verbose: bool = False) -> int:
+    """How many of the creator's own reels have a transcript to take the voice from."""
+    from socials.db.creator_posts import InstagramCreatorPostsStorage
+    return len(InstagramCreatorPostsStorage(profile).get_posts_with_context(verbose))
+
+
+def style_problems(payload: Dict[str, Any], reference: frozenset = frozenset(), need: int = MIN_STYLE_POSTS) -> List[str]:
     """Checks that the script was written in the right cadence: enough reels in style_from (MIN_STYLE_POSTS) and
     enough usable source_transcripts (MIN_SOURCE_TRANSCRIPTS), plus the rule about unverified claims for
     creator-track scripts. With a reference-scripts file (`reference`), style_from must be reels listed in it and
-    the creator's own past reels do not count.
+    the creator's own past reels do not count. `need` is lower for a new account that has fewer reels than that.
     """
     own = [u for u in payload.get("style_from") or [] if str(u).strip()]
     problems = []
@@ -147,8 +163,8 @@ def style_problems(payload: Dict[str, Any], reference: frozenset = frozenset()) 
             problems.append(f"style_from has {len(listed)} of {len(own)} reels from the reference-scripts file, need "
                             f"{MIN_STYLE_POSTS} and nothing else: the creator's own past reels are not a style source now; read "
                             "reports/reels/<profile>/reference-scripts-*.md and list the reels you followed")
-    elif len(own) < MIN_STYLE_POSTS:
-        problems.append(f"style_from has {len(own)} of the creator's own recent reels, need {MIN_STYLE_POSTS}: read their spoken "
+    elif len(own) < need:
+        problems.append(f"style_from has {len(own)} of the creator's own recent reels, need {need}: read their spoken "
                         "transcripts (creator_posts.video_context.full_transcript) and write in that cadence")
     if str(payload.get("track") or "").strip().lower() == "creator":
         good = [t for t in payload.get("source_transcripts") or []
@@ -200,10 +216,21 @@ def save(profile: str, payload: Dict[str, Any], verbose: bool = False) -> int:
         print("Not saved: the script has no hook.")
         return 1
     reference = style_reference_codes(profile)
+    need = MIN_STYLE_POSTS
+    if not reference and len(payload.get("style_from") or []) < need:
+        need = min(need, own_reels_read(profile, verbose))
+        if not need:
+            print("No reels of your own have been read yet, so this script goes by the voice in your profile. Already posting? "
+                  f"`socials instagram {profile} analyze` reads them.")
+    reels, voice_issues = originality.load_voices(payload)
+    payload = originality.fill_from_voices(payload, reels)
     for label, problems in (("context not read", context_problems(payload, reference)),
+                            ("no opinion", originality.thinking_problems(payload)),
+                            ("other creators not looked at", voice_issues),
                             ("no research on similar reels", research_problems(payload)),
                             ("track", track_problems(payload)),
-                            ("not in the creator's style or not from the winners", style_problems(payload, reference))):
+                            ("not in the creator's style or not from the winners", style_problems(payload, reference, need)),
+                            ("repeats another creator's words", originality.copied_lines(payload, reels))):
         if problems:
             print(f"Not saved: {label} —\n" + "\n".join(f"- {p}" for p in problems))
             return 1
@@ -227,6 +254,14 @@ def save(profile: str, payload: Dict[str, Any], verbose: bool = False) -> int:
     if critic_status == "unreadable":
         print("WARNING: the off-limits check could not read the model's answer, so this script was NOT checked "
               "against the off-limits list. Saved with criticSkipped; re-save to check it again.")
+
+    closeness_status, borrowed = originality.borrowed_ideas(payload, reels, _generate, verbose)
+    if closeness_status == "revise":  # listed, not refused: the model also flags plain facts both videos need
+        print("REVIEW THESE LINES, they may repeat another creator's point (a shared fact is fine, a borrowed comparison "
+              "or conclusion is not; rewrite those and save again):\n" + "\n".join(f"- {b}" for b in borrowed))
+    if closeness_status == "unreadable":
+        print("WARNING: the check against other creators' lines could not read the model's answer, so it was NOT done. "
+              "Saved with closenessSkipped; re-save to check it again.")
 
     if not idea_id:
         path = _save_file(profile, payload)
@@ -253,19 +288,21 @@ def save(profile: str, payload: Dict[str, Any], verbose: bool = False) -> int:
                   f"as a file, label {sibling['label']}: {path}")
             _print_grounding(grounding)
             return 0
-        record["quality_checklist"] = build_checklist(payload, record, grounding, old.get("draftSnapshot"), critic_status)
+        record["quality_checklist"] = build_checklist(payload, record, grounding, old.get("draftSnapshot"), critic_status,
+                                                      closeness_status, borrowed)
         if not scripts.update_script_content(existing["id"], record, verbose):
             print("Not saved: database update failed.")
             return 1
         print(f"Updated script {existing['id']} for idea {idea_id[:8]} (first save kept as the edit baseline).")
     else:
         record.update(id=str(uuid.uuid4()), idea_id=idea_id, profile_slug=profile, status="draft")
-        record["quality_checklist"] = build_checklist(payload, record, grounding, None, critic_status)
+        record["quality_checklist"] = build_checklist(payload, record, grounding, None, critic_status, closeness_status, borrowed)
         if not scripts.insert_script(record, verbose):
             print("Not saved: database insert failed.")
             return 1
         InstagramIdeasStorage(profile).update_idea_status(idea_id, "scripted", verbose)
         print(f"Saved script {record['id']} for idea {idea_id[:8]}; idea marked scripted.")
+        show({**record, "caption": payload.get("caption")}, idea_id)
     _print_grounding(grounding)
     return 0
 

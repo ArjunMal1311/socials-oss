@@ -339,7 +339,18 @@ class Effect:
         self.cfg, self.clip, self.head = cfg, clip, clip.head
 
     def draw(self, t):
+        """(layer behind the person, layer in front)"""
         return None, None
+
+    def step(self):
+        """runs on every frame of the clip, even the ones that are not drawn"""
+
+    def post(self, t, fr, px):
+        """last change to the finished frame; px is the clip's own (picture, cut-out)"""
+        return fr
+
+    def close(self):
+        pass
 
     def seconds(self):
         return self.cfg.get("seconds") or self.clip.dur
@@ -583,6 +594,17 @@ def icon(d, name, cx, cy, s, col, wd):
     elif name == "play":
         d.rounded_rectangle([cx - h * 0.62, cy - h * 0.95, cx + h * 0.62, cy + h * 0.95], int(h * 0.24), outline=col, width=wd)
         d.polygon([(cx - h * 0.2, cy - h * 0.32), (cx - h * 0.2, cy + h * 0.32), (cx + h * 0.34, cy)], fill=col)
+    elif name == "heart":
+        pts = [(cx + h * 0.06 * 16 * math.sin(a) ** 3, cy - h * 0.06 * (13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a)
+               - math.cos(4 * a))) for a in (k * math.pi / 24 for k in range(49))]
+        d.line(pts, fill=col, width=wd, joint="curve")
+    elif name == "bookmark":
+        d.line([(cx - h * 0.62, cy + h * 0.9), (cx - h * 0.62, cy - h * 0.9), (cx + h * 0.62, cy - h * 0.9), (cx + h * 0.62, cy + h * 0.9),
+                (cx, cy + h * 0.35), (cx - h * 0.62, cy + h * 0.9)], fill=col, width=wd, joint="curve")
+    elif name == "hash":
+        for k in (-0.35, 0.35):
+            d.line([(cx + h * (k + 0.15), cy - h * 0.85), (cx + h * (k - 0.15), cy + h * 0.85)], fill=col, width=wd)
+            d.line([(cx - h * 0.85, cy + h * k), (cx + h * 0.85, cy + h * k)], fill=col, width=wd)
     elif name == "trash":
         d.line([cx - h * 0.8, cy - h * 0.55, cx + h * 0.8, cy - h * 0.55], fill=col, width=wd)
         d.line([cx - h * 0.25, cy - h * 0.55, cx - h * 0.2, cy - h * 0.85, cx + h * 0.2, cy - h * 0.85,
@@ -917,8 +939,307 @@ class VideoWall(Effect):
             p.wait()
 
 
+def num(v, p, style="full"):
+    """a count on its way up: 21090 -> '21,090' or '21K'"""
+    n = v * ease(p)
+    return f"{n / 1000:.0f}K" if style == "short" and v >= 1000 else f"{round(n):,}"
+
+
+class SideCards(Effect):
+    """One or two cards lean out from behind the shoulders, each with a real number that counts up.
+    cfg: cards [{label, value, unit, at}], y, card_w"""
+
+    def __init__(self, cfg, clip):
+        super().__init__(cfg, clip)
+        self.cards = cfg["cards"][:2]
+        self.cw = cfg.get("card_w", 336)
+        self.y = int(clamp(cfg.get("y", self.head["top"] + self.head["width"] * 0.55), 330, 1200))
+
+    def card(self, c, p):
+        w, h = self.cw, round(self.cw * 0.82)
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        d = Pen(im)
+        d.rounded_rectangle([0, 0, w - 1, h - 1], 34, fill=(250, 249, 246, 255))
+        d.ellipse([30, 38, 46, 54], fill=(232, 84, 52, 255))
+        d.text((58, 47), c["label"], font=inter(27, "SemiBold"), fill=(110, 106, 104, 255), anchor="lm")
+        s = num(c["value"], p)
+        fs = 104
+        while text_w(inter(fs, "ExtraBold"), f"{c['value']:,}") > w - 56 and fs > 50:
+            fs -= 2
+        d.text((28, h * 0.53), s, font=inter(fs, "ExtraBold"), fill=(20, 19, 19, 255), anchor="lm")
+        d.text((30, h - 46), c.get("unit", "views"), font=inter(34, "Medium"), fill=(110, 106, 104, 255), anchor="lm")
+        return im
+
+    def draw(self, t):
+        im = layer()
+        for i, c in enumerate(self.cards):
+            u = (t - c.get("at", 0.5 + 0.35 * i)) / 0.5
+            if u <= 0:
+                continue
+            p, sgn = ease(u), -1 if i == 0 else 1
+            r = self.card(c, u * 0.55).rotate(-sgn * (4 + 10 * (1 - p)), expand=True, resample=Image.BICUBIC)
+            x = W / 2 + sgn * (W / 2 - self.cw / 2 - 26) * (0.45 + 0.55 * p) - r.width / 2
+            y = self.y + (1 - p) * 190 - r.height / 2 + self.cw * 0.4 + math.sin(t * 1.6 + i) * 5
+            sh = Image.new("RGBA", (r.width + 80, r.height + 80), (0, 0, 0, 0))
+            sh.paste((0, 0, 0, 150), (40, 56), r.getchannel("A"))
+            for g, gx, gy in ((sh.filter(ImageFilter.GaussianBlur(20)), x - 40, y - 40), (r, x, y)):
+                im.alpha_composite(g, (max(0, int(gx)), int(gy)), (max(0, -int(gx)), 0))
+        return im, None
+
+
+class GlassChart(Effect):
+    """A frosted glass panel on the chest: one number counts up and its bars grow.
+    cfg: title, value, bars [{label, value}] (2-5), at, top"""
+
+    def __init__(self, cfg, clip):
+        super().__init__(cfg, clip)
+        self.bars = cfg["bars"][:5]
+        self.ph = 500
+        self.top = int(clamp(cfg.get("top", chest_y(self.head, 1.95)), 300, 1580 - self.ph))
+
+    def post(self, t, fr, px):
+        u = (t - self.cfg.get("at", 0.4)) / 0.5
+        if u <= 0:
+            return fr
+        p, x0, pw, y0 = ease(u), 80, W - 160, self.top + int((1 - ease(u)) * 90)
+        reg = Image.fromarray(fr[y0:y0 + self.ph, x0:x0 + pw])
+        gl = reg.resize((pw // 8, self.ph // 8), Image.BILINEAR).filter(ImageFilter.GaussianBlur(4)).resize(reg.size, Image.BICUBIC)
+        g = np.asarray(gl, np.float32) * 0.8 + 44
+        g += np.linspace(26, 0, self.ph, dtype=np.float32)[:, None, None]
+        im = Image.fromarray(np.clip(g, 0, 255).astype(np.uint8)).convert("RGBA")
+        d = Pen(im)
+        d.rounded_rectangle([1, 1, pw - 2, self.ph - 2], 46, outline=(255, 255, 255, 120), width=3)
+        d.text((46, 74), self.cfg["title"], font=inter(34, "Medium"), fill=(255, 255, 255, 220), anchor="lm")
+        c = clamp((t - self.cfg.get("at", 0.4) - 0.15) / 1.5)
+        d.text((pw - 44, 78), num(self.cfg["value"], c), font=inter(96, "ExtraBold"), fill=(255, 255, 255, 255), anchor="rm")
+        n, mx, base = len(self.bars), max(b["value"] for b in self.bars), self.ph - 84
+        bw, gap = (pw - 92 - 28 * (n - 1)) / n, 28
+        for i, b in enumerate(self.bars):
+            q = ease((t - self.cfg.get("at", 0.4) - 0.35 - 0.14 * i) / 0.8)
+            h = max(8, 216 * b["value"] / mx * q)
+            x = 46 + i * (bw + gap)
+            d.rounded_rectangle([x, base - h, x + bw, base], min(18, h / 2), fill=(255, 255, 255, 226))
+            if q > 0:
+                d.text((x + bw / 2, base - h - 28), f"{round(b['value'] * q):,}", font=inter(34, "SemiBold"),
+                       fill=(255, 255, 255, int(255 * q)), anchor="mm")
+            d.text((x + bw / 2, self.ph - 44), b["label"], font=inter(31, "Medium"), fill=(255, 255, 255, 215), anchor="mm")
+        out = reg.copy()
+        out.paste(im.convert("RGB"), (0, 0), rounded((pw, self.ph), 46).point(lambda v: int(v * clamp(p * 1.4))))
+        fr = fr.copy()
+        fr[y0:y0 + self.ph, x0:x0 + pw] = np.asarray(out)
+        return fr
+
+
+class FreezeSticker(Effect):
+    """The clip freezes, the person becomes a paper sticker with a white edge, and a name tag slaps on.
+    cfg: at, name, role, color (backdrop), tag_y"""
+
+    def __init__(self, cfg, clip):
+        super().__init__(cfg, clip)
+        self.at = cfg.get("at", 1.2)
+        self.st = None
+
+    def build(self, fr, al):
+        a = np.zeros((H, W), np.float32)
+        a[self.clip.y0:] = al[..., 0]
+        m = Image.fromarray((a * 255).astype(np.uint8))
+        small = m.resize((W // 4, H // 4), Image.BILINEAR).point(lambda v: 255 if v > 110 else 0)
+        # paper has no pinholes: whatever the outside cannot reach belongs to the sticker
+        pad = Image.new("L", (small.width + 2, small.height + 1), 0)
+        pad.paste(small.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5)), (1, 1))
+        ImageDraw.floodfill(pad, (0, 0), 128)
+        small = pad.crop((1, 1, small.width + 1, small.height + 1)).point(lambda v: 0 if v == 128 else 255)
+        m = small.resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(2)).point(lambda v: int(clamp((v - 128) / 80) * 255))
+        edge = small.filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.ModeFilter(9)).resize((W, H), Image.BICUBIC)
+        edge = edge.filter(ImageFilter.GaussianBlur(3)).point(lambda v: int(clamp((v - 110) / 36) * 255))
+        col = self.cfg.get("color", "#e8542f")
+        rgb = [int(col[i:i + 2], 16) for i in (1, 3, 5)]
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        bg = np.ones((H, W, 3), np.float32) * rgb
+        rr = np.hypot((xx % 44) - 22, (yy % 44) - 22)  # printed dots, bigger towards the bottom
+        bg *= (1 - 0.16 * np.clip(3 + 13 * yy / H - rr, 0, 1))[..., None]
+        bg = Image.fromarray(np.clip(bg + np.random.default_rng(3).normal(0, 3, (H, W, 1)), 0, 255).astype(np.uint8))
+        st = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        st.paste((252, 251, 248, 255), (0, 0), edge)
+        lit = Image.fromarray(np.clip(fr.astype(np.float32) * 1.12 + 5, 0, 255).astype(np.uint8))
+        st.paste(lit, (0, 0), m)
+        sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        sh.paste((0, 0, 0, 120), (14, 22), edge)
+        self.st, self.bgim, self.sh = st, bg, sh.filter(ImageFilter.GaussianBlur(14))
+
+    def post(self, t, fr, px):
+        if t < self.at:
+            return fr
+        if self.st is None:
+            self.build(fr, px[1])
+        u = t - self.at
+        z = 1.17 - 0.07 * ease(u / 0.28) + 0.012 * u
+        out = self.bgim.copy()
+        w, h = round(W * z), round(H * z)
+        for s in (self.sh, self.st):
+            s = s.resize((w, h), Image.BILINEAR)
+            out.paste(s, ((W - w) // 2, H - h), s)
+        k = ease((u - 0.35) / 0.22)
+        if k > 0:
+            f1, f2 = inter(92, "ExtraBold"), inter(36, "SemiBold")
+            n, r = self.cfg["name"], self.cfg.get("role", "")
+            tw = int(text_w(f1, n) + 90)
+            tag = Image.new("RGBA", (tw + 60, 270), (0, 0, 0, 0))
+            d = Pen(tag)
+            d.rounded_rectangle([36, 42, 36 + tw, 182], 26, fill=(0, 0, 0, 70))
+            d.rounded_rectangle([30, 30, 30 + tw, 172], 26, fill=(255, 212, 59, 255))
+            d.text((30 + tw / 2, 100), n, font=f1, fill=(22, 20, 20, 255), anchor="mm")
+            if r:
+                rw = text_w(f2, r) + 48
+                d.rounded_rectangle([30 + tw / 2 - rw / 2, 160, 30 + tw / 2 + rw / 2, 224], 16, fill=(22, 20, 20, 255))
+                d.text((30 + tw / 2, 192), r, font=f2, fill=(255, 255, 255, 255), anchor="mm")
+            s = 1 + 0.5 * (1 - k)
+            tag = tag.resize((round(tag.width * s), round(tag.height * s)), Image.BICUBIC).rotate(5, expand=True, resample=Image.BICUBIC)
+            tag.putalpha(tag.getchannel("A").point(lambda v: int(v * clamp(k * 1.5))))
+            ty = self.cfg.get("tag_y", chest_y(self.head, 2.3) + 90)
+            out.paste(tag, (int(self.cfg.get("tag_x", W / 2) - tag.width / 2), int(ty - tag.height / 2)), tag)
+        out = np.asarray(out).copy()
+        fl = clamp(1 - u / 0.16)
+        return (out + (255 - out) * (0.85 * fl)).astype(np.uint8) if fl > 0 else out
+
+
+class TierList(Effect):
+    """An S-to-D board on the chest that fills itself in, one thing at a time.
+    cfg: title, items [{label, icon, tier, at}], top"""
+    ROWS = (("S", (255, 107, 94)), ("A", (255, 170, 84)), ("B", (250, 218, 94)), ("C", (126, 214, 138)), ("D", (116, 168, 250)))
+
+    def __init__(self, cfg, clip):
+        super().__init__(cfg, clip)
+        self.rh = 88
+        self.ph = 84 + self.rh * 5 + 22
+        self.top = int(clamp(cfg.get("top", chest_y(self.head, 2.05)), 300, 1610 - self.ph))
+
+    def draw(self, t):
+        u = (t - self.cfg.get("at", 0.3)) / 0.4
+        if u <= 0:
+            return None, None
+        p = ease(u)
+        im = layer()
+        d = Pen(im)
+        x0, x1, y0 = 90, W - 90, self.top + (1 - p) * 80
+        d.rounded_rectangle([x0, y0, x1, y0 + self.ph], 40, fill=(17, 16, 18, int(236 * p)), outline=(255, 255, 255, int(40 * p)), width=2)
+        d.text((x0 + 34, y0 + 46), self.cfg["title"], font=inter(36, "SemiBold"), fill=(255, 255, 255, int(235 * p)), anchor="lm")
+        for r, (name, col) in enumerate(self.ROWS):
+            y = y0 + 84 + r * self.rh
+            d.rounded_rectangle([x0 + 22, y, x0 + 108, y + self.rh - 12], 20, fill=(*col, int(255 * p)))
+            d.text((x0 + 65, y + (self.rh - 12) / 2), name, font=inter(50, "ExtraBold"), fill=(24, 22, 22, int(255 * p)), anchor="mm")
+            d.rounded_rectangle([x0 + 120, y, x1 - 22, y + self.rh - 12], 20, fill=(255, 255, 255, int(16 * p)))
+            x = x0 + 134
+            for it in [i for i in self.cfg["items"] if i["tier"] == name]:
+                q = clamp((t - it["at"]) / 0.3)
+                f = inter(40, "SemiBold")
+                w = text_w(f, it["label"]) + 116
+                if q > 0:  # drops in a little large and settles
+                    e = ease(q)
+                    dy, a = (1 - e) * -46, int(255 * clamp(q * 2))
+                    d.rounded_rectangle([x, y + 8 + dy, x + w, y + self.rh - 20 + dy], 18, fill=(252, 251, 248, a))
+                    icon(d, it.get("icon", ""), x + 48, y + (self.rh - 12) / 2 + dy, 40, (*(24, 22, 22), a), 5)
+                    d.text((x + 86, y + (self.rh - 12) / 2 + dy), it["label"], font=f, fill=(24, 22, 22, a), anchor="lm")
+                x += w + 14
+        return None, im
+
+
+class BigWord(Effect):
+    """One huge word, or a number counting up, standing behind the head.
+    cfg: word | value (+ style short|full), label, at, y"""
+
+    def __init__(self, cfg, clip):
+        super().__init__(cfg, clip)
+        self.end = cfg.get("word") or num(cfg["value"], 1, cfg.get("style", "short"))
+        s = 620
+        while text_w(inter(s, "Black"), re.sub(r"\d", "0", self.end)) > W - 90 and s > 120:  # 0 is the widest digit
+            s -= 6
+        self.size = s
+        self.y = cfg.get("y", self.head["top"] + s * 0.12)  # the letters' feet, a little behind the hair
+
+    def draw(self, t):
+        u = (t - self.cfg.get("at", 0.4)) / 0.45
+        if u <= 0:
+            return None, None
+        p = ease(u)
+        s = self.end if self.cfg.get("word") else num(self.cfg["value"], clamp(u / 2.6), self.cfg.get("style", "short"))
+        y = self.y + (1 - p) * 260
+        m = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(m).text((W / 2, y), s, font=inter(self.size, "Black"), fill=int(255 * clamp(p * 1.5)), anchor="ms")
+        g = np.clip(np.linspace(1.0, 0.74, H), 0, 1)
+        yy = np.clip((np.arange(H) - (y - self.size * 0.73)) / (self.size * 0.73), 0, 1)
+        col = 255 * (1 - 0.24 * yy * g)
+        im = Image.fromarray(np.repeat(np.repeat(col[:, None, None], W, 1), 3, 2).astype(np.uint8)).convert("RGBA")
+        im.putalpha(m)
+        if self.cfg.get("label"):
+            d = Pen(im)
+            d.text((W / 2, y - self.size * 0.73 - 52), self.cfg["label"], font=inter(46, "SemiBold"),
+                   fill=(255, 255, 255, int(235 * clamp(u - 0.5))), anchor="mm")
+        return im, None
+
+
+class BeforeAfter(Effect):
+    """A line sweeps across: the footage as shot on one side, the finished look on the other.
+    cfg: before (the untouched clip, same framing; without it the skill grades your clip itself), at, sweep"""
+
+    def __init__(self, cfg, clip):
+        super().__init__(cfg, clip)
+        self.p = None
+        if cfg.get("before"):
+            self.p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", cfg["before"], "-an", "-vf", f"fps={FPS},scale={W}:{H}",
+                                       "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        self.last = None
+
+    def step(self):  # called on every frame, drawn or not, so the two clips stay together
+        if self.p:
+            b = self.p.stdout.read(W * H * 3)
+            if len(b) == W * H * 3:
+                self.last = np.frombuffer(b, np.uint8).reshape(H, W, 3)
+
+    def grade(self, fr):
+        x = fr.astype(np.float32) / 255
+        lum = x.mean(2, keepdims=True)
+        x = lum + (x - lum) * 1.12
+        x = x * x * (3 - 2 * x) * 0.75 + x * 0.25
+        x = x + np.array([-0.03, 0.0, 0.035], np.float32) * (1 - lum) + np.array([0.035, 0.01, -0.03], np.float32) * lum
+        return (np.clip(x, 0, 1) * 255).astype(np.uint8)
+
+    def post(self, t, fr, px):
+        before, after = (self.last, fr) if self.p and self.last is not None else (fr, self.grade(fr))
+        u, s = t - self.cfg.get("at", 0.7), self.cfg.get("sweep", 2.2)
+        # in to the middle, a small look back, then all the way
+        k = 0.52 * ease_io(u / (s * 0.32)) - 0.14 * ease_io((u - s * 0.36) / (s * 0.24)) + 0.62 * ease_io((u - s * 0.66) / (s * 0.34))
+        x = int(clamp(k) * W)
+        out = before.copy()
+        out[:, :x] = after[:, :x]
+        im = layer()
+        d = Pen(im)
+        f = inter(36, "Bold")
+        for lab, side, on in (("AFTER", 0, x > 330), ("BEFORE", 1, x < W - 340)):
+            if on:
+                w = text_w(f, lab) + 52
+                bx = 60 if side == 0 else W - 60 - w
+                d.rounded_rectangle([bx, 250, bx + w, 322], 20, fill=(0, 0, 0, 165))
+                d.text((bx + w / 2, 287), lab, font=f, fill=(255, 255, 255, 255), anchor="mm")
+        if 4 < x < W - 4:
+            d.rectangle([x - 4, 0, x + 3, H], fill=(255, 255, 255, 255))
+            cy = 1300
+            d.ellipse([x - 50, cy - 50, x + 50, cy + 50], fill=(255, 255, 255, 255))
+            for sg in (-1, 1):
+                d.line([(x + sg * 14, cy - 17), (x + sg * 30, cy), (x + sg * 14, cy + 17)], fill=(24, 22, 22, 255), width=7, joint="curve")
+        return blend(out, im)
+
+    def close(self):
+        if self.p:
+            self.p.stdout.close()
+            self.p.kill()
+            self.p.wait()
+
+
 EFFECTS = {"search-hook": SearchHook, "logo-drop": LogoDrop, "mind-map": MindMap, "show-proof": ShowProof,
-           "lyric-captions": LyricCaptions, "video-wall": VideoWall}
+           "lyric-captions": LyricCaptions, "video-wall": VideoWall, "side-cards": SideCards,
+           "glass-chart": GlassChart, "freeze-sticker": FreezeSticker, "tier-list": TierList, "big-word": BigWord,
+           "before-after": BeforeAfter}
 
 
 # ---------------------------------------------------------------- render
@@ -945,10 +1266,11 @@ def render(args):
         if px is None:
             break
         t = i / FPS
+        fx.step()
         if want is not None and i not in want and not wall:
             continue
         behind, front = fx.draw(t)
-        fr = clip.compose(px, behind, front)
+        fr = fx.post(t, clip.compose(px, behind, front), px)
         if wall:
             fr = fx.wall(t, fr)
         if enc:
@@ -958,8 +1280,7 @@ def render(args):
             if len(sheet) == len(want):
                 break
     clip.close()
-    if wall:
-        fx.close()
+    fx.close()
     if enc:
         enc.stdin.close()
         enc.wait()

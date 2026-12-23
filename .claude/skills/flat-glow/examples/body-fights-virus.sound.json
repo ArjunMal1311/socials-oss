@@ -1,0 +1,46 @@
+{
+ "effects": {
+  "stick": {
+   "prompt": "small wet sticky squelch, one short splat",
+   "seconds": 0.5,
+   "gain": -7
+  },
+  "pop": {
+   "prompt": "clean bubble pop, short, cute interface sound",
+   "seconds": 0.5,
+   "keep": 0.3,
+   "gain": -9
+  },
+  "beam": {
+   "prompt": "magical energy beam travelling, shimmering rising synth sweep",
+   "seconds": 0.9,
+   "gain": -10
+  },
+  "gulp": {
+   "prompt": "cartoon gulp, big creature swallowing something in one go",
+   "seconds": 0.8,
+   "gain": -6
+  },
+  "tick": {
+   "prompt": "small glassy lock click with a soft chime",
+   "seconds": 0.5,
+   "gain": -8
+  },
+  "sparkle": {
+   "prompt": "gentle sparkle chime, bright and short",
+   "seconds": 1.0,
+   "gain": -11
+  },
+  "whoosh": {
+   "prompt": "soft airy whoosh, short",
+   "seconds": 0.7,
+   "gain": -12
+  }
+ },
+ "music": {
+  "prompt": "minimal upbeat lo-fi electronic background loop, soft plucks and light percussion, curious mood, instrumental, no vocals",
+  "seconds": 22,
+  "influence": 0.4,
+  "gain": -17
+ }
+}

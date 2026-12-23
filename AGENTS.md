@@ -69,4 +69,4 @@ A separate skill, not part of socials: follow `.claude/skills/stickman-video/SKI
 and renders it with the bundled `.claude/skills/directing-stickman-videos` (MIT, B9 Whiteboard Animation). Say the cost
 first (no paid API; the agent session does the drawing).
 
-Never post anything for the user, and leave `review useful/skip` to them.
+Never run `publish run --yes` or `publish autodm --activate` without the user's yes to that exact reel or message, and leave `review useful/skip` to them.

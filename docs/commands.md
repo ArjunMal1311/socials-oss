@@ -59,17 +59,38 @@ an Apify `instagram-profile-scraper` dataset, describes each one (spoken words, 
 profile audit: what your best posts share and the three things to fix first. Scripts use it to match how your posts
 perform today.
 
+`socials instagram <p> winners refresh [--handle H] [--limit 50] [--yes]` saves your own reels with their plays (about
+$0.13 for 50). From then on each idea run is shown your best ones and scores every idea 0-3 against them; `review` shows it.
+`winners` alone prints the list.
+
 ## Tracking
 
 `socials utils <p> tracking add <post-url> [--idea ID] [--label L] [--views N --likes N --saves N --shares N ...]`
 logs a reel you posted (`reports/reels/<p>/reels.jsonl`). `tracking summary` compares reels by idea, style and hook
 type; `tracking ideas` lists recent ideas and scripts to link; `tracking compare <label>` puts one reel against the rest.
-The numbers come from your reel's Insights in the Instagram app; you type them in with `tracking add`.
+`tracking sync` pulls the numbers from Instagram when the profile has a token (`docs/publishing.md`), and `summary` does it
+first by itself (`--no-sync` skips it). Without a token, type them in from the Instagram app with `tracking add`.
+
+## Posting (optional)
+
+`socials instagram <p> publish check|run|test|mark|autodm`: post finished reels to your own account and set up
+comment-keyword DMs. `run` only lists what is ready until you add `--yes`. Setup and options: `docs/publishing.md`.
 
 ## Research helpers
 
+Both print the Apify cost and stop until you add `--yes`.
+
+- `socials utils <p> voices --topic "<t>" --query "<q>" [--query ...] [--language en]`: what other creators already say about
+  a topic, where they disagree and what nobody says (about $0.11 a query, two model calls). A script saved with the
+  `write-script` skill is checked against this file. Needs `uv sync --extra whisper` to hear the reels.
+- `socials utils <p> hooks <handle> [...] [--reels 30]`: an account's best and worst reels cut into pictures of the first
+  3 seconds and the whole reel, with the words (about $0.08 an account). The `hook-study` skill reads them.
 - `python -m socials.pipeline.research.topic_scan --profile <p> --topic "<t>" --query "<q>"`: Instagram reel search
   through Apify, then how the top reels on a topic are framed (layout, text, face).
+- `.claude/skills/why-stuck/scripts/why_stuck.py own|top|look|check <workdir>`: the numbers, opening frames and report check
+  behind the `why-stuck` skill. Paid steps print their cost and stop unless `--yes` is given.
+- `.claude/skills/reel-check/scripts/reel_check.py new|report <video.mp4> [--against <why-stuck folder>]`: faults in a finished
+  video and how it differs from the account's best and weakest reels. Free.
 - `python -m socials.apify.apify_runs credits`: Apify credit used and left this month.
 
 ## Saving a script written elsewhere

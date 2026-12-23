@@ -12,7 +12,7 @@ Input: one raw, uncut talking-head clip (any size; it is centre-cropped to 9:16)
 cd <this skill folder>
 python3 -m venv .venv && .venv/bin/pip install --no-cache-dir -r requirements.txt
 ```
-Also needs `ffmpeg` and Node 18+ (HyperFrames runs through `npx hyperframes@latest`). The cut-out model (about 170 MB) downloads on first run to `~/.rembg/models/`.
+Also needs `ffmpeg` and Node 22.19+ (HyperFrames runs through `npx hyperframes@latest`). The cut-out model (about 170 MB) downloads on first run to `~/.rembg/models/`.
 
 ## Steps
 1. **Plan:** `scripts/run.sh plan <clip> <workdir>`. This transcribes with word times and writes a first-pass `<workdir>/plan.json`. It prints every word with its index and the planned groups.

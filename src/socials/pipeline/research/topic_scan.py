@@ -5,7 +5,7 @@ next video can use a framing the topic's winners use and our recent reels did no
   python -m socials.pipeline.research.topic_scan --profile <slug> --topic "claude code skills" \
       --query "claude code skills" --query "claude skills instagram" [--top 12] [--min-plays 20000]
 
-Cost: one Apify search per --query (about $0.02 each) and one model vision call per reel. Writes
+Cost: one Apify search per --query (about $0.10 each) and one model vision call per reel. Writes
 `reports/reels/<profile>/topic-scan-<slug>-<date>.{md,json}` and the work files under `tmp/topic-scan/<slug>/`.
 Public plays only: "worked" means plays over the creator's followers, not retention or follows.
 """
@@ -79,6 +79,7 @@ def normalize(item: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         "plays": item.get("play_count") or item.get("ig_play_count") or 0, "likes": item.get("like_count"),
         "comments": item.get("comment_count"), "shares": item.get("share_count"),
         "posted": posted.isoformat() if posted else None, "caption": caption[:160].replace("\n", " "),
+        "full_caption": caption,
         "video_url": versions[0]["url"],
     }
 
@@ -204,7 +205,7 @@ def main() -> None:
         sheet = contact_sheet(r["video_url"], r["code"], work)
         verdict = classify(sheet) if sheet else None
         if verdict:
-            rows.append({**{k: v for k, v in r.items() if k != "video_url"}, **verdict})
+            rows.append({**{k: v for k, v in r.items() if k not in ("video_url", "full_caption")}, **verdict})
         else:
             log(f"[topic_scan] {r['code']} not classified", True)
     if not rows:

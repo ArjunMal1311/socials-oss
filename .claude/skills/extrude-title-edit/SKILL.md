@@ -10,7 +10,7 @@ description: Turn a raw talking-head clip into a reel where the key words land a
 cd <this skill folder>
 python3 -m venv .venv && .venv/bin/pip install --no-cache-dir -r requirements.txt
 ```
-Also needs `ffmpeg` and Node 18+ (`npx hyperframes@latest`).
+Also needs `ffmpeg` and Node 22.19+ (`npx hyperframes@latest`).
 
 ## Steps
 1. **Transcribe:** `scripts/run.sh plan <clip> <workdir>` (`MODEL=medium.en` hears names and numbers better). Prints every word with its number.

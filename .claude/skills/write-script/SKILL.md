@@ -30,7 +30,25 @@ Run from the repo root. `<p>` is the profile slug. If the user named none, ask.
   (`uv run python -m socials.pipeline.research.topic_scan --profile <p> --topic "<t>" --query "<q>"`; it spends Apify
   credit, so ask first). For a `creator`-track script also take the spoken script of 2+ of them.
 
-## 2. Write it
+- **what others say**: `uv run --extra whisper socials utils <p> voices --topic "<t>" --query "<q>" --query "<q2>"` prints its
+  Apify cost; ask, then add `--yes`. With no model key run it as
+  `uv run --extra whisper socials agent run utils <p> voices ... --yes` and answer its tasks. Read the `.md` it writes. It also
+  covers the similar reels and their spoken scripts.
+
+## 2. Decide what the creator thinks
+
+Facts alone make a script anyone could post. Before writing, fill `thinking`:
+
+- `belief`: what the viewer already thinks or does about this.
+- `opinion`: one sentence somebody could disagree with. "X has a new feature" is news; "stop using Y for this" is an opinion.
+- `because`: the finding it rests on.
+- `different`: what it adds to what the other creators say. If it is already under "Everyone says", think again; don't reword theirs.
+- `said_in`: the line of the script that says it, word for word. Early is better: most viewers leave in the first seconds.
+
+If the creator has told you what they think, that is the opinion. If not, yours is a proposal: say so when you hand over the
+script, so they can change a view they don't hold. Other creators' claims are leads: check one before using it.
+
+## 3. Write it
 
 - Pick a track: `creator` (follows the opening, beats and close of one similar reel, named in `shape_from`; no gaps
   allowed) or `research` (built from the creator's own run; a number they still have to measure is written
@@ -42,7 +60,7 @@ Run from the repo root. `<p>` is the profile slug. If the user named none, ask.
   number the video says).
 - If the idea already has a script from this skill, show that one instead of writing another.
 
-## 3. Save it
+## 4. Save it
 
 Write the JSON to `tmp/scripts/<idea-id>.json` and run
 `uv run python -m socials.pipeline.script.save_skill_script <p> tmp/scripts/<idea-id>.json`.
@@ -57,6 +75,8 @@ Write the JSON to `tmp/scripts/<idea-id>.json` and run
   "beats": ["<line>", "<line>"],
   "close": "<last line>",
   "share": {"driver": "practical_utility", "recipient": "<who>", "sendLine": "<message>", "portableFact": "<fact>"},
+  "thinking": {"belief": "...", "opinion": "...", "because": "...", "different": "...", "said_in": "<a line of the script>"},
+  "topic_voices": "reports/reels/<p>/topic-voices-<topic>-<date>.json",
   "findings": "<what the sources say, with the numbers you used>",
   "sources": ["<url>"],
   "similar_reels": [{"url": "<url>", "plays": 120000, "hook": "<their hook>"}],
@@ -68,8 +88,15 @@ Write the JSON to `tmp/scripts/<idea-id>.json` and run
 }
 ```
 
-The saver refuses a script whose share block fails, that breaks the off-limits list or that skipped a source, and it
-flags numbers that are not in `findings`; it prints why. Fix the script, not the check. `context_waived` / `research_waived` exist only
+`similar_reels` and `source_transcripts` are filled from the `topic_voices` file when you leave them out.
+
+The saver refuses a script whose share block fails, that breaks the off-limits list, skipped a source, has no opinion, or
+shares six or more words in a row with another creator's reel. "REVIEW THESE LINES" lists lines that may repeat someone's
+point in other words: judge each one, a shared fact can stay. It also
+flags numbers that are not in `findings`; it prints why. Fix the script, not the check. `context_waived` / `research_waived` / `thinking_waived` exist only
 for when the user says to skip a source; put their reason there.
 
-Report the hook, the track and the saved script id. Never publish anything.
+**New account with no reels of its own?** Write in the voice of `creator_context.voice` and leave `style_from` empty. The saver
+says so and doesn't ask for more own reels than exist.
+
+After saving, it prints the script and how to film it. Show the user both, with the track and the script id. Never publish anything.

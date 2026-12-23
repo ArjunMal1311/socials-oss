@@ -1,6 +1,6 @@
 # How it works
 
-Each stage reads from and writes to Postgres only, so any stage can be re-run alone, and a stage records a post or batch
+Each stage reads from and writes to the database only (SQLite, or Postgres when `POSTGRES_DB` is set), so any stage can be re-run alone, and a stage records a post or batch
 as done only after its write succeeded.
 
 | Stage | Code | Reads | Writes |

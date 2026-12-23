@@ -11,6 +11,7 @@ Ids are the first characters of an idea's uuid (8 are shown). Status flow: new -
 (skip); accepted -> scripted (set when a script is saved) -> posted. `accept` and `reject` still work.
 """
 import argparse
+import json
 import sys
 from typing import Any, Dict, List, Optional
 
@@ -20,11 +21,23 @@ ACTIONS = {"useful": "accepted", "skip": "rejected", "posted": "posted",
            "accept": "accepted", "reject": "rejected"}
 
 
+def load_field(value: Any) -> Dict[str, Any]:
+    """A JSON column as a dict, whether the database returned it parsed or as text."""
+    if isinstance(value, str):
+        try:
+            value = json.loads(value)
+        except ValueError:
+            return {}
+    return value if isinstance(value, dict) else {}
+
+
 def _line(idea: Dict[str, Any]) -> str:
     short = str(idea.get("id", ""))[:8]
     hook = (idea.get("hook_draft") or idea.get("reframed") or "").strip().replace("\n", " ")
     topic = (idea.get("core_topic") or "").strip().replace("\n", " ")
-    return f"{short}  [{idea.get('total_score')}]  {idea.get('status')}  {topic} | {hook}"
+    scores = load_field(idea.get("scores"))
+    fit = f"  fits your best reels {scores['ownFit']}/3" if "ownFit" in scores else ""
+    return f"{short}  [{idea.get('total_score')}]{fit}  {idea.get('status')}  {topic} | {hook}"
 
 
 def list_ideas(profile: str, status: Optional[str] = "new") -> List[Dict[str, Any]]:

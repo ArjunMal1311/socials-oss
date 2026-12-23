@@ -132,11 +132,13 @@ def main() -> None:
         sys.exit(1)
     for idea in ideas:
         print(f"idea  {str(idea['id'])[:8]}  {idea.get('core_topic')}")
+    from socials.pipeline.script.show import script_text
     script = scripts.get_script_by_idea(str(ideas[0]["id"]))
     if script:
-        print(f"\nscript for {str(ideas[0]['id'])[:8]}:  hook \"{script.get('verbal_hook')}\"")
-    print("\nNext: put your own niche in profiles/example.yaml, add LLM_API_KEY and APIFY_TOKEN to .env, then\n"
-          "  socials profile apply profiles/example.yaml\n  socials utils <slug> refresh")
+        print(f"\nscript for {str(ideas[0]['id'])[:8]}:\n{script_text(script)}")
+    print("\nNext: copy profiles/example.yaml to profiles/my-niche.yaml, describe your niche, and put APIFY_TOKEN in .env\n"
+          "(a model key only if you don't use agent mode), then\n"
+          "  uv run socials profile apply profiles/my-niche.yaml\n  uv run socials utils my-niche refresh --dry-run")
     print("socials demo ok")
 
 

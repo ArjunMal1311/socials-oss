@@ -1,0 +1,115 @@
+# The skills shown in README.md. After a change run: uv run python scripts/skills_readme.py
+# full_repo = true: the skill uses files outside its folder, so it can't be installed alone.
+# A skill with docs/previews/<id>.webp shows its preview; the others are listed in a table.
+
+# Folders left out of the README on purpose.
+hidden = [
+  "directing-stickman-videos",  # used by stickman-video, not on its own
+]
+
+[[group]]
+title = "No camera needed"
+about = "Start from a script or a voiceover."
+skill = [
+  { id = "stickman-video", what = "A socials script as a voiced, captioned whiteboard video; every stick figure is drawn one stroke at a time. About $2 of agent tokens a video.", full_repo = true },
+  { id = "duo-explainer", what = "A faceless Q&A reel: two cartoon characters ask and answer over gameplay, with real screenshots of the tool." },
+  { id = "paper-story-film", what = "A voiceover as a documentary paper-collage film: public-domain cut-outs, torn-paper wipes, numbers counting up." },
+  { id = "map-documentary", what = "A script and its voiceover as a true-story map documentary: tilted satellite flyovers on the real site, rings and pins, a route drawn on a printed atlas, giant numbers counting up." },
+  { id = "map-timeline", what = "A map, your pictures and a list of dates as a history reel: the camera flies in, the shot becomes a taped photo, a timeline draws itself. Attach your own map, pictures and sound, or try it with the public-domain ones included." },
+]
+
+[[group]]
+title = "From your talking clip"
+about = "Give it one clip of you talking and get the edit back."
+skill = [
+  { id = "filler-cut", what = "Cuts ums, false starts and long pauses, with a report and a preview of every cut." },
+  { id = "caption-pack", what = "Word-timed captions in six styles, chosen per beat." },
+  { id = "overlay-fx", what = "Six effects drawn around you: a search bar that types, logos that land, a mind map, the real page behind your head, lyric captions, a wall of your videos." },
+  { id = "storyboard-edit", what = "Plans the whole edit line by line on a storyboard. You approve it, then it renders." },
+  { id = "bold-caption-edit", what = "Every pause cut, big captions 1-3 words at a time, punch-ins, a sound on every key word." },
+  { id = "big-word-edit", what = "One huge key word per phrase behind your head, punch-ins, whip blurs." },
+  { id = "slam-word-edit", what = "The room goes dark, a neon word slams in behind you on every beat." },
+  { id = "extrude-title-edit", what = "Key words land as huge 3D titles, numbers count up." },
+  { id = "gold-karaoke-edit", what = "Warm gold edit whose look changes every beat, karaoke captions." },
+  { id = "paper-explainer", what = "Your clip on cream paper, words underlined and circled by hand." },
+  { id = "glass-card-edit", what = "Wine-red studio backdrop, glass phone card behind your head." },
+  { id = "glass-ribbon-edit", what = "Violet room, a glowing glass ribbon behind you, a card that ticks as you talk." },
+  { id = "layer-edit", what = "Chrome word behind your head, wave, radar and gauge graphics in your room." },
+  { id = "lime-script-edit", what = "Dark cinematic look, lime captions, retro pop-up windows." },
+  { id = "pill-caption-edit", what = "Terracotta documentary look, caption blocks that build word by word." },
+  { id = "podcast-graph-edit", what = "Clean podcast look with chart scenes and a name lower third." },
+  { id = "numbered-list-edit", what = "A list in your clip becomes Number One / Two / Three scenes." },
+  { id = "split-tool-edit", what = "A tool tutorial: you below, the tool's page on top, its lines highlighted as you say them." },
+  { id = "sticky-note-edit", what = "Sticky notes slap on around you as each fact is said." },
+  { id = "poster-collage", what = "You cut out in front of a new 1980s poster on every line." },
+  { id = "grade-match", what = "Any clip graded to the look of a reference image or reel, with a `.cube` LUT you can reuse." },
+]
+
+[[group]]
+title = "A topic as a scene"
+about = "Type a topic. Get a designed scene of 6 or 7 seconds, drawn in code."
+skill = [
+  { id = "paper-collage", what = "A torn-paper photo collage: one big cut-out, a serif headline behind it, three fact tags." },
+  { id = "flat-glow", what = "Glowing flat shapes on deep purple: cause and effect in three steps, light running between them." },
+  { id = "storybook", what = "A hand-painted scene that starts on a detail and pulls back, with captions on torn paper." },
+  { id = "type-it-reel", what = "A finished reel from those scenes: a phone types the command, the scene fills the screen, a comment card closes it. Voice, effects and music from ElevenLabs (your own key).", full_repo = true },
+]
+
+[[group]]
+title = "A short animation from one line"
+about = "Silent clips of 5 or 6 seconds to drop into a reel. No paid API."
+skill = [
+  { id = "graph", what = "Your numbers as a chart that builds itself.", by = "Maverick Maltin", url = "https://github.com/maverickmaltin/claude-animate-skills" },
+  { id = "stick-figure", what = "A question acted out by stick figures, with speech bubbles.", by = "Maverick Maltin", url = "https://github.com/maverickmaltin/claude-animate-skills" },
+  { id = "minimal-graphics", what = "An idea shown with a few dots and shapes: spread, flow, cycle, converge or compare.", by = "Maverick Maltin", url = "https://github.com/maverickmaltin/claude-animate-skills" },
+  { id = "breakdown", what = "A product turning in 3D, pulled apart, every part labelled.", by = "Maverick Maltin", url = "https://github.com/maverickmaltin/claude-animate-skills" },
+  { id = "map-route", what = "Two places on a 3D map with the real route drawing itself (needs internet).", by = "Maverick Maltin", url = "https://github.com/maverickmaltin/claude-animate-skills" },
+]
+
+[[group]]
+title = "A look you know, from one line"
+about = "Silent clips of 4 or 5 seconds, drawn in code. Run `bash .claude/kit/setup.sh` once first: these share `.claude/kit`, so copy that folder too if you take one elsewhere."
+note = "The flat ones render in seconds. The 3D ones took 2 to 5 minutes on a laptop without GPU rendering, `anthropic` and `vox` 12 to 20. Add `--snap 1.5,3` to see frames first. They are named after the looks they make and are not affiliated with or endorsed by any of those games, companies or people."
+skill = [
+  { id = "ps2", what = "A 2000s open-world chase: wet neon streets, wanted stars, a gold title.", by = "Artem Novitckii", url = "https://github.com/artemnovitckii/claude-animation-skills", full_repo = true },
+  { id = "sims", what = "A life-sim kitchen going wrong, need bars dropping.", by = "Artem Novitckii", url = "https://github.com/artemnovitckii/claude-animation-skills", full_repo = true },
+  { id = "roblox", what = "A blocky classroom where the floor turns to lava.", by = "Artem Novitckii", url = "https://github.com/artemnovitckii/claude-animation-skills", full_repo = true },
+  { id = "minecraft", what = "A house building itself block by block.", by = "Artem Novitckii", url = "https://github.com/artemnovitckii/claude-animation-skills", full_repo = true },
+  { id = "low-poly", what = "A PS1-era station scene: a dog waits, a train passes, snow falls.", by = "Artem Novitckii", url = "https://github.com/artemnovitckii/claude-animation-skills", full_repo = true },
+  { id = "kurzgesagt", what = "A flat-vector space question with a payoff tag.", by = "Artem Novitckii", url = "https://github.com/artemnovitckii/claude-animation-skills", full_repo = true },
+  { id = "vox", what = "A paper-map explainer with a pop-up headline and a marker swipe.", by = "Artem Novitckii", url = "https://github.com/artemnovitckii/claude-animation-skills", full_repo = true },
+  { id = "anthropic", what = "One locked horizon while whole worlds cut around it.", by = "Artem Novitckii", url = "https://github.com/artemnovitckii/claude-animation-skills", full_repo = true },
+  { id = "dan-koe", what = "One white dot growing into a branching tree on black.", by = "Artem Novitckii", url = "https://github.com/artemnovitckii/claude-animation-skills", full_repo = true },
+  { id = "zach-d-films", what = "A 3D cartoon \"what if\" short with captions timed to your voiceover.", by = "Artem Novitckii", url = "https://github.com/artemnovitckii/claude-animation-skills", full_repo = true },
+]
+
+[[group]]
+title = "Animate anything in code"
+about = "For characters, pixel art, maths and short films."
+skill = [
+  { id = "rossark-motion-skill", what = "Drawn characters that breathe, blink, look and act.", by = "rossark0", url = "https://github.com/rossark0/rossark-motion-skill" },
+  { id = "manimce-best-practices", what = "The Manim code for it: equations, graphs, 3D.", by = "Adithya S K", url = "https://github.com/adithya-s-k/manim_skill" },
+  { id = "manim-composer", what = "A scene-by-scene plan for a maths or science explainer.", by = "Adithya S K", url = "https://github.com/adithya-s-k/manim_skill" },
+  { id = "animate", what = "A short film with its own score, in seven styles or one matched to your references.", by = "cth9191", url = "https://github.com/cth9191/animate" },
+  { id = "pixelfx", what = "244 pixel-art effects, and a way to make new ones.", by = "Patch", url = "https://github.com/patch-gg/pixelfx" },
+]
+
+[[group]]
+title = "From a video you already have"
+about = "Cut a long video into clips, or rebuild an animation in code."
+skill = [
+  { id = "clipify", what = "The best moments of a long video as captioned vertical clips.", by = "Louise de Sadeleer", url = "https://github.com/louisedesadeleer/clipify" },
+  { id = "reanimate", what = "An animation you like rebuilt in your code, then compared with the original frame by frame.", by = "Niaz Morshed", url = "https://github.com/NiazMorshed2007/reanimate" },
+]
+
+[[group]]
+title = "Find, write and check"
+about = "The skills socials itself uses, before and after the edit."
+skill = [
+  { id = "account-warmup", what = "New account? A day-by-day plan you do by hand on your phone, and a check that says when to start posting.", full_repo = true },
+  { id = "agent-mode", what = "Runs the research with your coding agent as the model.", full_repo = true },
+  { id = "write-script", what = "Turns an idea you picked into a script in your voice.", full_repo = true },
+  { id = "hook-study", what = "Studies how an account grabs attention in the first 3 seconds.", full_repo = true },
+  { id = "why-stuck", what = "Compares your reels with the top ones and names the 3 biggest gaps.", full_repo = true },
+  { id = "reel-check", what = "Finds faults in a finished video before you post it, and shows how it differs from your best and weakest reels.", full_repo = true },
+]

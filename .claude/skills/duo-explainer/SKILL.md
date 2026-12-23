@@ -15,7 +15,7 @@ The user gives an idea. You research it, write a short Q&A script, pick the scre
 ```bash
 python3 -m venv .venv && .venv/bin/pip install pillow numpy kokoro-onnx soundfile "yt-dlp[default]"
 ```
-Also needs `ffmpeg`, Google Chrome or Chromium, and Node 18+. The voices run through `npx hyperframes@latest tts`; on first use it downloads the Kokoro voice model into `~/.cache/hyperframes/` (outside this folder).
+Also needs `ffmpeg`, Google Chrome or Chromium, and Node 22.19+. The voices run through `npx hyperframes@latest tts`; on first use it downloads the Kokoro voice model into `~/.cache/hyperframes/` (outside this folder).
 
 Run every command below **from this skill folder**, with `.venv/bin/python`. Reel folders can live anywhere; pass their path.
 

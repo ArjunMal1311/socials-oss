@@ -26,3 +26,12 @@ profiles/*.yaml
 # The stickman-video skill's own setup (its scripts/setup.sh): Node packages and Python environment
 .claude/skills/directing-stickman-videos/node_modules/
 .claude/skills/stickman-video/.venv/
+
+# The animation styles' shared kit (.claude/kit/setup.sh) and other skills' own setups and output
+.claude/kit/node_modules/
+.claude/kit/vendor/
+.claude/kit/models/
+.claude/kit/.venv/
+.claude/skills/reanimate/scripts/node_modules/
+.claude/skills/pixelfx/records/
+.reanimate/

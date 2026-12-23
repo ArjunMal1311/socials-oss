@@ -37,3 +37,11 @@ uv run ruff check --select F src tests
 
 One change per pull request, tests and `socials demo` passing, and a description of the behaviour change. For a prompt
 change, include a before/after on the demo data or on a niche of your own.
+
+## Adding a skill
+
+1. Put the folder in `.claude/skills/<name>/` with a `SKILL.md` (and the author's `LICENSE` if it came from another repo).
+2. Add one line for it to `docs/skills.toml`.
+3. If it makes a video, save a short preview it really made as `docs/previews/<name>.webp`, 240 px wide:
+   `ffmpeg -t 5 -i clip.mp4 -vf "fps=10,scale=240:-2" -c:v libwebp_anim -quality 50 -loop 0 -an docs/previews/<name>.webp`
+4. Run `uv run python scripts/skills_readme.py`. It rewrites the skills part of the README; the tests fail until you do.

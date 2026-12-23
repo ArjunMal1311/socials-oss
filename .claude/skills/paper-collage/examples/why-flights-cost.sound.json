@@ -1,0 +1,41 @@
+{
+ "effects": {
+  "slap": {
+   "prompt": "single sheet of paper slapped down on a wooden table, dry, close",
+   "seconds": 0.6,
+   "gain": -5
+  },
+  "plane": {
+   "prompt": "small jet airplane flying past quickly from left to right",
+   "seconds": 1.6,
+   "gain": -12
+  },
+  "scribble": {
+   "prompt": "quick pencil line drawn on paper in one stroke",
+   "seconds": 0.5,
+   "gain": -9
+  },
+  "marker": {
+   "prompt": "highlighter marker swiped once across paper, squeaky felt tip",
+   "seconds": 0.5,
+   "gain": -9
+  },
+  "pin": {
+   "prompt": "push pin pressed into cork board, small crisp tick",
+   "seconds": 0.5,
+   "keep": 0.25,
+   "gain": -9
+  },
+  "whoosh": {
+   "prompt": "soft airy whoosh, short",
+   "seconds": 0.7,
+   "gain": -12
+  }
+ },
+ "music": {
+  "prompt": "minimal upbeat lo-fi electronic background loop, soft plucks and light percussion, curious mood, instrumental, no vocals",
+  "seconds": 22,
+  "influence": 0.4,
+  "gain": -17
+ }
+}

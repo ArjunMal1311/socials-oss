@@ -6,6 +6,7 @@ Frames: one every max(2 s, duration / MAX_FRAMES), scaled to 512 px wide (env RE
 Transcript: faster-whisper (optional; `pip install faster-whisper`, model from WHISPER_MODEL, default "base").
 Without it the parts say there is no transcript.
 """
+import importlib.util
 import json
 import os
 import subprocess
@@ -52,8 +53,13 @@ def extract_frames(path: str, workdir: str, max_frames: int) -> List[tuple]:
     return frames
 
 
-def transcribe(path: str) -> Optional[str]:
-    """'[0.0-2.4] words' lines, '' for a silent video, None when faster-whisper is missing or fails."""
+def has_whisper() -> bool:
+    return importlib.util.find_spec("faster_whisper") is not None
+
+
+def speech(path: str) -> Optional[dict]:
+    """{"language": "en", "lines": [[start, end, "words"], ...]}; no lines for a silent video, None when faster-whisper
+    is missing or fails."""
     global _whisper_model
     try:
         import numpy as np
@@ -63,15 +69,22 @@ def transcribe(path: str) -> Optional[str]:
     pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
                          capture_output=True).stdout
     if not pcm:
-        return ""   # no audio track
+        return {"language": None, "lines": []}   # no audio track
     try:
         if _whisper_model is None:
             _whisper_model = WhisperModel(os.getenv("WHISPER_MODEL", "base"), device="cpu", compute_type="int8")
         audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
-        segments, _info = _whisper_model.transcribe(audio, vad_filter=True)
-        return "\n".join(f"[{s.start:.1f}-{s.end:.1f}] {s.text.strip()}" for s in segments if s.text.strip())
+        segments, info = _whisper_model.transcribe(audio, vad_filter=True)
+        lines = [[round(s.start, 1), round(s.end, 1), s.text.strip()] for s in segments if s.text.strip()]
+        return {"language": info.language, "lines": lines}
     except Exception:
         return None
+
+
+def transcribe(path: str) -> Optional[str]:
+    """'[0.0-2.4] words' lines, '' for a silent video, None when faster-whisper is missing or fails."""
+    said = speech(path)
+    return None if said is None else "\n".join(f"[{a:.1f}-{b:.1f}] {text}" for a, b, text in said["lines"])
 
 
 def digest_video(video: Blob, with_frames: bool = True) -> List[Part]:

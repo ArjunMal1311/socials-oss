@@ -10,7 +10,7 @@ description: Cut filler words (um, uh), false starts (a word or phrase said twic
 cd <this skill folder>
 python3 -m venv .venv && .venv/bin/pip install --no-cache-dir -r requirements.txt
 ```
-Also needs `ffmpeg` and Node 18+ (`npx hyperframes@latest`).
+Also needs `ffmpeg` and Node 22.19+ (`npx hyperframes@latest`).
 
 ## Steps
 1. **Find:** `scripts/run.sh find <clip> <workdir>` - transcribes with a prompt that keeps fillers and repeats, prints every word with its number.

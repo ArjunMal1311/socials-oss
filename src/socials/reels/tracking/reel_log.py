@@ -11,7 +11,7 @@ from socials.utils.paths import get_project_root
 
 COLUMNS = [
     "post_url", "label", "idea_id", "posted_on", "hook_score", "total_score",
-    "views", "saves", "shares", "comments", "follows",
+    "views", "likes", "saves", "shares", "comments", "follows",
     "three_sec_hold_pct", "avg_watch_sec",
     "style", "hook_type", "structure", "shape", "voice",
     "notes",
@@ -26,6 +26,7 @@ ALIASES = {
     "hook_score": ["hook_score"],
     "total_score": ["total_score"],
     "views": ["views", "plays", "video_views", "play_count", "views_count"],
+    "likes": ["likes", "like_count", "likes_count"],
     "saves": ["saves", "saved"],
     "shares": ["shares", "sends", "shared"],
     "comments": ["comments", "comments_count"],

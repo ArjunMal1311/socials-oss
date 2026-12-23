@@ -59,7 +59,7 @@ def cmd_ideas(args) -> int:
     return 0
 
 
-METRIC_FLAGS = {"views": "views", "saves": "saves", "shares": "shares", "comments": "comments",
+METRIC_FLAGS = {"views": "views", "saves": "saves", "shares": "shares", "comments": "comments", "likes": "likes",
                 "follows": "follows", "hold_3s": "three_sec_hold_pct", "avg_watch": "avg_watch_sec"}
 STYLE_FLAGS = {"style": "style", "hook_type": "hook_type", "structure": "structure", "shape": "shape"}
 
@@ -118,9 +118,37 @@ def cmd_add(args) -> int:
     return 0
 
 
-def cmd_summary(args) -> int:
-    """Write tracking-<date>.md, tracking-latest.md and ideas.csv."""
+def cmd_sync(args) -> int:
+    """Pull Insights for the log's reels and update their numbers."""
+    from socials.reels.tracking import insights_sync
     path = args.file or reel_log.default_path(args.profile)
+    try:
+        result = insights_sync.sync(args.profile, path, add_days=args.add_days)
+    except Exception as e:
+        print(f"Insights sync failed: {e}")
+        return 1
+    print(f"Insights sync → {path}: {result['updated']} updated, {result['added']} added, {result['skipped']} skipped.")
+    return 0
+
+
+def _sync_if_configured(profile: str, path: str) -> None:
+    """Fresh numbers before a summary. A profile with no Instagram token keeps the numbers typed into the log."""
+    from socials.reels.publish.graph_publish import configured
+    from socials.reels.tracking import insights_sync
+    if not configured(profile):
+        return
+    try:
+        result = insights_sync.sync(profile, path)
+        print(f"Insights sync: {result['updated']} updated, {result['added']} added.")
+    except Exception as e:
+        log(f"Insights sync skipped, using the numbers already in the log: {e}", True, is_warning=True)
+
+
+def cmd_summary(args) -> int:
+    """Sync Insights when the profile has a token (unless --no-sync), then write tracking-<date>.md, tracking-latest.md and ideas.csv."""
+    path = args.file or reel_log.default_path(args.profile)
+    if not args.no_sync:
+        _sync_if_configured(args.profile, path)
     try:
         rows = reel_log.read_rows(path)
     except ValueError as e:
@@ -171,16 +199,23 @@ def cmd_compare(args) -> int:
 
 
 def main(argv=None) -> int:
-    """Parse the tracking subcommand (ideas, add, summary, compare) and run it."""
+    """Parse the tracking subcommand (ideas, add, sync, summary, compare) and run it."""
     parser = argparse.ArgumentParser(description="Reel tracking")
     parser.add_argument("profile")
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("ideas", "add", "summary", "compare"):
+    for name in ("ideas", "add", "sync", "summary", "compare"):
         p = sub.add_parser(name)
         p.add_argument("--file", help="reel log path (default reports/reels/<profile>/reels.jsonl)")
         p.add_argument("--verbose", "-v", action="store_true")
         if name in ("ideas", "summary"):
             p.add_argument("--days", type=int, default=7, help="window for ideas/scripts (default 7)")
+        if name == "sync":
+            p.add_argument("--add-days", dest="add_days", type=int, default=90,
+                           help="add reels not yet in the log if posted within this many days (default 90); "
+                                "reels already in the log are refreshed at any age")
+        if name == "summary":
+            p.add_argument("--no-sync", dest="no_sync", action="store_true",
+                           help="skip the Instagram Insights pull and use the numbers already in the log")
         if name == "compare":
             p.add_argument("reel", help="the reel's post URL or label")
         if name == "add":
@@ -189,7 +224,7 @@ def main(argv=None) -> int:
             p.add_argument("--posted-on", help="YYYY-MM-DD (default today for a new reel)")
             p.add_argument("--label", help="short name for the reel, e.g. pasta-swap")
             p.add_argument("--notes")
-            for flag in ("views", "saves", "shares", "comments", "follows"):
+            for flag in ("views", "likes", "saves", "shares", "comments", "follows"):
                 p.add_argument(f"--{flag}", type=float)
             p.add_argument("--hold-3s", dest="hold_3s", type=float, help="3-second hold %%")
             p.add_argument("--skip-rate", dest="skip_rate", type=float, help="Insights skip rate %% (hold = 100 - skip)")
@@ -199,7 +234,8 @@ def main(argv=None) -> int:
             p.add_argument("--structure", help="from the audit: problem_solution, but_therefore, listicle, story, ...")
             p.add_argument("--shape", help="from the audit: content shape, e.g. tutorial_howto, myth_bust")
     args = parser.parse_args(argv)
-    return {"ideas": cmd_ideas, "add": cmd_add, "summary": cmd_summary, "compare": cmd_compare}[args.command](args)
+    return {"ideas": cmd_ideas, "add": cmd_add, "summary": cmd_summary, "compare": cmd_compare,
+            "sync": cmd_sync}[args.command](args)
 
 
 if __name__ == "__main__":

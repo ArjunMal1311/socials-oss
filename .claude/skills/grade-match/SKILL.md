@@ -10,7 +10,7 @@ description: Give any clip the colour look of a reference image or reel - builds
 cd <this skill folder>
 python3 -m venv .venv && .venv/bin/pip install --no-cache-dir -r requirements.txt
 ```
-Also needs `ffmpeg` and Node 18+ (`npx hyperframes@latest`).
+Also needs `ffmpeg` and Node 22.19+ (`npx hyperframes@latest`).
 
 ## Steps
 1. `scripts/run.sh <clip> <reference image or video> <workdir> [strength]` (strength 0-1, default 0.85).

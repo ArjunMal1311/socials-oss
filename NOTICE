@@ -11,9 +11,46 @@ This product bundles directing-stickman-videos by doorlessai
 .claude/skills/directing-stickman-videos (see the LICENSE file there). Each
 music and sound file in its audio library keeps its own licence and credit.
 
+This product bundles five skills from claude-animate-skills by Maverick Maltin
+(https://github.com/maverickmaltin/claude-animate-skills, commit 69c7117), MIT
+licence: graph, stick-figure, minimal-graphics, breakdown and map-route in
+.claude/skills (see the LICENSE file in each). They load Inter and Nunito from
+Google Fonts, three.js (MIT) and MapLibre GL JS (BSD-3) at run time. map-route
+uses map data (c) OpenStreetMap contributors (ODbL), tiles by OpenFreeMap and
+routes by OSRM; keep the attribution line on every map video.
+
+This product bundles the skills below, all MIT licence (see the LICENSE file in
+each folder), with these changes:
+- anthropic, dan-koe, kurzgesagt, low-poly, minecraft, ps2, roblox, sims, vox,
+  zach-d-films and the shared .claude/kit, from claude-animation-skills by Artem
+  Novitckii (https://github.com/artemnovitckii/claude-animation-skills, commit
+  e225238). Changed: the voice script sits inside zach-d-films. The skills are
+  named after the looks they make and are not affiliated with or endorsed by any
+  game, company, channel or person. GSAP (GreenSock standard licence) and
+  three.js (MIT) are downloaded by kit/setup.sh, not bundled. The kit's fonts
+  are under the SIL Open Font License 1.1 (kit/fonts/OFL-*.txt).
+- animate by cth9191 (https://github.com/cth9191/animate, commit 7e5eb56).
+  Changed: the character in the math style was redrawn.
+- clipify by Louise de Sadeleer (https://github.com/louisedesadeleer/clipify,
+  commit 4cf39e7). Unchanged; its preview picture is left out.
+- pixelfx by Patch (https://github.com/patch-gg/pixelfx, commit 5294518), with
+  parts by Hugo Duprez and rehan-remade (see its NOTICE.md). Changed: runs from
+  the skill folder, a note on video added, the publishing section and gallery
+  left out.
+- reanimate by Niaz Morshed (https://github.com/NiazMorshed2007/reanimate, commit
+  3f7a55a). Unchanged.
+- rossark-motion-skill by rossark0
+  (https://github.com/rossark0/rossark-motion-skill, commit a64ec17). Changed:
+  templates/web and scripts/render.py added for video, the demo left out.
+- manim-composer and manimce-best-practices by Adithya S Kolavi
+  (https://github.com/adithya-s-k/manim_skill, commit cef0450). Changed: shorter
+  headers, a note on running it, and the example scripts left out because they
+  derive from 3Blue1Brown code under a non-commercial licence.
+
 The video skills in .claude/skills bundle these fonts, each under the SIL Open
 Font License 1.1 (the OFL-*.txt file next to each font): Inter, Archivo, Anton,
-Great Vibes, Instrument Serif and Playfair Display.
+Great Vibes, Instrument Serif, Playfair Display, EB Garamond, DM Serif Display and
+JetBrains Mono.
 
 duo-explainer downloads gameplay footage at run time from "Orbital - No
 Copyright Gameplay" (free to use, monetization allowed); it is not bundled.

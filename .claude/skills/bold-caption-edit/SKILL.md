@@ -12,7 +12,7 @@ Input: one raw talking-head clip (any size; centre-cropped to 9:16). Output: `<w
 cd <this skill folder>
 python3 -m venv .venv && .venv/bin/pip install --no-cache-dir -r requirements.txt
 ```
-Also needs `ffmpeg` and Node 18+ (`npx hyperframes@latest`).
+Also needs `ffmpeg` and Node 22.19+ (`npx hyperframes@latest`).
 
 ## Steps
 1. **Plan:** `scripts/run.sh plan <clip> <workdir>` (`MODEL=medium.en` hears names better). Prints the caption chunks with key words in [brackets].

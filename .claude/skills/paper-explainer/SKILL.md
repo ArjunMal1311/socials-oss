@@ -12,7 +12,7 @@ Input: one raw clip with speech (any size). Best at 8-30 s. Output: `<workdir>/o
 cd <this skill folder>
 python3 -m venv .venv && .venv/bin/pip install --no-cache-dir -r requirements.txt
 ```
-Also needs `ffmpeg` and Node 18+ (HyperFrames runs through `npx hyperframes@latest`).
+Also needs `ffmpeg` and Node 22.19+ (HyperFrames runs through `npx hyperframes@latest`).
 
 ## Steps
 1. **Plan:** `scripts/run.sh plan <clip> <workdir>` (`MODEL=small.en` hears names better). It writes `<workdir>/plan.json` and prints every word with its index and the planned sections.

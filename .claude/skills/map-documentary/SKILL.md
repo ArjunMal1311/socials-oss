@@ -15,7 +15,7 @@ It is for true stories only. Every place is a real coordinate, every number is o
 cd <this skill folder>
 python3 -m venv .venv && .venv/bin/pip install --no-cache-dir -r requirements.txt
 ```
-Also needs `ffmpeg` and Node 18+ (`npx hyperframes@latest`). Needs internet for the map tiles (and to look places up).
+Also needs `ffmpeg` and Node 22.19+ (`npx hyperframes@latest`). Needs internet for the map tiles (and to look places up).
 
 ## Before you start: the script and the voice
 1. Write the script with the `write-script` skill (or take one the user has). Good shapes: a hook that names the place or the

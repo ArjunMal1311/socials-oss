@@ -259,7 +259,7 @@ def render_markdown(profile: str, s: Dict[str, Any], today: str) -> str:
         f"{_fmt(t['median_hours_research_to_script'])}, idea → last edit {_fmt(t['median_hours_idea_to_final'])}",
     ]
     if s["scripts"]:
-        lines += ["", "| script | idea | hook | total | edit % | Aria edits | idea → script (h) |", "|---|---|---|---|---|---|---|"]
+        lines += ["", "| script | idea | hook | total | edit % | Your edits | idea → script (h) |", "|---|---|---|---|---|---|---|"]
         for m in sorted(s["scripts"], key=lambda m: m["script_generated_at"]):
             lines.append(f"| {m['script_generated_at']:%m-%d} | {m['short_id']} {m['core_topic'][:40]} | {_fmt(m['hook_score'])} "
                          f"| {_fmt(m['total_score'])} | {_fmt(m['edit_pct'], '%')} | {m['edit_turns']} | {_fmt(m['hours_idea_to_script'])} |")

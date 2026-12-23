@@ -1,3 +1,7 @@
+import json
+
+import pytest
+
 from socials.pipeline.script import save_skill_script as sss
 from socials.reels.tracking.idea_metrics import edit_pct
 
@@ -6,6 +10,12 @@ SHARE = {"driver": "Social Currency", "recipient": "a teammate still writing reg
          "sendLine": "you didn't know this parses receipts?", "portableFact": "it reads 2,000 rows in 3.5s"}
 FINDINGS = "=== FINDINGS ===\nMEASURED RESULTS:\n- 2,000 rows — parsed — 3.5s on my laptop\n=== END ==="
 
+THINKING = {"belief": "people type receipts by hand", "opinion": "a parser should be the default now",
+            "because": "it read 2,000 rows in 3.5s", "different": "nobody says to drop the regex",
+            "said_in": "It reads 2,000 rows in 3.5s"}
+VOICES = [{"url": f"https://www.instagram.com/reel/R{i}/", "user": f"c{i}", "plays": 1000 * i,
+           "transcript": f"creator {i} talks about invoices and scanning paper at the office", "caption": ""} for i in (1, 2, 3)]
+
 
 def _payload(**over):
     p = {"idea_id": IDEA, "hook": "It reads 2,000 rows in 3.5s", "beats": ["I ran it on my receipts.", "No regex."],
@@ -13,7 +23,7 @@ def _payload(**over):
          "share": SHARE, "findings": FINDINGS, "sources": ["https://github.com/x/y"],
          "similar_reels": [{"url": f"https://www.instagram.com/reel/R{i}/", "plays": 1000 * i, "hook": f"hook {i}"}
                            for i in (1, 2, 3)],
-         "track": "creator", "shape_from": "https://www.instagram.com/reel/R3/",
+         "thinking": THINKING, "topic_voices": sss.TEST_VOICES, "track": "creator", "shape_from": "https://www.instagram.com/reel/R3/",
          "context_used": list(sss.REQUIRED_CONTEXT),
          "style_from": [f"https://www.instagram.com/p/OWN{i}/" for i in (1, 2, 3)],
          "source_transcripts": [{"url": f"https://www.instagram.com/reel/R{i}/", "plays": 1000 * i, "text": "word " * 40}
@@ -24,6 +34,7 @@ def _payload(**over):
 
 def test_script_must_be_checked_against_his_own_reels(monkeypatch, capsys):
     _stub(monkeypatch)
+    monkeypatch.setattr(sss, "own_reels_read", lambda *a: 5)
     assert sss.save("my-niche", _payload(style_from=["https://www.instagram.com/p/OWN1/"])) == 1
     assert "style_from" in capsys.readouterr().out and not _Scripts.rows
 
@@ -105,10 +116,18 @@ class _Ideas:
         _Ideas.status[idea_id] = status
 
 
+@pytest.fixture(autouse=True)
+def _voices_file(monkeypatch, tmp_path_factory):
+    path = tmp_path_factory.mktemp("voices") / "topic-voices.json"
+    path.write_text(json.dumps({"reels": VOICES}))
+    monkeypatch.setattr(sss, "TEST_VOICES", str(path), raising=False)
+
+
 def _stub(monkeypatch, rows=()):
     _Scripts.rows, _Ideas.status = [dict(r) for r in rows], {}
     monkeypatch.setattr(sss, "InstagramScriptsStorage", _Scripts)
     monkeypatch.setattr(sss, "InstagramIdeasStorage", _Ideas)
+    monkeypatch.setattr(sss.originality, "borrowed_ideas", lambda *a, **k: ("keep", []))  # no model call
     monkeypatch.setattr(sss, "_creator_context", lambda profile: {})  # no off_limits: no DB read, no model call
     monkeypatch.setattr(sss, "style_reference_codes", lambda profile: frozenset())  # the real reference file is not read
 
@@ -233,7 +252,7 @@ def test_planned_style_is_saved_with_the_script(monkeypatch):
 
 def test_script_without_researched_reels_is_not_saved(monkeypatch, capsys):
     _stub(monkeypatch)
-    assert sss.save("my-niche", _payload(similar_reels=[])) == 1
+    assert sss.save("my-niche", _payload(similar_reels=[{"url": "u", "plays": 5}])) == 1
     assert "no research on similar reels" in capsys.readouterr().out
     assert sss.save("my-niche", _payload(similar_reels=[{"url": "u", "plays": 5, "hook": "h"}] * 2)) == 1
 
@@ -289,7 +308,17 @@ def test_no_off_limits_list_means_the_model_is_never_asked(monkeypatch):
 def test_the_check_comes_after_the_cheap_checks_so_a_structural_failure_costs_no_model_call(monkeypatch):
     _stub(monkeypatch)
     calls = _judge(monkeypatch, {"verdict": "keep"})
+    monkeypatch.setattr(sss, "own_reels_read", lambda *a: 5)
     assert sss.save("my-niche", _payload(style_from=[])) == 1 and calls == []
+
+
+def test_a_new_account_with_no_reels_can_save_a_script_and_sees_it(monkeypatch, capsys):
+    _stub(monkeypatch)
+    monkeypatch.setattr(sss, "own_reels_read", lambda *a: 0)
+    p = _payload(style_from=[])
+    assert sss.save("my-niche", p) == 0
+    out = capsys.readouterr().out
+    assert "voice in your profile" in out and p["hook"] in out and "Film it" in out
 
 
 def test_a_script_with_no_idea_row_is_checked_too(monkeypatch, tmp_path, capsys):
@@ -298,3 +327,47 @@ def test_a_script_with_no_idea_row_is_checked_too(monkeypatch, tmp_path, capsys)
     _judge(monkeypatch, {"verdict": "revise", "reasons": ["off-limits topic"]})
     assert sss.save("my-niche", _payload(idea_id=None)) == 1
     assert not list(tmp_path.rglob("*.json"))
+
+
+# ---- an opinion of its own, and nobody else's words -----------------------------------------
+
+def _refused(monkeypatch, capsys, reason, **over):
+    _stub(monkeypatch)
+    assert sss.save("my-niche", _payload(**over)) == 1
+    assert reason in capsys.readouterr().out and not _Scripts.rows
+
+
+def test_a_script_with_no_opinion_is_refused(monkeypatch, capsys):
+    _refused(monkeypatch, capsys, "thinking.opinion is missing", thinking={**THINKING, "opinion": ""})
+    _refused(monkeypatch, capsys, "not a line of the script", thinking={**THINKING, "said_in": "this line is nowhere in it"})
+
+
+def test_a_news_reel_can_waive_the_opinion(monkeypatch):
+    _stub(monkeypatch)
+    assert sss.save("my-niche", _payload(thinking=None, thinking_waived="the creator wants news only")) == 0
+
+
+def test_other_creators_must_be_looked_at_first(monkeypatch, capsys):
+    _refused(monkeypatch, capsys, "topic_voices is missing", topic_voices=None)
+    _refused(monkeypatch, capsys, "could not be read", topic_voices="/nope.json")
+
+
+def test_words_copied_from_another_reel_are_refused(monkeypatch, capsys):
+    _refused(monkeypatch, capsys, "is also in @c1",
+             beats=["I ran it on my receipts.", "It talks about invoices and scanning paper at the office."])
+
+
+def test_the_voices_file_fills_similar_reels_and_transcripts():
+    filled = sss.originality.fill_from_voices({}, VOICES)
+    assert [r["plays"] for r in filled["similar_reels"]] == [1000, 2000, 3000] and len(filled["source_transcripts"]) == 3
+
+
+def test_reworded_lines_are_listed_but_still_saved(monkeypatch, capsys):
+    _stub(monkeypatch)
+    monkeypatch.setattr(sss.originality, "borrowed_ideas", lambda *a, **k: ("revise", ["ours repeats theirs"]))
+    assert sss.save("my-niche", _payload()) == 0
+    assert "ours repeats theirs" in capsys.readouterr().out
+    assert _Scripts.rows[0]["quality_checklist"]["closenessWarnings"] == ["ours repeats theirs"]
+    monkeypatch.setattr(sss.originality, "borrowed_ideas", lambda *a, **k: ("unreadable", []))
+    assert sss.save("my-niche", _payload()) == 0
+    assert _Scripts.rows[0]["quality_checklist"]["closenessSkipped"] is True

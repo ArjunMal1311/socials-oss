@@ -26,6 +26,8 @@ COMMANDS = {
         "review": "socials.pipeline.ideas.review",
         "script": "socials.pipeline.script.script_generator",
         "analyze": "socials.pipeline.analyze.cli",
+        "winners": "socials.pipeline.ideas.own_winners",
+        "publish": "socials.reels.publish.publish_reels",
     },
     "utils": {
         "learning": "socials.pipeline.learn.learning",
@@ -33,6 +35,8 @@ COMMANDS = {
         "tracking": "socials.reels.tracking.tracking",
         "refresh": "socials.pipeline.refresh.apify_fetch",
         "targets": "socials.pipeline.targets.manage",
+        "voices": "socials.pipeline.research.topic_voices",
+        "hooks": "socials.pipeline.research.hook_study",
     },
 }
 NEEDS_PROFILE = {"instagram", "utils"}
@@ -50,8 +54,8 @@ USAGE = """usage:
   socials profile check <file.yaml>              what is missing or vague in a profile before it is used
   socials profile apply <file.yaml>              load a profile (niche, settings, accounts to learn from)
   socials profile export <slug> [--out file]
-  socials utils     <profile> refresh | learning | targets | tracking | profiling [args...]
-  socials instagram <profile> ideas | review | script | analyze [args...]
+  socials utils     <profile> refresh | learning | targets | tracking | profiling | voices | hooks [args...]
+  socials instagram <profile> ideas | review | script | analyze | winners | publish [args...]
 """
 
 

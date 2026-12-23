@@ -72,7 +72,7 @@ checks its own output and says `FAIL: <reason>` until it passes. Each has its ow
 | `duo-explainer` | A faceless Q&A reel: two cartoon characters ask and answer over gameplay, with real screenshots of the tool. |
 | `paper-story-film` | A voiceover as a documentary paper-collage film: public-domain cut-outs, torn-paper wipes, numbers counting up. |
 | `map-documentary` | A script and its voiceover as a true-story map documentary: tilted satellite flyovers on the real site, rings and pins, a route drawn on a printed atlas, giant numbers counting up. |
-| `map-timeline` | A map, your pictures and a list of dates as a history reel: the camera flies in, the shot becomes a taped photo, a timeline draws itself. You attach the map, pictures and sound; none ship with it. |
+| `map-timeline` | A map, your pictures and a list of dates as a history reel: the camera flies in, the shot becomes a taped photo, a timeline draws itself. Attach your own map, pictures and sound, or try it with the public-domain ones included. |
 
 **From your talking-head clip**
 

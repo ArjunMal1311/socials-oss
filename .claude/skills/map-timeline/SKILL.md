@@ -5,7 +5,8 @@ description: Turn a map, a few pictures and a list of dates into a vertical hist
 
 # /map-timeline: a place, then its story in dates
 
-This skill ships with no pictures, maps, fonts or sounds. **Everything on screen comes from the user, so ask for it first.**
+A video uses the user's own map, pictures and sound, **so ask for them first.** `example/` holds a NASA world map and six
+public-domain pictures to try the skill with; `example/CREDITS.md` says where each one is from. No sound ships with it.
 
 ## 1. Ask for their files
 
@@ -18,7 +19,7 @@ Ask for these in one message, and wait for the answer:
 5. **A sound file** (optional): music or a voiceover. Without one the video is silent.
 
 Ask whether they may use each file, and who to credit. Never fill a gap with a picture from the web, a drawn stand-in or a date from
-memory. If they have no pictures, point them to places with free ones (Wikimedia Commons, NASA, the Library of Congress) and let
+memory. If they only want to try it, or have no map, use the files in `example/`. If they have no pictures, point them to places with free ones (Wikimedia Commons, NASA, the Library of Congress) and let
 them choose. Each file has its own licence there, so they should check its page.
 
 ## 2. Setup check
@@ -71,6 +72,8 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/render.py" timeline.json --out timeline.mp4
 Open the sheet first. Check that the ring sits on the right place, no picture hides it, the caption fits and every date is readable.
 If something is missing, the script lists it: ask the user for that file instead of replacing it.
 
+To try it with no files of your own: `python3 "${CLAUDE_SKILL_DIR}/scripts/render.py" "${CLAUDE_SKILL_DIR}/example/timeline.json" --out example.mp4`
+
 ## 5. Hand over
 
 Give the MP4 path, the source of each date, and a credit line for each picture. Do not post it for them, and do not commit their
@@ -78,4 +81,4 @@ files to a repo.
 
 ## Licence
 
-Code: Apache 2.0 (this repo's `LICENSE`). The user's files keep their own licences.
+Code: Apache 2.0 (this repo's `LICENSE`). Pictures in `example/`: public-domain sources, see its `CREDITS.md`. The user's files keep their own licences.

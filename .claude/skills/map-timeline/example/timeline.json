@@ -1,0 +1,16 @@
+{
+  "map": "world.jpg",
+  "focus": [0.288, 0.443],
+  "zoom": 4,
+  "place": "Washington, D.C.",
+  "pictures": ["dome.webp", "sam.webp"],
+  "caption": "how did we get to space?",
+  "dates": [
+    {"year": "1958", "label": "NASA is founded"},
+    {"year": "1961", "label": "First American in space"},
+    {"year": "1969", "label": "First people on the Moon"},
+    {"year": "1981", "label": "First Space Shuttle flight"},
+    {"year": "2011", "label": "Last Space Shuttle flight"},
+    {"year": "2022", "label": "Artemis I flies around the Moon"}
+  ]
+}

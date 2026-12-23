@@ -1,4 +1,4 @@
-"""map-timeline: the user attaches every picture and sound, so the skill holds only text and names what is missing."""
+"""map-timeline: example pictures are credited, and whatever the user has not attached is named."""
 import importlib.util
 import json
 from pathlib import Path
@@ -21,9 +21,15 @@ def _write(tmp_path, **change):
     return path
 
 
-def test_the_skill_ships_no_assets():
-    files = {str(f.relative_to(SKILL)) for f in SKILL.rglob("*") if f.is_file() and "__pycache__" not in f.parts}
-    assert files == {"SKILL.md", "scripts/render.py", "scripts/scene.html"}
+def test_every_example_picture_is_credited():
+    credits = (SKILL / "example/CREDITS.md").read_text()
+    pictures = [f.name for f in (SKILL / "example").iterdir() if f.suffix not in (".md", ".json")]
+    assert pictures and all(f"`{name}`" in credits for name in pictures)
+
+
+def test_the_example_loads():
+    spec, sound = render.load(SKILL / "example/timeline.json")
+    assert len(spec["pictures"]) == 2 and sound is None
 
 
 def test_a_good_spec_loads(tmp_path):

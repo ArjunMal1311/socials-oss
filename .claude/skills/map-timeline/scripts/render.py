@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a map-timeline spec. The map, pictures and sound are the user's own files; none ship with this skill.
+"""Render a map-timeline spec. The map, pictures and sound are the user's own files; example/ has some to try.
 
     python3 render.py --check                         what this computer has
     python3 render.py timeline.json --sheet s.jpg     12 frames on one image: look at this first

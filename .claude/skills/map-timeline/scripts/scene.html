@@ -1,0 +1,110 @@
+<!doctype html><meta charset="utf-8"><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920, cv = document.getElementById('c'), c = cv.getContext('2d', {alpha: false});
+const D = window.SPEC, N = D.dates.length;
+const T = {zoom: 2.6, pics: 2.5, print: 5.2, scroll: 7.0, rows: 7.9, step: .6};
+window.DURATION = T.rows + N * T.step + 1.9;
+const clamp = x => Math.max(0, Math.min(1, x));
+const part = (t, a, b) => clamp((t - a) / (b - a));
+const io = x => x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2;
+const out = x => 1 - (1 - x) ** 3;
+const back = x => x <= 0 ? 0 : 1 + 2.4 * (x - 1) ** 3 + 1.4 * (x - 1) ** 2;
+const mix = (a, b, p) => a + (b - a) * p;
+let seed = 7; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+const pic = {};
+const sheet = (w, h) => Object.assign(document.createElement('canvas'), {width: w, height: h});
+
+// Paper: the chosen colour with fibres and specks.
+const paper = sheet(W, H);
+function makePaper() {
+  const p = paper.getContext('2d');
+  p.fillStyle = D.paper; p.fillRect(0, 0, W, H);
+  for (let i = 0; i < 9000; i++) {
+    p.strokeStyle = rnd() < .5 ? 'rgba(255,255,255,.16)' : 'rgba(70,50,30,.07)';
+    const x = rnd() * W, y = rnd() * H, a = rnd() * 7;
+    p.beginPath(); p.moveTo(x, y); p.lineTo(x + 14 * Math.cos(a), y + 14 * Math.sin(a)); p.stroke();
+  }
+  for (let i = 0; i < 160; i++) { p.fillStyle = `rgba(70,45,25,${.05 + rnd() * .13})`; p.beginPath(); p.arc(rnd() * W, rnd() * H, 1 + rnd() * 2.4, 0, 7); p.fill(); }
+}
+function fit(text, size, max, font, weight = '') {
+  do c.font = `${weight} ${size}px ${font}`; while (c.measureText(text).width > max && (size -= 2) > 20);
+}
+function shadow(blur, y, a = .45) { c.shadowColor = `rgba(20,12,8,${a})`; c.shadowBlur = blur; c.shadowOffsetY = y; }
+
+function mapShot(t) {
+  const m = pic.map, cover = Math.max(W / m.width, H / m.height);
+  const p = io(part(t, .25, T.zoom)), z = cover * mix(1.04, D.zoom, p) * (1 + .035 * part(t, T.zoom, T.print));
+  const fx = D.focus[0] * m.width, fy = D.focus[1] * m.height;
+  // Never show past the edge of the map.
+  const X = Math.max(W / 2 / z, Math.min(m.width - W / 2 / z, fx)), Y = Math.max(H / 2 / z, Math.min(m.height - H / 2 / z, fy));
+  c.drawImage(m, W / 2 - X * z, H / 2 - Y * z, m.width * z, m.height * z);
+  const v = c.createRadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1200);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.5)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+
+  const x = W / 2 + (fx - X) * z, y = H / 2 + (fy - Y) * z, r = part(t, 1.7, 2.5);
+  if (r > 0) {
+    c.save(); c.strokeStyle = D.accent; c.lineWidth = 11; c.lineCap = 'round'; shadow(12, 3);
+    c.beginPath(); c.arc(x, y, 92, -1.4, -1.4 + 6.2832 * io(r)); c.stroke();
+    c.fillStyle = D.accent; c.beginPath(); c.arc(x, y, 15 * back(r), 0, 7); c.fill(); c.restore();
+    c.save(); c.globalAlpha = part(t, 2.1, 2.4);
+    fit(D.place, 58, 620, D.font, '700'); const w = c.measureText(D.place).width + 52;
+    c.translate(Math.max(w / 2 + 40, Math.min(W - w / 2 - 40, x)), y + 158); shadow(16, 6);
+    c.fillStyle = '#fff'; c.fillRect(-w / 2, -45, w, 90); c.shadowColor = 'transparent';
+    c.fillStyle = '#1c1714'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(D.place, 0, 4); c.restore();
+  }
+  D.pictures.forEach((q, i) => {
+    const a = T.pics + i * .38, k = part(t, a, a + .5); if (!k) return;
+    const im = pic['p' + i]; let w = q.w * W, h = w * im.height / im.width;
+    const max = .3 * H; if (h > max) { w *= max / h; h = max; }
+    c.save(); c.translate(q.x * W, q.y * H + 120 * (1 - out(k)) + 5 * Math.sin(t * 1.3 + i * 2));
+    c.rotate((i % 2 ? .05 : -.045) + .25 * (1 - out(k)) * (i % 2 ? 1 : -1)); const s = Math.max(.01, back(k)); c.scale(s, s);
+    c.globalAlpha = clamp(k * 4); shadow(30, 18, .55);
+    if (!q.clear) { c.fillStyle = '#fffdf8'; c.fillRect(-w / 2 - 14, -h / 2 - 14, w + 28, h + 28); c.shadowColor = 'transparent'; }
+    c.drawImage(im, -w / 2, -h / 2, w, h); c.restore();
+  });
+}
+function draw(t) {
+  if (t < T.print) { mapShot(t); return; }
+  const p = io(part(t, T.print, T.print + 1)), up = 1900 * io(part(t, T.scroll, T.rows + .2)), s = mix(1, .62, p);
+  c.drawImage(paper, 0, -up % H); c.drawImage(paper, 0, H - up % H);
+
+  if (up < 1899) {                                                  // the shot as a taped print
+    c.save(); c.translate(W / 2, mix(H / 2, 800, p) - up); c.rotate(-.035 * p); c.scale(s, s);
+    const b = 44 * p; c.save(); shadow(46, 26, .5 * p); c.fillStyle = '#fffdf8'; c.fillRect(-W / 2 - b, -H / 2 - b, W + 2 * b, H + 2 * b); c.restore();
+    c.save(); c.beginPath(); c.rect(-W / 2, -H / 2, W, H); c.clip(); c.translate(-W / 2, -H / 2); mapShot(T.print); c.restore();
+    for (const k of [-1, 1]) { c.save(); c.translate(k * W / 2, -k * H / 2); c.rotate(.72); c.globalAlpha = .82 * part(t, T.print + .7, T.print + 1); c.fillStyle = '#f3e6bd'; c.fillRect(-170, -48, 340, 96); c.restore(); }
+    c.restore();
+    c.save(); c.translate(W / 2, 1555 - up); c.rotate(-.03); fit(D.caption, 104, 900, D.hand, 'italic');
+    const w = c.measureText(D.caption).width, q = part(t, T.print + .8, T.print + 1.5);
+    c.beginPath(); c.rect(-w / 2 - 20, -110, (w + 40) * q, 220); c.clip();
+    c.fillStyle = '#2a211c'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(D.caption, 0, 0); c.restore();
+  }
+  // The timeline sits one screen below the print.
+  const gap = Math.min(270, 1290 / (N - 1)), top = 290 + (1290 - gap * (N - 1)) / 2, y0 = 1900 - up;
+  const at = i => T.rows + i * T.step, x = 190;
+  if (t > T.scroll) {
+    const reach = part(t, T.rows - .3, at(N - 1)) * (N - 1) * gap;
+    c.strokeStyle = D.accent; c.lineWidth = 12; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y0 - 190); c.lineTo(x, y0 + Math.max(-190, top + reach)); c.stroke();
+    D.dates.forEach((d, i) => {
+      const k = part(t, at(i) - .15, at(i) + .3); if (!k) return;
+      const y = y0 + top + i * gap;
+      c.fillStyle = D.accent; c.beginPath(); c.arc(x, y, 30 * back(k), 0, 7); c.fill();
+      c.fillStyle = D.paper; c.beginPath(); c.arc(x, y, 13 * back(k), 0, 7); c.fill();
+      c.save(); c.globalAlpha = k; c.translate(60 * (1 - out(k)), 0); c.textAlign = 'left'; c.textBaseline = 'middle';
+      c.fillStyle = '#1f1916'; fit(d.year, Math.min(104, gap * .5), 740, D.font, '700'); c.fillText(d.year, x + 75, y - gap * .06);
+      c.fillStyle = '#5b4d43'; fit(d.label, Math.min(47, gap * .24), 740, D.font); c.fillText(d.label, x + 77, y + gap * .27); c.restore();
+    });
+  }
+}
+window.shot = t => { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.shadowColor = 'transparent'; draw(t); return cv.toDataURL('image/jpeg', .94).split(',')[1]; };
+(async () => {
+  const load = async (k, src) => { const i = new Image(); i.src = src; await i.decode(); pic[k] = i; };
+  await load('map', D.map);
+  await Promise.all(D.pictures.map((q, i) => load('p' + i, q.src)));
+  D.pictures.forEach((q, i) => {                                     // a clear corner means a cut-out
+    const s = sheet(8, 8), g = s.getContext('2d'); g.drawImage(pic['p' + i], 0, 0, 8, 8);
+    q.clear = [0, 7].some(x => [0, 7].some(y => g.getImageData(x, y, 1, 1).data[3] < 128));
+  });
+  makePaper(); window.ready = true;
+})().catch(e => { window.failed = String(e); });
+</script>

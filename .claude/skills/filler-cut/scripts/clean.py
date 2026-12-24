@@ -18,6 +18,25 @@ from pathlib import Path
 FILLERS = {"um", "umm", "uh", "uhh", "er", "erm", "ah", "hmm", "mm"}
 
 
+def probe(clip):
+    """The first video stream's facts, as a dict (JSON, because HDR files break ffprobe's comma output)."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,color_transfer",
+                        "-of", "json", str(clip)], capture_output=True, text=True, check=True)
+    return json.loads(r.stdout)["streams"][0]
+
+
+def sdr(clip):
+    """Filters that turn an HDR clip (many phones record it) into normal colours; empty for a normal clip."""
+    trc = probe(clip).get("color_transfer")
+    if trc not in ("arib-std-b67", "smpte2084"):
+        return ""
+    if " zscale " not in subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True).stdout:
+        print("note: this is an HDR clip and your ffmpeg has no zscale filter, so colours will look washed out", file=sys.stderr)
+        return "format=yuv420p,"
+    return (f"zscale=min=bt2020nc:tin={trc}:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,"
+            "tonemap=mobius:param=0.8:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,sidedata=mode=delete,")
+
+
 def norm(w):
     return re.sub(r"[^\w']", "", w).lower()
 
@@ -35,11 +54,11 @@ def main():
             drop.add(i)
     n = [norm(w["w"]) for w in words]
     for size in (3, 2, 1):
-        for i in range(len(words) - 2 * size + 1):
-            if any(j in drop for j in range(i, i + 2 * size)):
-                continue
-            if n[i:i + size] == n[i + size:i + 2 * size] and all(n[i:i + size]):
-                drop.update(range(i, i + size))
+        left = [i for i in range(len(words)) if i not in drop]        # compare what is left, so "I, uh, I want" counts as a restart
+        for k in range(len(left) - 2 * size + 1):
+            first, again = left[k:k + size], left[k + size:k + 2 * size]
+            if drop.isdisjoint(first + again) and all(n[i] for i in first) and [n[i] for i in first] == [n[i] for i in again]:
+                drop.update(first)
     drop -= set(plan.get("keep", []))
     # group dropped words into cuts
     i = 0
@@ -76,7 +95,7 @@ def main():
         labels += f"[v{k}][a{k}]"
         out_segs.append([round(s, 3), round(e, 3), round(ct, 3)])
         ct += e - s
-    fc = ";".join(parts) + f";{labels}concat=n={len(segs)}:v=1:a=1[v][a]"
+    fc = ";".join(parts) + f";{labels}concat=n={len(segs)}:v=1:a=1[vc][a];[vc]{sdr(clip)}null[v]"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(clip), "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "14",
                     "-preset", "fast", "-c:a", "aac", "-b:a", "192k", str(wd / "assets" / "clean.mp4")], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wd / "assets" / "clean.mp4"), "-vn", "-ac", "1", "-ar", "48000", str(wd / "assets" / "clean.wav")], check=True)

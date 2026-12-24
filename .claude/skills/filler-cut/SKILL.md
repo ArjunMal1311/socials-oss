@@ -20,7 +20,7 @@ Also needs `ffmpeg` and Node 22.19+ (`npx hyperframes@latest`).
 
 ## How the look works
 - Fillers: um, uh, er, erm, ah, hmm.
-- False starts: the same 1-3 words twice in a row; the first take goes.
+- False starts: the same 1-3 words twice in a row; the first take goes, also with an "uh" in between ("I, uh, I want").
 - Pauses over 0.3 s are shortened to 0.12 s; nothing is sped up.
 - Every cut has 8-10 ms fades so there are no clicks.
 

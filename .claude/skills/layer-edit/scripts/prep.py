@@ -21,6 +21,25 @@ W, H, FPS = 1080, 1920, 30
 SKILL = Path(__file__).resolve().parent.parent
 
 
+def probe(clip):
+    """The first video stream's facts, as a dict (JSON, because HDR files break ffprobe's comma output)."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,color_transfer",
+                        "-of", "json", str(clip)], capture_output=True, text=True, check=True)
+    return json.loads(r.stdout)["streams"][0]
+
+
+def sdr(clip):
+    """Filters that turn an HDR clip (many phones record it) into normal colours; empty for a normal clip."""
+    trc = probe(clip).get("color_transfer")
+    if trc not in ("arib-std-b67", "smpte2084"):
+        return ""
+    if " zscale " not in subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True).stdout:
+        print("note: this is an HDR clip and your ffmpeg has no zscale filter, so colours will look washed out", file=sys.stderr)
+        return "format=yuv420p,"
+    return (f"zscale=min=bt2020nc:tin={trc}:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,"
+            "tonemap=mobius:param=0.8:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,sidedata=mode=delete,")
+
+
 def segments(words, max_gap):
     segs = []
     for i, w in enumerate(words):
@@ -39,7 +58,7 @@ def cut(clip, wd, segs, speed):
     for k, (s, e) in enumerate(segs):
         parts.append(f"[0:v]trim={s:.3f}:{e:.3f},setpts=PTS-STARTPTS,fps={FPS}[v{k}];[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS[a{k}]")
         labels += f"[v{k}][a{k}]"
-    fc = ";".join(parts) + f";{labels}concat=n={len(segs)}:v=1:a=1[v][a];[v]setpts=PTS/{speed},fps={FPS}[vo];[a]atempo={speed}[ao]"
+    fc = ";".join(parts) + f";{labels}concat=n={len(segs)}:v=1:a=1[v][a];[v]{sdr(clip)}setpts=PTS/{speed},fps={FPS}[vo];[a]atempo={speed}[ao]"
     out = wd / "assets" / "cut.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(clip), "-filter_complex", fc, "-map", "[vo]", "-map", "[ao]",
                     "-c:v", "libx264", "-crf", "12", "-preset", "fast", "-c:a", "aac", "-b:a", "192k", str(out)], check=True)
@@ -96,8 +115,8 @@ def main():
         groups[k]["t1"] = groups[k + 1]["t0"]
     groups[0]["t0"], groups[-1]["t1"] = 0.0, dur
 
-    sw, sh = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
-                                      "-of", "csv=p=0", str(cutmp4)], capture_output=True, text=True, check=True).stdout.strip().split(","))
+    info = probe(cutmp4)
+    sw, sh = info["width"], info["height"]
     if sw / sh > W / H:                                   # centre-crop to 9:16
         cw0, ch0 = sh * W / H, sh
     else:

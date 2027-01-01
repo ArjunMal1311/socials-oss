@@ -1,0 +1,238 @@
+{
+ "title": "The biggest flying machine ever",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0,
+  "pause": 0.22,
+  "tail": 1.4
+ },
+ "say": [
+  "The biggest flying machine ever wasn't a plane.",
+  "A bumblebee: two centimeters.",
+  "An albatross. The widest wings of any living bird.",
+  "Quetzalcoatlus. A flying reptile, eleven meters across.",
+  "A jumbo jet: seventy one meters long.",
+  "The widest plane that ever flew.",
+  "Then, the Hindenburg.",
+  "Two hundred and forty five meters. Longer than three jumbo jets, nose to tail.",
+  "It first flew ninety years ago. No flying machine has been bigger since."
+ ],
+ "place": {
+  "look": "evening",
+  "sun": [-78, 13],
+  "wet": 0.58
+ },
+ "person": {"at": [0, 0], "turn": 2, "look": [ [0, "bee"], ["albatross-0.2", "albatross"], ["quetzalcoatlus-0.2", "pterosaur"], ["5:jumbo-0.3", "jumbo"], ["6:widest-0.2", "twin"], ["hindenburg-0.5", "airship"] ]},
+ "things": [
+  {
+   "name": "bee",
+   "is": "bee",
+   "says": "Bumblebee",
+   "size": "2 cm long",
+   "path": [
+    [0, [-0.1, 1.64, 0.8], [-46, 10, 0]],
+    ["2:end", [-0.108, 1.644, 0.8], [-60, 8, -4]],
+    ["albatross+0.6", [-0.16, 1.7, 0.76], [-80, 10, 0]]
+   ],
+   "labels": [
+    {"at": "bumblebee", "until": "2:end+0.1", "place": [0.5, 0.16], "off": -250}
+   ]
+  },
+  {
+   "name": "albatross",
+   "is": "albatross",
+   "says": "Wandering albatross",
+   "size": "3.5 m wide",
+   "from": "2:end-0.35",
+   "path": [
+    ["2:end-0.35", [-2.3, 1.9, 2.2], [82, 2, 14]],
+    ["albatross+0.6", [-0.1, 2.72, 1.25], [62, 4, 46]],
+    ["3:end", [0.02, 2.8, 1.15], [56, 3, 50]],
+    ["quetzalcoatlus+0.9", [1.5, 3.0, 1.0], [64, 2, 34]],
+    ["4:end-0.2", [1.9, 3.3, 0.6], [68, 6, 26]],
+    ["5:jumbo+0.3", [2.7, 6.4, -2.6], [74, 10, 16]],
+    ["end", [4, 5.0, -3], [80, 0, 14]]
+   ],
+   "labels": [
+    {"at": "3:widest", "until": "3:end+0.1", "place": [0.685, 0.492], "off": -130}
+   ]
+  },
+  {
+   "name": "pterosaur",
+   "is": "pterosaur",
+   "says": "Quetzalcoatlus",
+   "size": "11 m wide",
+   "from": "3:end-0.3",
+   "path": [
+    ["3:end-0.3", [-9, 4.2, 6.5], [78, 0, -8]],
+    ["quetzalcoatlus+0.8", [0.2, 6.6, 1.6], [44, 5, -34]],
+    ["4:end", [0.7, 6.9, 1.8], [36, 4, -38]],
+    ["5:jumbo+1.0", [17, 8.4, -27], [118, 3, -10]],
+    ["6:end", [24, 8.6, -33], [112, 2, 6]],
+    ["8:two", [30, 10, -43], [176, 3, 22]],
+    ["longer", [22, 11, -51], [248, 3, 22]],
+    ["end", [5, 10, -41], [284, 1, 8]]
+   ],
+   "labels": [
+    {"at": "4:flying", "until": "4:end+0.05", "place": [0.285, 0.52], "off": 124}
+   ]
+  },
+  {
+   "name": "jumbo",
+   "is": "jumbo",
+   "says": "Jumbo jet",
+   "size": "71 m long",
+   "from": "4:end-0.3",
+   "path": [
+    ["4:end-0.6", [230, 27, -54], [-90, 2, 0]],
+    ["5:jumbo+0.12", [98, 28, -60], [-92, 4, 3]],
+    ["5:jumbo+1.1", [74, 28, -60], [-94, 4, 4]],
+    ["5:end", [69, 30, -60], [-95, 4, 5]],
+    ["6:widest+1.0", [66, 99, -62], [-94, 5, 2]],
+    ["hindenburg", [64, 95, -66], [-92, 3, 0]],
+    ["8:two+0.2", [63, 82, -80], [-90, 0, 0]],
+    ["longer", [62, 77, -88], [-90, 0, 0]],
+    ["end", [56, 75, -89], [-90, 0, 0]]
+   ],
+   "labels": [
+    {"at": "seventy", "until": "5:end+0.05", "place": [0.5, 0.13], "off": 150}
+   ]
+  },
+  {
+   "name": "twin",
+   "is": "twin",
+   "says": "Stratolaunch Roc",
+   "size": "117 m wide",
+   "from": "5:end-0.3",
+   "path": [
+    ["5:end-0.3", [262, 26, -14], [-80, 0, 3]],
+    ["6:widest+1.0", [112, 40, -60], [-92, 3, 9]],
+    ["6:end", [108, 40, -60], [-92, 3, 9]],
+    ["8:two+0.4", [105, 38, -64], [-91, 2, 4]],
+    ["end", [98, 34, -70], [-90, 1, 0]]
+   ],
+   "labels": [
+    {"at": "6:plane", "until": "6:end+0.2", "place": [0.33, 0.36], "off": -90}
+   ]
+  },
+  {
+   "name": "airship",
+   "is": "airship",
+   "says": "The Hindenburg",
+   "size": "245 m long",
+   "from": "6:end-0.3",
+   "path": [
+    ["hindenburg-0.4", [430, 122, 6], [-90, 0, 0]],
+    ["8:two+0.1", [158, 126, -46], [-90, 0, 0]],
+    ["longer", [151, 133, -86], [-90, 0, 0]],
+    ["9:ninety", [150, 132, -87], [-90, 0, 0]],
+    ["end", [147, 129, -86], [-90, 0, 0]]
+   ],
+   "labels": [
+    {"at": "8:two+0.9", "until": "8:end+0.1", "place": [0.5, 0.115], "off": -150}
+   ]
+  },
+  {
+   "name": "line 2",
+   "is": "jumbo",
+   "size": "71 m long",
+   "again": true,
+   "from": "longer-1.1",
+   "path": [
+    ["longer-1.1", [463.5, 77, -86], [-90, 0, 0]],
+    ["longer+0.7", [133.5, 77, -88], [-90, 0, 0]],
+    ["end", [127.5, 75, -89], [-90, 0, 0]]
+   ]
+  },
+  {
+   "name": "line 3",
+   "is": "jumbo",
+   "size": "71 m long",
+   "again": true,
+   "from": "longer-0.95",
+   "path": [
+    ["longer-0.95", [535, 77, -86], [-90, 0, 0]],
+    ["longer+0.95", [205, 77, -88], [-90, 0, 0]],
+    ["end", [199, 75, -89], [-90, 0, 0]]
+   ]
+  }
+ ],
+ "notes": [
+  {"at": "ago", "until": "end-0.1", "to": [0, 2.5, 0], "text": "a person", "shift": [-190, -62]}
+ ],
+ "camera": [
+  {"at": 0, "from": [-0.1106, 1.6365, 0.8629], "to": [-0.1025, 1.6385, 0.8055], "fov": 38},
+  {"at": "1:ever", "from": [-0.1049, 1.6343, 0.8708], "to": [-0.1025, 1.639, 0.803], "fov": 38},
+  {"at": "2:bumblebee-0.15", "from": [-0.0948, 1.6293, 0.903], "to": [-0.102, 1.642, 0.8], "fov": 38},
+  {"at": "2:end-0.4", "from": [-0.0946, 1.6277, 0.9083], "to": [-0.106, 1.643, 0.8], "fov": 38},
+  {"at": "albatross+0.7", "from": [0.23, 1.26, 6.75], "to": [-0.08, 1.98, 0.9], "fov": 42},
+  {"at": "3:end-0.3", "from": [-0.07, 1.17, 6.94], "to": [-0.07, 2.02, 0.9], "fov": 42},
+  {"at": "quetzalcoatlus+0.9", "from": [1.66, 1.38, 21.3], "to": [-0.1, 4.4, 1.2], "fov": 44},
+  {"at": "4:end-0.3", "from": [-1.56, 1.37, 22.12], "to": [-0.1, 4.5, 1.2], "fov": 44},
+  {"at": "5:jumbo+0.25", "from": [-3.3, 5.8, 7.3], "to": [34, 17, -30], "fov": 45},
+  {"at": "5:jumbo+1.1", "from": [-25.4, 1.6, 38.0], "to": [74, 24, -58], "fov": 46},
+  {"at": "5:end-0.2", "from": [-36.6, 2.0, 31.4], "to": [70, 25, -58], "fov": 46},
+  {"at": "6:widest+1.1", "from": [-93.2, 2.2, 57.1], "to": [108, 44, -59], "fov": 49},
+  {"at": "6:end", "from": [-104.6, 2.5, 52.9], "to": [104, 45, -58], "fov": 49},
+  {"at": "8:two+0.2", "from": [-113.8, 1.6, 69.3], "to": [106, 52, -68], "fov": 52},
+  {"at": "longer+0.2", "from": [-132.8, 2.9, 158.8], "to": [127, 73, -101], "fov": 51},
+  {"at": "8:end-0.2", "from": [-144.7, 2.8, 138.2], "to": [121, 71, -101], "fov": 51},
+  {"at": "9:ninety+0.6", "from": [-62.7, 2.0, 37.6], "to": [22, 28, -31], "fov": 67},
+  {"at": "9:flying-0.35", "from": [-61.0, 2.4, 33.3], "to": [20, 28, -30], "fov": 67.5},
+  {"at": "9:bigger", "from": [-54.4, 1.7, 26.7], "to": [19.5, 26.5, -31], "fov": 69},
+  {"at": "end", "from": [-40.5, 1.8, 13.9], "to": [18.6, 23.3, -32.3], "fov": 73}
+ ],
+ "shakes": [
+  {"at": "6:end+0.1", "rise": 1.0, "long": 2.6, "by": 0.5}
+ ],
+ "captionAt": 0.8,
+ "facts": [
+  {
+   "claim": "A buff-tailed bumblebee is 2.0 to 2.2 cm long, a queen 20 to 22 mm; built 2 cm.",
+   "source": "https://www.wildlifetrusts.org/node/808"
+  },
+  {
+   "claim": "Queen 20 to 22 mm.",
+   "source": "https://bumblebee.org/terr.htm"
+  },
+  {
+   "claim": "The wandering albatross is the living bird with the greatest wingspan, almost 3.5 m.",
+   "source": "https://birdlife.org.au/bird-profiles/wandering-albatross/"
+  },
+  {
+   "claim": "Largest wingspan of any living bird: a wandering albatross; the record is 3.63 m.",
+   "source": "https://www.guinnessworldrecords.com/world-records/69469-largest-wingspan-of-any-living-species-of-bird"
+  },
+  {
+   "claim": "Quetzalcoatlus: 37 to 40 feet from tip to tip (11.3 to 12.2 m), the largest flying animal that ever lived. Museums also give 35 feet (10.7 m); built 11 m.",
+   "source": "https://news.berkeley.edu/2021/12/07/fleshing-out-the-bones-of-quetzalcoatlus-earths-largest-flier-ever/"
+  },
+  {
+   "claim": "A wingspan nearing 40 feet, the largest known animal to take to the sky.",
+   "source": "https://news.utexas.edu/2021/12/08/worlds-largest-pterosaur-leaped-aloft-to-fly"
+  },
+  {
+   "claim": "Boeing 747-400: 70.66 m long.",
+   "source": "https://aerospaceweb.org/aircraft/jetliner/b747"
+  },
+  {
+   "claim": "Boeing 747-400: 70.6 m long, 64.4 m wide.",
+   "source": "https://www.flightglobal.com/boeing-747-information/72850.article"
+  },
+  {
+   "claim": "Largest aircraft by wingspan: Stratolaunch Roc, 117.35 m, first flight 13 April 2019.",
+   "source": "https://www.guinnessworldrecords.com/world-records/largest-aircraft-by-wingspan/"
+  },
+  {
+   "claim": "Stratolaunch: a record wingspan of 385 feet (117 m).",
+   "source": "https://www.flyingmag.com/the-worlds-largest-airplane-by-the-numbers"
+  },
+  {
+   "claim": "Hindenburg: 245 m long, 41.2 m thick, first flight 4 March 1936. Three jumbo jets are 212 m.",
+   "source": "https://airships.net/hindenburg/size-speed/"
+  },
+  {"claim": "The Hindenburg class: the longest class of flying machine and the largest airship by volume; the two sister ships were equally long.", "source": "https://en.wikipedia.org/wiki/Hindenburg-class_airship"},
+  {"claim": "Why the film says flying machine and not thing: NASA's research balloons hold more gas (about 1.13 million cubic metres against 200,000), but they are balloons without an engine, 140 m wide.", "source": "https://svs.gsfc.nasa.gov/31302"}
+ ],
+ "tail": 1.4
+}

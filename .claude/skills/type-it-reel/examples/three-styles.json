@@ -1,0 +1,159 @@
+{
+  "handle": "@yourhandle",
+  "series": "Type it, watch it",
+  "keyword": "EXPLAIN",
+  "offer": "and I'll send you all three",
+  "follow": "Follow for the next style",
+  "close": "Comment explain, and I'll send you all three.",
+  "voice": {
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "speed": 1.12,
+    "stability": 0.4
+  },
+  "segments": [
+    {
+      "scene": "../../paper-collage/examples/why-flights-cost.js",
+      "command": "paper-collage",
+      "topic": "why flights cost so much",
+      "desc": "Explain anything as a paper collage",
+      "label": "paper-collage explainer",
+      "show": 4.9,
+      "say": "Type slash paper collage, why flights cost so much, and you get this."
+    },
+    {
+      "scene": "../../flat-glow/examples/body-fights-virus.js",
+      "command": "flat-glow",
+      "topic": "how your body fights a virus",
+      "desc": "Explain anything in glowing shapes",
+      "label": "flat glowing explainer",
+      "show": 5.1,
+      "say": "Type slash flat glow, how your body fights a virus, and you get this."
+    },
+    {
+      "scene": "../../storybook/examples/how-pyramids-were-built.js",
+      "command": "storybook",
+      "topic": "how the pyramids were built",
+      "desc": "Tell anything as a painted story",
+      "label": "hand-painted explainer",
+      "show": 5.6,
+      "say": "Type slash storybook, how the pyramids were built, and you get this."
+    }
+  ],
+  "effects": {
+    "key": {
+      "prompt": "single soft smartphone keyboard tap, short dry click, close",
+      "seconds": 0.5,
+      "keep": 0.12,
+      "gain": -15,
+      "vary": true
+    },
+    "send": {
+      "prompt": "message sent swoosh, short soft airy app sound",
+      "seconds": 0.6,
+      "gain": -9
+    },
+    "grow": {
+      "prompt": "smooth cinematic whoosh rising then opening up, clean, no impact",
+      "seconds": 1.0,
+      "gain": -12
+    },
+    "slap": {
+      "prompt": "single sheet of paper slapped down on a wooden table, dry, close",
+      "seconds": 0.6,
+      "gain": -5
+    },
+    "plane": {
+      "prompt": "small jet airplane flying past quickly from left to right",
+      "seconds": 1.6,
+      "gain": -12
+    },
+    "scribble": {
+      "prompt": "quick pencil line drawn on paper in one stroke",
+      "seconds": 0.5,
+      "gain": -9
+    },
+    "marker": {
+      "prompt": "highlighter marker swiped once across paper, squeaky felt tip",
+      "seconds": 0.5,
+      "gain": -9
+    },
+    "pin": {
+      "prompt": "push pin pressed into cork board, small crisp tick",
+      "seconds": 0.5,
+      "keep": 0.25,
+      "gain": -9
+    },
+    "stick": {
+      "prompt": "small wet sticky squelch, one short splat",
+      "seconds": 0.5,
+      "gain": -7
+    },
+    "pop": {
+      "prompt": "clean bubble pop, short, cute interface sound",
+      "seconds": 0.5,
+      "keep": 0.3,
+      "gain": -9
+    },
+    "beam": {
+      "prompt": "magical energy beam travelling, shimmering rising synth sweep",
+      "seconds": 0.9,
+      "gain": -10
+    },
+    "gulp": {
+      "prompt": "cartoon gulp, big creature swallowing something in one go",
+      "seconds": 0.8,
+      "gain": -6
+    },
+    "tick": {
+      "prompt": "small glassy lock click with a soft chime",
+      "seconds": 0.5,
+      "gain": -8
+    },
+    "sparkle": {
+      "prompt": "gentle sparkle chime, bright and short",
+      "seconds": 1.0,
+      "gain": -11
+    },
+    "water": {
+      "prompt": "water poured steadily from a clay jug onto sand",
+      "seconds": 3.5,
+      "gain": -13
+    },
+    "drag": {
+      "prompt": "heavy wooden sledge dragged slowly over sand, low scrape",
+      "seconds": 3.5,
+      "gain": -13
+    },
+    "strip": {
+      "prompt": "strip of paper torn quickly, short rip",
+      "seconds": 0.5,
+      "gain": -9
+    },
+    "whoosh": {
+      "prompt": "soft airy whoosh, short",
+      "seconds": 0.7,
+      "gain": -12
+    },
+    "stone": {
+      "prompt": "heavy stone block set down on stone, deep dull thud",
+      "seconds": 0.8,
+      "gain": -7
+    },
+    "shine": {
+      "prompt": "golden shimmer chime, warm, hopeful",
+      "seconds": 1.4,
+      "gain": -10
+    },
+    "end": {
+      "prompt": "warm positive notification chime, two notes",
+      "seconds": 1.0,
+      "gain": -10
+    }
+  },
+  "music": {
+    "prompt": "minimal upbeat lo-fi electronic background loop, soft plucks and light percussion, curious mood, instrumental, no vocals",
+    "seconds": 22,
+    "influence": 0.4,
+    "gain": -17
+  }
+}

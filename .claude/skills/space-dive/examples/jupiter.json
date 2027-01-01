@@ -1,0 +1,311 @@
+{
+ "title": "Jupiter has no ground",
+ "place": {
+  "is": "jupiter.js",
+  "sun": [
+   40,
+   14
+  ],
+  "moon": [
+   -10,
+   14
+  ]
+ },
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0,
+  "pause": 0.22,
+  "tail": 1.0
+ },
+ "say": [
+  "Jump into Jupiter, and you never land.",
+  "There is no ground. Only clouds, and below them more gas, hotter and thicker.",
+  "In 1995 a probe did it, at more than 47 kilometers a second.",
+  "It survived, and for almost an hour it sent back what it felt.",
+  "Then the heat and the pressure silenced it.",
+  "It never touched the ground. There is none."
+ ],
+ "fall": [
+  [
+   0,
+   260
+  ],
+  [
+   "2:ground",
+   120
+  ],
+  [
+   "2:clouds",
+   62
+  ],
+  [
+   "3:probe",
+   40
+  ],
+  [
+   "4:hour",
+   22
+  ],
+  [
+   "5:heat",
+   9
+  ],
+  [
+   "end",
+   3
+  ]
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "tilt": -14,
+   "round": 0,
+   "roll": -6,
+   "wide": 66
+  },
+  {
+   "at": 1.6,
+   "tilt": -15,
+   "roll": -3,
+   "wide": 67
+  },
+  {
+   "at": "2:ground",
+   "tilt": -10,
+   "round": 6,
+   "roll": 4,
+   "wide": 70
+  },
+  {
+   "at": "2:hotter",
+   "tilt": -7,
+   "round": 11,
+   "roll": 0,
+   "wide": 72
+  },
+  {
+   "at": "3:probe",
+   "tilt": -4,
+   "round": 16,
+   "roll": -5,
+   "wide": 74
+  },
+  {
+   "at": "3:47",
+   "tilt": -3,
+   "round": 21,
+   "roll": 0,
+   "wide": 76
+  },
+  {
+   "at": "4:survived",
+   "tilt": -2,
+   "round": 23,
+   "roll": 2,
+   "wide": 77
+  },
+  {
+   "at": "4:hour",
+   "tilt": -2,
+   "round": 26,
+   "roll": 5,
+   "wide": 78
+  },
+  {
+   "at": "5:heat",
+   "tilt": -18,
+   "round": 34,
+   "roll": 0,
+   "wide": 84
+  },
+  {
+   "at": "6:never",
+   "tilt": -24,
+   "round": 36,
+   "roll": -3,
+   "wide": 86
+  },
+  {
+   "at": "6:none",
+   "tilt": -30,
+   "round": 38,
+   "roll": -6,
+   "wide": 88
+  },
+  {
+   "at": "end",
+   "tilt": -34,
+   "round": 40,
+   "roll": -8,
+   "wide": 90
+  }
+ ],
+ "bodies": [
+  {
+   "is": "astronaut",
+   "light": [
+    0.62,
+    0.45,
+    -0.7
+   ],
+   "power": 4.2,
+   "fill": 0.6,
+   "path": [
+    [
+     0,
+     [
+      0.36,
+      0.6,
+      7.0
+     ],
+     [
+      -20,
+      -14,
+      16
+     ]
+    ],
+    [
+     "2:ground",
+     [
+      0.42,
+      0.56,
+      8.5
+     ],
+     [
+      -34,
+      -20,
+      8
+     ]
+    ],
+    [
+     "3:probe",
+     [
+      0.55,
+      0.52,
+      10
+     ],
+     [
+      -10,
+      -26,
+      -8
+     ]
+    ],
+    [
+     "5:heat",
+     [
+      0.52,
+      0.5,
+      13
+     ],
+     [
+      24,
+      -34,
+      6
+     ]
+    ],
+    [
+     "end",
+     [
+      0.5,
+      0.55,
+      30
+     ],
+     [
+      60,
+      -50,
+      30
+     ]
+    ]
+   ]
+  }
+ ],
+ "dials": [
+  {
+   "at": -1,
+   "until": "end",
+   "show": "height",
+   "says": "height"
+  }
+ ],
+ "sparks": {
+  "color": "#ffe2c0",
+  "amount": 0.35,
+  "pace": [
+   [
+    0,
+    10
+   ],
+   [
+    "end",
+    30
+   ]
+  ]
+ },
+ "light": 1.0,
+ "shine": 0.9,
+ "glow": 0.8,
+ "black": [
+  [
+   "end-0.5",
+   0
+  ],
+  [
+   "end",
+   1
+  ]
+ ],
+ "facts": [
+  {
+   "claim": "Jupiter has no ground",
+   "sources": [
+    {
+     "says": "As a gas giant, Jupiter doesn't have a true surface.",
+     "source": "https://science.nasa.gov/jupiter/jupiter-facts/"
+    },
+    {
+     "says": "While a spacecraft would have nowhere to land on Jupiter, it wouldn't be able to fly through unscathed either.",
+     "source": "https://science.nasa.gov/jupiter/jupiter-facts/"
+    }
+   ]
+  },
+  {
+   "claim": "The probe of 1995 came in at more than 47 km a second",
+   "sources": [
+    {
+     "says": "Entering Jupiter's atmosphere on Dec. 7, 1995, it survived entry speeds of over 106,000 mph",
+     "source": "https://www.jpl.nasa.gov/news/galileo-probe-suggests-planetary-science-reappraisal/"
+    },
+    {
+     "says": "entering at 48 kilometers per second (110,000 mph)",
+     "source": "https://en.wikipedia.org/wiki/Galileo_(spacecraft)"
+    }
+   ]
+  },
+  {
+   "claim": "It sent data for almost an hour",
+   "sources": [
+    {
+     "says": "It relayed data obtained during its 57-minute descent mission back to the main Galileo spacecraft",
+     "source": "https://www.jpl.nasa.gov/news/galileo-probe-suggests-planetary-science-reappraisal/"
+    },
+    {
+     "says": "last contact at December 7, 1995, 23:06:08 UTC, an hour after the entry at 22:04:44",
+     "source": "https://en.wikipedia.org/wiki/Galileo_(spacecraft)"
+    }
+   ]
+  },
+  {
+   "claim": "Heat and pressure ended it",
+   "sources": [
+    {
+     "says": "The extreme temperatures and pressures of the Jovian environment eventually caused the probe communications subsystem to terminate data transmission operations.",
+     "source": "https://www.jpl.nasa.gov/news/galileo-probe-suggests-planetary-science-reappraisal/"
+    },
+    {
+     "says": "The extreme pressures and temperatures deep inside the planet crush, melt, and vaporize spacecraft",
+     "source": "https://science.nasa.gov/jupiter/jupiter-facts/"
+    }
+   ]
+  }
+ ]
+}

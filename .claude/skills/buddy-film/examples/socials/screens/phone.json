@@ -1,0 +1,821 @@
+{
+"page": "https://socials.dibbly.xyz",
+"title": "socials: find what works in your niche, film your version",
+"scale": 3.0,
+"size": [
+430,
+2600
+],
+"items": [
+{
+"text": "Skip to content",
+"box": [
+12,
+-60,
+148.9,
+46.3
+],
+"tag": "a"
+},
+{
+"text": "socials Menu GitHub",
+"box": [
+0,
+0,
+430,
+72
+],
+"tag": "header"
+},
+{
+"text": "socials",
+"box": [
+18,
+14,
+108.4,
+44
+],
+"tag": "a"
+},
+{
+"text": "Menu GitHub",
+"box": [
+198.8,
+14,
+213.2,
+44
+],
+"tag": "div"
+},
+{
+"text": "Menu",
+"box": [
+198.8,
+14,
+60,
+44
+],
+"tag": "details"
+},
+{
+"text": "Menu",
+"box": [
+68.8,
+104,
+190,
+209.4
+],
+"tag": "nav"
+},
+{
+"text": "Switch to dark mode",
+"box": [
+262.8,
+16,
+40,
+40
+],
+"tag": "button"
+},
+{
+"text": "GitHub",
+"box": [
+306.8,
+16,
+105.2,
+40
+],
+"tag": "a"
+},
+{
+"text": "Find what works. Film your version.",
+"box": [
+20,
+116,
+390,
+99
+],
+"tag": "h1"
+},
+{
+"text": "socials finds the Instagram reels that work in your niche and writes your script. You film it. Then its video skills make the edit.",
+"box": [
+20,
+235,
+390,
+83.3
+],
+"tag": "p"
+},
+{
+"text": "Get it on GitHub See the skills",
+"box": [
+20,
+344.3,
+390,
+50
+],
+"tag": "div"
+},
+{
+"text": "Get it on GitHub",
+"box": [
+39.5,
+344.3,
+192.6,
+50
+],
+"tag": "a"
+},
+{
+"text": "See the skills",
+"box": [
+242,
+344.3,
+148.5,
+50
+],
+"tag": "a"
+},
+{
+"text": "Free and open source. Runs in your coding agent.",
+"box": [
+20,
+410.3,
+390,
+22.5
+],
+"tag": "small"
+},
+{
+"text": "Example niche from socials demo",
+"box": [
+14,
+476.7,
+402,
+42
+],
+"tag": "div"
+},
+{
+"text": "Example niche from socials demo",
+"box": [
+116.8,
+487.2,
+196.4,
+20.1
+],
+"tag": "span"
+},
+{
+"text": "Make the agent write a plan before it touches a single file @demo_agent_lab 5.9× usual views",
+"box": [
+28,
+526.7,
+374,
+63.2
+],
+"tag": "li"
+},
+{
+"text": "Make the agent write a plan before it touches a single file @demo_agent_lab",
+"box": [
+38,
+535.7,
+280,
+45.2
+],
+"tag": "span"
+},
+{
+"text": "Make the agent write a plan before it touches a single file",
+"box": [
+38,
+535.7,
+280,
+18.8
+],
+"tag": "b"
+},
+{
+"text": "@demo_agent_lab",
+"box": [
+38,
+561.6,
+106.5,
+15
+],
+"tag": "small"
+},
+{
+"text": "5.9× usual views",
+"box": [
+332,
+542.1,
+60,
+32.4
+],
+"tag": "strong"
+},
+{
+"text": "usual views",
+"box": [
+332,
+561.9,
+60,
+12.6
+],
+"tag": "small"
+},
+{
+"text": "Stop scrolling JSON logs. One jq line shows only the errors. @demo_terminal_tips 5.8× usual views",
+"box": [
+28,
+589.9,
+374,
+63.2
+],
+"tag": "li"
+},
+{
+"text": "Stop scrolling JSON logs. One jq line shows only the errors. @demo_terminal_tips",
+"box": [
+38,
+598.9,
+280,
+45.2
+],
+"tag": "span"
+},
+{
+"text": "Stop scrolling JSON logs. One jq line shows only the errors.",
+"box": [
+38,
+598.9,
+280,
+18.8
+],
+"tag": "b"
+},
+{
+"text": "@demo_terminal_tips",
+"box": [
+38,
+624.8,
+124,
+15
+],
+"tag": "small"
+},
+{
+"text": "5.8× usual views",
+"box": [
+332,
+605.3,
+60,
+32.4
+],
+"tag": "strong"
+},
+{
+"text": "usual views",
+"box": [
+332,
+625.1,
+60,
+12.6
+],
+"tag": "small"
+},
+{
+"text": "The tests pass because the agent edited the tests @demo_terminal_tips 5.1× usual views",
+"box": [
+28,
+653.1,
+374,
+63.2
+],
+"tag": "li"
+},
+{
+"text": "The tests pass because the agent edited the tests @demo_terminal_tips",
+"box": [
+38,
+662.1,
+280,
+45.2
+],
+"tag": "span"
+},
+{
+"text": "The tests pass because the agent edited the tests",
+"box": [
+38,
+662.1,
+280,
+18.8
+],
+"tag": "b"
+},
+{
+"text": "@demo_terminal_tips",
+"box": [
+38,
+688,
+124,
+15
+],
+"tag": "small"
+},
+{
+"text": "5.1× usual views",
+"box": [
+332,
+668.5,
+60,
+32.4
+],
+"tag": "strong"
+},
+{
+"text": "usual views",
+"box": [
+332,
+688.3,
+60,
+12.6
+],
+"tag": "small"
+},
+{
+"text": "Your agent keeps making the same mistake @demo_shipfast_dev 4.8× usual views",
+"box": [
+28,
+716.3,
+374,
+63.2
+],
+"tag": "li"
+},
+{
+"text": "Your agent keeps making the same mistake @demo_shipfast_dev",
+"box": [
+38,
+725.3,
+280,
+45.2
+],
+"tag": "span"
+},
+{
+"text": "Your agent keeps making the same mistake",
+"box": [
+38,
+725.3,
+280,
+18.8
+],
+"tag": "b"
+},
+{
+"text": "@demo_shipfast_dev",
+"box": [
+38,
+751.1,
+122.3,
+15
+],
+"tag": "small"
+},
+{
+"text": "4.8× usual views",
+"box": [
+332,
+731.7,
+60,
+32.4
+],
+"tag": "strong"
+},
+{
+"text": "usual views",
+"box": [
+332,
+751.5,
+60,
+12.6
+],
+"tag": "small"
+},
+{
+"text": "Why it worked Shows the wrong plan the agent proposed in the first second, then the fix, so the viewer sees the mistake it would have made.",
+"box": [
+28,
+819.4,
+374,
+125.3
+],
+"tag": "aside"
+},
+{
+"text": "Why it worked",
+"box": [
+45,
+834.4,
+340,
+26.1
+],
+"tag": "h3"
+},
+{
+"text": "Shows the wrong plan the agent proposed in the first second, then the fix, so the viewer sees the mistake it would have made.",
+"box": [
+45,
+864.5,
+340,
+65.3
+],
+"tag": "p"
+},
+{
+"text": "Find Script Film Edit",
+"box": [
+14,
+974.7,
+402,
+60.7
+],
+"tag": "div"
+},
+{
+"text": "Find Script Film Edit",
+"box": [
+53,
+974.7,
+278,
+60.7
+],
+"tag": "div"
+},
+{
+"text": "Find",
+"box": [
+53,
+974.7,
+68,
+60.7
+],
+"tag": "button"
+},
+{
+"text": "Script",
+"box": [
+123,
+974.7,
+68,
+60.7
+],
+"tag": "button"
+},
+{
+"text": "Film",
+"box": [
+193,
+974.7,
+68,
+60.7
+],
+"tag": "button"
+},
+{
+"text": "Edit",
+"box": [
+263,
+974.7,
+68,
+60.7
+],
+"tag": "button"
+},
+{
+"text": "Play the steps",
+"box": [
+333,
+983.1,
+44,
+44
+],
+"tag": "button"
+},
+{
+"text": "It keeps the reels that beat the account's usual views, and writes down why each one worked.",
+"box": [
+14,
+1047.4,
+402,
+49.6
+],
+"tag": "p"
+},
+{
+"text": "Type one line. Get a scene. minecraft paper-collage sims vox A house that builds itself block by block. See every look",
+"box": [
+0,
+1097,
+430,
+840.1
+],
+"tag": "section"
+},
+{
+"text": "Type one line. Get a scene. minecraft paper-collage sims vox A house that builds itself block by block. See every look",
+"box": [
+20,
+1201,
+390,
+248.1
+],
+"tag": "div"
+},
+{
+"text": "Type one line. Get a scene.",
+"box": [
+20,
+1201,
+390,
+76.3
+],
+"tag": "h2"
+},
+{
+"text": "minecraft paper-collage sims vox",
+"box": [
+14,
+1295.3,
+402,
+40
+],
+"tag": "div"
+},
+{
+"text": "minecraft",
+"box": [
+14,
+1295.3,
+97.7,
+40
+],
+"tag": "button"
+},
+{
+"text": "paper-collage",
+"box": [
+117.7,
+1295.3,
+127.8,
+40
+],
+"tag": "button"
+},
+{
+"text": "sims",
+"box": [
+251.4,
+1295.3,
+62,
+40
+],
+"tag": "button"
+},
+{
+"text": "vox",
+"box": [
+319.4,
+1295.3,
+54.6,
+40
+],
+"tag": "button"
+},
+{
+"text": "A house that builds itself block by block.",
+"box": [
+20,
+1349.3,
+390,
+55.8
+],
+"tag": "p"
+},
+{
+"text": "See every look",
+"box": [
+20,
+1405.1,
+136.5,
+44
+],
+"tag": "a"
+},
+{
+"text": "A block house building itself on a green hill",
+"box": [
+99,
+1495.1,
+232,
+412.4
+],
+"tag": "img"
+},
+{
+"text": "Play video: A block house building itself on a green hill",
+"box": [
+99,
+1495.1,
+232,
+412.4
+],
+"tag": "button"
+},
+{
+"text": "A cut-out airliner over paper mountains, titled Why flights cost so much",
+"box": [
+144.9,
+1498.6,
+264.2,
+405.5
+],
+"tag": "img"
+},
+{
+"text": "Show paper-collage",
+"box": [
+144.9,
+1498.6,
+264.2,
+405.5
+],
+"tag": "button"
+},
+{
+"text": "A life-sim kitchen on fire with need bars dropping",
+"box": [
+112.9,
+1533.9,
+204.2,
+362.9
+],
+"tag": "img"
+},
+{
+"text": "Show sims",
+"box": [
+112.9,
+1533.9,
+204.2,
+362.9
+],
+"tag": "button"
+},
+{
+"text": "A paper map with mountains, titled Why planes avoid Tibet",
+"box": [
+20.9,
+1498.6,
+264.2,
+405.5
+],
+"tag": "img"
+},
+{
+"text": "Show vox",
+"box": [
+20.9,
+1498.6,
+264.2,
+405.5
+],
+"tag": "button"
+},
+{
+"text": "57 skills. Pick a look. A skill is a folder of instructions and scripts your coding agent can run. Ask for one by name. Every video here was made with the skill under it. Open a skill to see how to make one.",
+"box": [
+20,
+2041.1,
+390,
+205.9
+],
+"tag": "div"
+},
+{
+"text": "57 skills. Pick a look.",
+"box": [
+20,
+2041.1,
+390,
+76.3
+],
+"tag": "h2"
+},
+{
+"text": "A skill is a folder of instructions and scripts your coding agent can run. Ask for one by name. Every video here was made with the skill under it. Open a skill to see how to make one.",
+"box": [
+20,
+2135.4,
+390,
+111.6
+],
+"tag": "p"
+},
+{
+"text": "No camera Start from a script or a voiceover. You never have to be on screen.",
+"box": [
+20,
+2330,
+390,
+90.9
+],
+"tag": "div"
+},
+{
+"text": "No camera",
+"box": [
+20,
+2330,
+390,
+32.2
+],
+"tag": "h3"
+},
+{
+"text": "Start from a script or a voiceover. You never have to be on screen.",
+"box": [
+20,
+2368.2,
+390,
+52.7
+],
+"tag": "p"
+},
+{
+"text": "stickman-video Your saved script as a whiteboard video, with a voice and captions. The drawing part is by doorlessai",
+"box": [
+20,
+2444.9,
+188,
+501.2
+],
+"tag": "li"
+},
+{
+"text": "A stick figure in a shower next to an oven, drawn line by line on white",
+"box": [
+20,
+2444.9,
+188,
+334.2
+],
+"tag": "img"
+},
+{
+"text": "Play video: A stick figure in a shower next to an oven, drawn line by line on white",
+"box": [
+20,
+2444.9,
+188,
+334.2
+],
+"tag": "button"
+},
+{
+"text": "duo-explainer Two cartoon characters ask and answer over gameplay, with real screenshots. Gameplay: Orbital - No Copyright Gameplay",
+"box": [
+222,
+2444.9,
+188,
+501.2
+],
+"tag": "li"
+},
+{
+"text": "A cartoon boy asks why his laptop is full over block-game parkour footage",
+"box": [
+222,
+2444.9,
+188,
+334.2
+],
+"tag": "img"
+},
+{
+"text": "Play video: A cartoon boy asks why his laptop is full over block-game parkour footage",
+"box": [
+222,
+2444.9,
+188,
+334.2
+],
+"tag": "button"
+}
+]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "How a leaking pipe opens a sinkhole",
+  "say": [
+    "A leak this small can swallow your garden.",
+    "Water drips out, and every drop takes a little sand with it.",
+    "Slowly, a hollow opens up.",
+    "From above, you see nothing.",
+    "But the hollow keeps growing, and the roof of soil gets thinner.",
+    {"say": "Until it can't hold itself up.", "after": 0.45},
+    {"say": "And the lawn drops, all at once.", "after": 1.0},
+    "The hole was there all along. The grass was just hiding it."
+  ],
+  "voice": {"name": "am_michael", "speed": 0.95, "pause": 0.34, "tail": 1.0},
+  "facts": [
+    {"claim": "Leaking underground pipes cause some sinkholes", "source": "https://www.usgs.gov/faqs/i-have-or-think-i-have-a-sinkhole-my-property-what-should-i-do"},
+    {"claim": "Water from a leak washes the soil next to the pipe away and leaves a gap; there may be no warning", "source": "https://theconversation.com/why-philly-has-so-many-sinkholes-273082"},
+    {"claim": "The land stays intact until the space below is too big and there is not enough support, then it collapses suddenly", "source": "https://www.usgs.gov/special-topics/water-science-school/science/sinkholes"}
+  ],
+  "things": [
+    {"is": "pipe", "y": -1.42, "wide": 0.21, "crack": 0.25},
+    {"is": "trampoline", "at": [0.5, 0, -1.75], "wide": 2.5},
+    {"is": "ball", "at": [2.85, 0, -2.0], "falls": "8:grass-0.45"}
+  ],
+  "acts": [
+    {"do": "gap", "id": "crack", "place": [0.35, -6.2], "wide": 0.36, "high": 6.4, "back": 0.6, "rough": 0.12},
+    {"do": "hollow", "id": "hollow", "place": [[0, [0.35, -1.95]], ["5:", [0.35, -2.25]], ["5:thinner", [0.35, -2.42]]],
+     "grow": [[0, [0.42, 0.46, 0.4]], ["2:drips", [0.5, 0.5, 0.5]], ["2:end", [1.05, 0.85, 1.05]], ["3:end", [1.6, 1.15, 1.5]], ["5:", [1.65, 1.2, 1.6]], ["5:growing", [2.1, 1.55, 2.0]], ["5:thinner", [2.45, 1.92, 2.7]]]},
+    {"do": "leak", "at": -1, "from": [0.45, -1.52], "to": [0.35, -4.6], "into": "hollow", "by": [[0, 0.36], ["2:", 0.45], ["3:end", 0.75], ["5:thinner", 1]]},
+    {"do": "wet", "place": [0.35, -2.4, 0], "r": [[0, 0.9], ["5:thinner", 2.9]]},
+    {"do": "wet", "place": [0.35, -5.4, 0], "r": 1.3},
+    {"do": "sag", "place": [0.35, -1.5], "r": 2.0, "by": [["6:", 0], ["6:up", 0.07]]},
+    {"do": "arrow", "at": "2:drop", "until": "3:opens", "path": [[0.6, -2.6], [0.55, -3.1], [0.4, -3.7], [0.36, -4.7]], "wide": 0.13, "every": 1.2},
+    {"do": "shake", "at": "6:", "shake": 0.16},
+    {"do": "collapse", "at": "drops", "under": "hollow", "open": [0.35, 4.5, 3.7]}
+  ],
+  "camera": [
+    {"at": 0, "from": [0.4, 3.6, 17.0], "to": [0.1, 0.05, 0]},
+    {"at": "1:swallow", "from": [0.5, 1.5, 11.2], "to": [0.3, -1.05, 0]},
+    {"at": "2:every", "from": [0.6, 0.4, 8.8], "to": [0.35, -1.75, 0]},
+    {"at": "2:end", "from": [0.0, 0.1, 7.8], "to": [0.3, -1.95, 0]},
+    {"at": "3:end", "from": [-0.5, 1.2, 10.4], "to": [0.25, -1.55, 0]},
+    {"at": "4:above", "from": [-0.8, 5.6, 11.5], "to": [0.3, 0.1, -2.2]},
+    {"at": "4:end", "from": [-0.3, 5.9, 10.6], "to": [0.3, 0.0, -2.4]},
+    {"at": "5:growing", "from": [0.2, 0.2, 12.2], "to": [0.3, -2.0, 0]},
+    {"at": "5:thinner", "from": [0.3, -0.7, 9.4], "to": [0.35, -2.0, 0]},
+    {"at": "6:up", "from": [0.4, -0.9, 8.4], "to": [0.4, -1.45, 0]},
+    {"at": "drops", "from": [0.1, 2.6, 14.0], "to": [0.2, -1.0, 0]},
+    {"at": "7:end+0.9", "from": [0.0, 3.4, 13.6], "to": [0.2, -1.3, 0]},
+    {"at": "8:along", "from": [-0.4, 4.5, 11.8], "to": [0.1, -1.3, -0.4]},
+    {"at": "end", "from": [-0.9, 5.4, 10.6], "to": [0.1, -1.6, -0.8]}
+  ]
+}

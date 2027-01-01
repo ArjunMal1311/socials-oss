@@ -1,0 +1,1001 @@
+{
+"page": "https://socials.dibbly.xyz",
+"title": "socials: find what works in your niche, film your version",
+"scale": 2.0,
+"size": [
+1440,
+2600
+],
+"items": [
+{
+"text": "Skip to content",
+"box": [
+12,
+-60,
+148.9,
+46.3
+],
+"tag": "a"
+},
+{
+"text": "socials How it works Skills Set up FAQ GitHub",
+"box": [
+100,
+0,
+1240,
+72
+],
+"tag": "header"
+},
+{
+"text": "socials",
+"box": [
+118,
+14,
+108.4,
+44
+],
+"tag": "a"
+},
+{
+"text": "How it works Skills Set up FAQ",
+"box": [
+540.1,
+14,
+318.9,
+44
+],
+"tag": "nav"
+},
+{
+"text": "How it works",
+"box": [
+540.1,
+14,
+120.1,
+44
+],
+"tag": "a"
+},
+{
+"text": "Skills",
+"box": [
+660.2,
+14,
+67.2,
+44
+],
+"tag": "a"
+},
+{
+"text": "Set up",
+"box": [
+727.4,
+14,
+74.4,
+44
+],
+"tag": "a"
+},
+{
+"text": "FAQ",
+"box": [
+801.8,
+14,
+57.2,
+44
+],
+"tag": "a"
+},
+{
+"text": "GitHub",
+"box": [
+1172.8,
+16,
+149.2,
+40
+],
+"tag": "div"
+},
+{
+"text": "Switch to dark mode",
+"box": [
+1172.8,
+16,
+40,
+40
+],
+"tag": "button"
+},
+{
+"text": "GitHub",
+"box": [
+1216.8,
+16,
+105.2,
+40
+],
+"tag": "a"
+},
+{
+"text": "Find what works. Film your version.",
+"box": [
+60,
+142,
+1320,
+169.7
+],
+"tag": "h1"
+},
+{
+"text": "socials finds the Instagram reels that work in your niche and writes your script. You film it. Then its video skills make the edit.",
+"box": [
+440,
+331.7,
+560,
+90
+],
+"tag": "p"
+},
+{
+"text": "Get it on GitHub See the skills",
+"box": [
+60,
+447.7,
+1320,
+50
+],
+"tag": "div"
+},
+{
+"text": "Get it on GitHub",
+"box": [
+544.5,
+447.7,
+192.6,
+50
+],
+"tag": "a"
+},
+{
+"text": "See the skills",
+"box": [
+747,
+447.7,
+148.5,
+50
+],
+"tag": "a"
+},
+{
+"text": "Free and open source. Runs in your coding agent.",
+"box": [
+60,
+513.7,
+1320,
+22.5
+],
+"tag": "small"
+},
+{
+"text": "Example niche from socials demo",
+"box": [
+234,
+596.1,
+972,
+42
+],
+"tag": "div"
+},
+{
+"text": "Example niche from socials demo",
+"box": [
+621.8,
+606.6,
+196.4,
+20.1
+],
+"tag": "span"
+},
+{
+"text": "Make the agent write a plan before it touches a single file @demo_agent_lab 5.9× usual views",
+"box": [
+252,
+650.1,
+648,
+82
+],
+"tag": "li"
+},
+{
+"text": "Make the agent write a plan before it touches a single file @demo_agent_lab",
+"box": [
+262,
+667.6,
+427.3,
+47.1
+],
+"tag": "span"
+},
+{
+"text": "Make the agent write a plan before it touches a single file",
+"box": [
+262,
+667.6,
+427.3,
+20.8
+],
+"tag": "b"
+},
+{
+"text": "@demo_agent_lab",
+"box": [
+262,
+695.4,
+106.5,
+15
+],
+"tag": "small"
+},
+{
+"text": "5.9× usual views",
+"box": [
+830,
+672.7,
+60,
+36.8
+],
+"tag": "strong"
+},
+{
+"text": "usual views",
+"box": [
+830,
+696.9,
+60,
+12.6
+],
+"tag": "small"
+},
+{
+"text": "Stop scrolling JSON logs. One jq line shows only the errors. @demo_terminal_tips 5.8× usual views",
+"box": [
+252,
+732.1,
+648,
+82
+],
+"tag": "li"
+},
+{
+"text": "Stop scrolling JSON logs. One jq line shows only the errors. @demo_terminal_tips",
+"box": [
+262,
+749.6,
+437.9,
+47.1
+],
+"tag": "span"
+},
+{
+"text": "Stop scrolling JSON logs. One jq line shows only the errors.",
+"box": [
+262,
+749.6,
+437.9,
+20.8
+],
+"tag": "b"
+},
+{
+"text": "@demo_terminal_tips",
+"box": [
+262,
+777.4,
+124,
+15
+],
+"tag": "small"
+},
+{
+"text": "5.8× usual views",
+"box": [
+830,
+754.7,
+60,
+36.8
+],
+"tag": "strong"
+},
+{
+"text": "usual views",
+"box": [
+830,
+778.9,
+60,
+12.6
+],
+"tag": "small"
+},
+{
+"text": "The tests pass because the agent edited the tests @demo_terminal_tips 5.1× usual views",
+"box": [
+252,
+814.1,
+648,
+82
+],
+"tag": "li"
+},
+{
+"text": "The tests pass because the agent edited the tests @demo_terminal_tips",
+"box": [
+262,
+831.6,
+373.8,
+47.1
+],
+"tag": "span"
+},
+{
+"text": "The tests pass because the agent edited the tests",
+"box": [
+262,
+831.6,
+373.8,
+20.8
+],
+"tag": "b"
+},
+{
+"text": "@demo_terminal_tips",
+"box": [
+262,
+859.4,
+124,
+15
+],
+"tag": "small"
+},
+{
+"text": "5.1× usual views",
+"box": [
+830,
+836.7,
+60,
+36.8
+],
+"tag": "strong"
+},
+{
+"text": "usual views",
+"box": [
+830,
+860.9,
+60,
+12.6
+],
+"tag": "small"
+},
+{
+"text": "Your agent keeps making the same mistake @demo_shipfast_dev 4.8× usual views",
+"box": [
+252,
+896.1,
+648,
+82
+],
+"tag": "li"
+},
+{
+"text": "Your agent keeps making the same mistake @demo_shipfast_dev",
+"box": [
+262,
+913.6,
+324.7,
+47.1
+],
+"tag": "span"
+},
+{
+"text": "Your agent keeps making the same mistake",
+"box": [
+262,
+913.6,
+324.7,
+20.8
+],
+"tag": "b"
+},
+{
+"text": "@demo_shipfast_dev",
+"box": [
+262,
+941.4,
+122.3,
+15
+],
+"tag": "small"
+},
+{
+"text": "4.8× usual views",
+"box": [
+830,
+918.7,
+60,
+36.8
+],
+"tag": "strong"
+},
+{
+"text": "usual views",
+"box": [
+830,
+942.9,
+60,
+12.6
+],
+"tag": "small"
+},
+{
+"text": "Two agents, one repo, no conflicts: git worktree @demo_agent_lab 4.7× usual views",
+"box": [
+252,
+978.1,
+648,
+82
+],
+"tag": "li"
+},
+{
+"text": "Two agents, one repo, no conflicts: git worktree @demo_agent_lab",
+"box": [
+262,
+995.6,
+353,
+47.1
+],
+"tag": "span"
+},
+{
+"text": "Two agents, one repo, no conflicts: git worktree",
+"box": [
+262,
+995.6,
+353,
+20.8
+],
+"tag": "b"
+},
+{
+"text": "@demo_agent_lab",
+"box": [
+262,
+1023.4,
+106.5,
+15
+],
+"tag": "small"
+},
+{
+"text": "4.7× usual views",
+"box": [
+830,
+1000.7,
+60,
+36.8
+],
+"tag": "strong"
+},
+{
+"text": "usual views",
+"box": [
+830,
+1024.9,
+60,
+12.6
+],
+"tag": "small"
+},
+{
+"text": "Why it worked Shows the wrong plan the agent proposed in the first second, then the fix, so the viewer sees the mistake it would have made. Idea for you Ask the coding agent for a plan before it edits anything.",
+"box": [
+918,
+656.1,
+270,
+434
+],
+"tag": "aside"
+},
+{
+"text": "Why it worked",
+"box": [
+940,
+678.1,
+226,
+31.9
+],
+"tag": "h3"
+},
+{
+"text": "Shows the wrong plan the agent proposed in the first second, then the fix, so the viewer sees the mistake it would have made.",
+"box": [
+940,
+718,
+226,
+115.9
+],
+"tag": "p"
+},
+{
+"text": "Idea for you Ask the coding agent for a plan before it edits anything.",
+"box": [
+940,
+856,
+226,
+107.3
+],
+"tag": "div"
+},
+{
+"text": "Idea for you",
+"box": [
+940,
+877,
+226,
+31.9
+],
+"tag": "h3"
+},
+{
+"text": "Ask the coding agent for a plan before it edits anything.",
+"box": [
+940,
+916.9,
+226,
+46.4
+],
+"tag": "p"
+},
+{
+"text": "Find Script Film Edit",
+"box": [
+234,
+1124.1,
+972,
+46
+],
+"tag": "div"
+},
+{
+"text": "Find Script Film Edit",
+"box": [
+508.1,
+1124.1,
+377.8,
+46
+],
+"tag": "div"
+},
+{
+"text": "Find",
+"box": [
+508.1,
+1124.1,
+90.6,
+46
+],
+"tag": "button"
+},
+{
+"text": "Script",
+"box": [
+600.7,
+1124.1,
+102.9,
+46
+],
+"tag": "button"
+},
+{
+"text": "Film",
+"box": [
+705.6,
+1124.1,
+90.7,
+46
+],
+"tag": "button"
+},
+{
+"text": "Edit",
+"box": [
+798.3,
+1124.1,
+87.6,
+46
+],
+"tag": "button"
+},
+{
+"text": "Play the steps",
+"box": [
+887.9,
+1125.1,
+44,
+44
+],
+"tag": "button"
+},
+{
+"text": "It keeps the reels that beat the account's usual views, and writes down why each one worked.",
+"box": [
+500,
+1182.2,
+440,
+49.6
+],
+"tag": "p"
+},
+{
+"text": "Type one line. Get a scene. minecraft paper-collage sims vox A house that builds itself block by block. See every look",
+"box": [
+150,
+1231.8,
+1140,
+710
+],
+"tag": "section"
+},
+{
+"text": "Type one line. Get a scene. minecraft paper-collage sims vox A house that builds itself block by block. See every look",
+"box": [
+170,
+1512.3,
+420,
+299
+],
+"tag": "div"
+},
+{
+"text": "Type one line. Get a scene.",
+"box": [
+170,
+1512.3,
+420,
+127.2
+],
+"tag": "h2"
+},
+{
+"text": "minecraft paper-collage sims vox",
+"box": [
+164,
+1657.4,
+432,
+40
+],
+"tag": "div"
+},
+{
+"text": "minecraft",
+"box": [
+164,
+1657.4,
+97.7,
+40
+],
+"tag": "button"
+},
+{
+"text": "paper-collage",
+"box": [
+267.7,
+1657.4,
+127.8,
+40
+],
+"tag": "button"
+},
+{
+"text": "sims",
+"box": [
+401.4,
+1657.4,
+62,
+40
+],
+"tag": "button"
+},
+{
+"text": "vox",
+"box": [
+469.4,
+1657.4,
+54.6,
+40
+],
+"tag": "button"
+},
+{
+"text": "A house that builds itself block by block.",
+"box": [
+170,
+1711.4,
+420,
+55.8
+],
+"tag": "p"
+},
+{
+"text": "See every look",
+"box": [
+170,
+1767.2,
+136.5,
+44
+],
+"tag": "a"
+},
+{
+"text": "A block house building itself on a green hill",
+"box": [
+814,
+1397.8,
+292,
+519.1
+],
+"tag": "img"
+},
+{
+"text": "Play video: A block house building itself on a green hill",
+"box": [
+814,
+1397.8,
+292,
+519.1
+],
+"tag": "button"
+},
+{
+"text": "A cut-out airliner over paper mountains, titled Why flights cost so much",
+"box": [
+947.4,
+1411.6,
+325.3,
+491.4
+],
+"tag": "img"
+},
+{
+"text": "Show paper-collage",
+"box": [
+947.4,
+1411.6,
+325.3,
+491.4
+],
+"tag": "button"
+},
+{
+"text": "A life-sim kitchen on fire with need bars dropping",
+"box": [
+831.5,
+1442.9,
+257,
+456.8
+],
+"tag": "img"
+},
+{
+"text": "Show sims",
+"box": [
+831.5,
+1442.9,
+257,
+456.8
+],
+"tag": "button"
+},
+{
+"text": "A paper map with mountains, titled Why planes avoid Tibet",
+"box": [
+647.4,
+1411.6,
+325.3,
+491.4
+],
+"tag": "img"
+},
+{
+"text": "Show vox",
+"box": [
+647.4,
+1411.6,
+325.3,
+491.4
+],
+"tag": "button"
+},
+{
+"text": "57 skills. Pick a look. A skill is a folder of instructions and scripts your coding agent can run. Ask for one by name. Every video here was made with the skill under it. Open a skill to see how to make one.",
+"box": [
+170,
+2091.8,
+1100,
+127.2
+],
+"tag": "div"
+},
+{
+"text": "57 skills. Pick a look.",
+"box": [
+170,
+2091.8,
+642,
+127.2
+],
+"tag": "h2"
+},
+{
+"text": "A skill is a folder of instructions and scripts your coding agent can run. Ask for one by name. Every video here was made with the skill under it. Open a skill to see how to make one.",
+"box": [
+830,
+2107.4,
+440,
+111.6
+],
+"tag": "p"
+},
+{
+"text": "No camera Start from a script or a voiceover. You never have to be on screen.",
+"box": [
+170,
+2337.9,
+1100,
+64.7
+],
+"tag": "div"
+},
+{
+"text": "No camera",
+"box": [
+170,
+2337.9,
+161.3,
+39.1
+],
+"tag": "h3"
+},
+{
+"text": "Start from a script or a voiceover. You never have to be on screen.",
+"box": [
+850,
+2349.9,
+420,
+52.7
+],
+"tag": "p"
+},
+{
+"text": "stickman-video Your saved script as a whiteboard video, with a voice and captions. The drawing part is by doorlessai",
+"box": [
+170,
+2426.6,
+260,
+589
+],
+"tag": "li"
+},
+{
+"text": "A stick figure in a shower next to an oven, drawn line by line on white",
+"box": [
+170,
+2426.6,
+260,
+462.2
+],
+"tag": "img"
+},
+{
+"text": "Play video: A stick figure in a shower next to an oven, drawn line by line on white",
+"box": [
+170,
+2426.6,
+260,
+462.2
+],
+"tag": "button"
+},
+{
+"text": "duo-explainer Two cartoon characters ask and answer over gameplay, with real screenshots. Gameplay: Orbital - No Copyright Gameplay",
+"box": [
+450,
+2426.6,
+260,
+589
+],
+"tag": "li"
+},
+{
+"text": "A cartoon boy asks why his laptop is full over block-game parkour footage",
+"box": [
+450,
+2426.6,
+260,
+462.2
+],
+"tag": "img"
+},
+{
+"text": "Play video: A cartoon boy asks why his laptop is full over block-game parkour footage",
+"box": [
+450,
+2426.6,
+260,
+462.2
+],
+"tag": "button"
+},
+{
+"text": "paper-story-film Your voiceover as a paper-collage film with old photos and numbers that count up.",
+"box": [
+730,
+2426.6,
+260,
+589
+],
+"tag": "li"
+},
+{
+"text": "Paper cut-outs of three towers on a height chart, under the word Race",
+"box": [
+730,
+2426.6,
+260,
+462.2
+],
+"tag": "img"
+},
+{
+"text": "Play video: Paper cut-outs of three towers on a height chart, under the word Race",
+"box": [
+730,
+2426.6,
+260,
+462.2
+],
+"tag": "button"
+},
+{
+"text": "map-timeline A place on the map, your pictures, then its story date by date.",
+"box": [
+1010,
+2426.6,
+260,
+589
+],
+"tag": "li"
+},
+{
+"text": "A taped photo of a map of Washington, D.C., captioned how did we get to space?",
+"box": [
+1010,
+2426.6,
+260,
+462.2
+],
+"tag": "img"
+},
+{
+"text": "Play video: A taped photo of a map of Washington, D.C., captioned how did we get to space?",
+"box": [
+1010,
+2426.6,
+260,
+462.2
+],
+"tag": "button"
+}
+]
+}

@@ -1,0 +1,33 @@
+// What people can do. Each is a function of the seconds since it began (u) and gives a pose. Arms: [forward, out, turn, elbow], legs: [forward, out, knee], degrees.
+import { clamp, lerp, ease, out } from './lens.js';
+import { mixPose, REST } from './people.js';
+const S = Math.sin, C = Math.cos, hit = (u, a, b) => ease((u - a) / (b - a));
+const step = (a, k = 1) => { const f = q => { const s = S(q), c = C(q); return [s * 46 * k + 8 * k, 2, (c > 0 ? 18 + 74 * c * c : 14) * k]; }; return { legL: f(a), legR: f(a + Math.PI) }; };
+export const MOVES = {
+  stand: u => ({}),
+  hero: u => ({ armL: [158 + 3 * S(u * 2), -34, 0, 24 + 6 * S(u * 1.7)], armR: [-4, 22, 0, 26], legL: [4, 9, 4], legR: [6, 9, 8], head: [-6, 10, -4], chest: -5, look: 'proud', grip: 178, tip: -22 }),
+  lift: u => { const k = out(u / .35), b = S(u * 9) * 2 * k; return { armR: [lerp(20, 165, k), -14 * k, 0, lerp(60, 12, k) + b], armL: [-6, 18, 0, 30], legL: [3, 7, 4], legR: [3, 7, 4], head: [-10 * k, 0, 0], hip: .06 * Math.abs(S(u * 7)) * k, look: 'happy', grip: 174, tip: 6 }; },
+  show: u => ({ armL: [74 + 3 * S(u * 2.2), 14, 0, 46], armR: [-6, 16, 0, 28], legL: [2, 7, 3], legR: [4, 8, 6], head: [2, 14, 5], chest: -3, look: 'proud', grip: 118, tip: 12, roll: 2 * S(u * 1.6) }),
+  twirl: u => ({ armL: [96 + 34 * S(u * 6), 20 + 16 * C(u * 6), 0, 50], armR: [8, 20, 0, 60], legL: [2, 8, 3], legR: [4, 8, 6], head: [0, 12 * S(u * 3), 6 * S(u * 3)], roll: 4 * S(u * 6), look: 'happy', grip: 136, tip: 14 }),
+  mow: u => { const a = u * 5.2, s = S(a); return { armR: [40, 6 + 6 * s, -52 * s, 34], armL: [48, 0, 52 * s, 42], twist: 26 * s, lean: 13, legL: [14, 9, 18], legR: [6, 9, 16], head: [6, -12 * s, 0], look: 'happy', grip: 118 }; },
+  knife: u => ({ armL: [70, 4, 0, 66 + 2 * S(u * 3)], armR: [2, 9, 0, 10], head: [10, 16, 3], look: 'flat', gaze: [.7, -.3], grip: 132, tip: 8 }),
+  proud: u => ({ armL: [-14, 40, -70, 74], armR: [30, 16, 0, 96], legL: [2, 11, 3], legR: [4, 11, 6], chest: -7, head: [-7, -10, -5 + 2 * S(u * 2)], look: 'smirk', grip: 122, tip: 16 }),
+  chop: u => { const k = hit(u, .05, .30), d = hit(u, .34, .46); return { armR: [lerp(lerp(60, 176, k), 52, d), 6, 0, lerp(lerp(50, 60, k), 10, d)], armL: [lerp(20, 40, k), 12, 0, 40], lean: lerp(-8 * k, 20, d), twist: lerp(-14 * k, 16, d), legL: [16, 6, 20], legR: [-10, 6, 6], head: [0, 0, 0], look: 'angry', grip: 150 }; },
+  kneel: u => ({ legL: [6, 6, 94], legR: [6, 6, 94], flat: false, hip: .46, lean: 14, armL: [40, 2, 0, 58], armR: [40, 2, 0, 58], head: [24 + 2 * S(u * 7), 0, 0], look: 'sad', gaze: [0, -.7], grip: 84 }),
+  laugh: (u, o) => { const h = S(u * 17 + (o.seed || 0)); return { armL: [44, 6, 40, 96 + 6 * h], armR: o.point ? [82, -8, 0, 8 + 4 * h] : [36, 6, 40, 92 - 6 * h], chest: 6 * S(u * 3 + (o.seed || 0)) - 5, head: [-10 + 5 * h, 8 * S(u * 2 + (o.seed || 0)), 5 * S(u * 4)], hip: .05 * Math.abs(h), look: 'laugh', legL: [3, 6, 5], legR: [3, 6, 5] }; },
+  close: u => { const k = hit(u, .1, .5); return { legL: [6, 8, 94], legR: [6, 8, 94], flat: false, hip: .46, lean: 10, armL: [58 - 14 * k, 6, 8, 34], armR: [58 - 14 * k, 6, 8, 34], head: [3 + 5 * k, 0, 0], look: 'sad', gaze: [0, -.6] }; },
+  open: u => { const k = hit(u, .15, .55); return { legL: [6, 8, 94], legR: [6, 8, 94], flat: false, hip: .46, lean: 9, armL: [lerp(44, 62, k), 20, 0, 30], armR: [lerp(44, 62, k), 20, 0, 30], head: [lerp(18, -3, k), 0, 0], look: 'wonder', gaze: [0, -.5], stare: true }; },
+  asleep: u => ({ air: true, hip: .12, lean: -88, legL: [0, 4, 4], legR: [0, 4, 4], armL: [6, 12, 0, 10], armR: [6, 12, 0, 10], head: [-2, 24, 0], look: 'sleep', flat: false }),
+  situp: u => { const k = out((u - .1) / .4); return { air: true, hip: -1.2, lean: lerp(-70, -4, k), legL: [88, 5, 4], legR: [88, 5, 4], flat: false, armL: [20, 20, 0, 20], armR: [20, 20, 0, 20], head: [0, 26, 0], look: 'wonder', stare: true }; },
+  run: (u, o) => { const a = u * (o.pace || 13) + (o.seed || 0) * 2.1, s = S(a); return { ...step(a, 1), lean: 15, hip: .16 * Math.abs(C(a)), armL: [-52 * s + 16, 9, 0, 82], armR: [52 * s + 16, 9, 0, 82], twist: 8 * s, roll: 3 * s, head: [-8, 5 * S(a * .5), 0], look: 'scared' }; },
+  panic: (u, o) => { const a = u * (o.pace || 14) + (o.seed || 0) * 2.1, s = S(a); return { ...step(a, 1), lean: 8, hip: .16 * Math.abs(C(a)), armL: [158 + 18 * S(a * 1.3), -16, 0, 24], armR: [158 - 18 * S(a * 1.3), -16, 0, 24], roll: 5 * s, head: [-10, 10 * S(a * .5), 0], look: 'shock' }; },
+  dare: u => ({ armL: [24, 58, 0, 12], armR: [2, 20, 0, 24], legL: [6, 12, 6], legR: [8, 12, 10], chest: -4, head: [-4, 0, 0], look: 'brave', stare: true, grip: 172 }),
+  swing: u => { const w = hit(u, 0, .26), h = hit(u, .28, .40), e = hit(u, .5, 1.1); return { armL: [lerp(lerp(60, 118, w), 84, h), lerp(lerp(20, 66, w), -18, h), 0, lerp(lerp(30, 58, w), 6, h)], armR: [lerp(20, 34, h), lerp(14, 40, h), 0, 40], twist: lerp(34 * w, -46, h) + 12 * e, lean: lerp(-4 * w, 18, h), legL: [lerp(-12, 32, h), 10, lerp(16, 34, h)], legR: [lerp(20, -30, h), 10, lerp(24, 12, h)], head: [0, lerp(-24 * w, 26, h), 0], look: 'angry', grip: 172, stare: true }; },
+  after: u => ({ armL: [28, 34, 0, 8], armR: [6, 20, 0, 30], legL: [22, 12, 26], legR: [-18, 12, 8], lean: 8, head: [2, -10, 0], look: 'brave', stare: true, grip: 160 }),
+  hide: u => { const k = out((u - .05) / .3); return { legL: [54, 6, 104], legR: [54, 6, 104], lean: 8, hip: lerp(-1.6, -.42, k), armL: [66, 4, 0, 74], armR: [66, 4, 0, 74], head: [-4, 8 * S(u * 2.4), 3 * S(u * 23) * .3], look: 'scared', stare: true }; },
+  ask: u => ({ legL: [40, 6, 78], legR: [40, 6, 78], lean: 8, hip: -.42, armL: [66, 4, 0, 74], armR: [104, 0, 0, 20 + 5 * S(u * 9)], head: [-6, 6 * S(u * 3), 4], look: 'scared', talk: 1, stare: true }),
+  behold: u => ({ armL: [64, 2, 14, 62], armR: [50, 4, 20, 78], legL: [2, 8, 3], legR: [3, 8, 5], head: [16, 10, 0], look: 'wonder', gaze: [.5, -.1], grip: 120, tip: 10, stare: true }),
+  turnlook: u => { const k = hit(u, .2, .55); return { armL: [64, 2, 14, 62], armR: [6, 14, 0, 22], head: [lerp(16, -2, k), lerp(10, 0, k), lerp(0, -4, k)], look: k < .5 ? 'wonder' : 'smirk', gaze: [lerp(.4, 0, k), lerp(-.5, 0, k)], grip: 120, tip: 14, glow: k, stare: true }; },
+};
+/** acts: [[second, name, options], ...] -> the pose at second t; a move grows out of the one before */
+export function acting(acts, t) { let n = 0; while (n < acts.length - 1 && t >= acts[n + 1][0]) n++; const [at, name, o = {}] = acts[n], one = q => { const [a, m, p = {}] = acts[q], P = MOVES[m](Math.max(0, t - a), p); return { ...P, ...(p.pose || {}) }; }, P = one(n); if (!n) return P; const k = ease((t - at) / (o.blend ?? .16)); return k >= 1 ? P : mixPose(one(n - 1), P, k); }

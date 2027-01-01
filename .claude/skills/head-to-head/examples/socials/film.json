@@ -1,0 +1,30 @@
+{
+ "product": {"name": "socials", "color": "#e2552b"},
+ "scenes": [
+  {"do": "smash", "object": {"phone": ["clips/paper-collage.mp4", "clips/low-poly.mp4", "clips/storybook.mp4", "clips/vox.mp4"]}},
+  {"do": "gone", "start": "No more", "words": ["scrolling", "guessing", "editing"]},
+  {"do": "scale",
+   "few": {"value": 2, "says": "2 ideas", "label": "to film", "source": "the run's log, 25 Dec 2026, 11:08:54: saved 2 ideas"},
+   "many": {"value": 1124, "label": "posts it went through", "source": "the run's raw download, 25 Dec 2026, 11:01: 1,124 posts from 94 accounts"},
+   "note": "1 block = 1 post. One run, 94 accounts.", "stamp": "2 worth filming"},
+  {"do": "race", "title": "the new posts of 94 accounts, last 3 days", "than": "faster than scrolling through them",
+   "fast": {"value": 528, "unit": "s", "label": "socials", "source": "the run's log, 25 Dec 2026: started 11:00:08, finished 11:08:56", "show": {"shot": "screens/home", "look": [252, 650, 648, 410]}},
+   "slow": {"value": 8560, "unit": "s", "label": "watching them yourself", "source": "the length of the videos in the 185 posts of the last 3 days, added up from the same download", "show": ["clips/paper-collage.mp4", "clips/vox.mp4", "clips/low-poly.mp4", "clips/storybook.mp4"]}},
+  {"do": "tanks", "title": "likes, posts from the last 3 days", "stamp": "× more likes", "than": "than the middle post in the feed",
+   "bars": [{"value": 67, "label": "the middle post", "source": "median likes of the 185 posts of the last 3 days, same download"},
+            {"value": 3935, "label": "the 24 it kept", "ours": true, "source": "median likes of the 24 posts the run kept, same download"}]},
+  {"do": "work", "stamp": "you never scrolled",
+   "left": {"title": "you", "type": ["11:00  start socials", "", "11:01  make coffee", "", "11:09  read 2 ideas"]},
+   "right": {"title": "socials, meanwhile", "steps": [
+     {"text": "1,124 posts fetched", "small": "94 accounts", "show": {"clip": "clips/paper-collage.mp4"}},
+     {"text": "24 kept", "small": "the ones people liked", "show": {"shot": "screens/home", "look": [252, 650, 330, 236]}},
+     {"text": "23 watched", "small": "and why each one worked", "show": {"shot": "screens/home", "look": [930, 668, 246, 176]}},
+     {"text": "2 ideas written", "small": "for your account", "show": {"shot": "screens/home", "look": [930, 866, 246, 176]}}]}},
+  {"do": "grid", "type": "/flat-glow how your body fights a virus", "clip": "clips/flat-glow.mp4", "colour": true, "stamp": "no editing", "than": "360 frames, drawn by a skill",
+   "lanes": [{"value": 18.5, "unit": "s", "label": "render", "source": "timed on 25 Dec 2026: this 6 second film, 1080x1920, 60 fps, on a laptop with an RTX 4060"}]},
+  {"do": "words", "title": "every look is one skill", "total": "63 skills",
+   "words": [{"text": "paper", "clip": "clips/paper-collage.mp4"}, {"text": "storybook", "clip": "clips/storybook.mp4"}, {"text": "low poly", "clip": "clips/low-poly.mp4"}, {"text": "maps", "clip": "clips/map-route.mp4"}, {"text": "flat glow", "clip": "clips/flat-glow.mp4"}]},
+  {"do": "end", "lines": ["Find what works. Film your version.", "Free and open source, no [scrolling]"], "link": "socials.dibbly.xyz",
+   "how": ["One run on 25 December 2026: 94 accounts, 1,124 posts, 185 of them from the last 3 days.", "Render time: one 6 second film on a laptop with an RTX 4060."]}
+ ]
+}

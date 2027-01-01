@@ -1,0 +1,19 @@
+{"product": {"name": "socials", "color": "#d9532c", "ink": "#17130f"},
+ "buddy": {"shape": "play"},
+ "scenes": [
+  {"do": "meet", "say": "This is", "cards": [
+    {"clip": "clips/paper-collage.mp4"}, {"title": "Script", "rows": ["Say the result first", "Show the screen", "One reason why"], "done": 2},
+    {"clip": "clips/minecraft.mp4"}, {"shot": "screens/home", "look": [240, 638, 672, 172]}, {"clip": "clips/vox.mp4"}, {"icon": "camera", "look": "color"}]},
+  {"do": "swap", "old": "Less scrolling.", "new": "More filming."},
+  {"do": "split", "say": "Finds reels\nthat work", "show": {"shot": "screens/home", "look": [240, 638, 672, 434], "mark": [252, 650, 648, 78]}},
+  {"do": "chips", "chips": ["✓ Found", "✓ Explained", "✓ Scripted", "Your turn"], "icons": ["search", "bolt", "pen", "camera"]},
+  {"do": "dot", "say": "in your own niche"},
+  {"do": "phone", "say": "Ask it\nwhat to film", "status": "in your coding agent", "chat": [{"me": "What do I film today?"}, {"it": "Ask the agent for a plan before it edits."}, {"me": "Write the script"}]},
+  {"do": "desk", "say": "Your edit, in any look", "windows": [
+    {"clip": "clips/storybook.mp4", "title": "storybook", "by": "socials", "click": [0.5, 0.6]}, {"clip": "clips/sims.mp4", "title": "sims", "by": "you"}, {"clip": "clips/flat-glow.mp4", "title": "flat-glow"}]},
+  {"do": "type", "say": "Type one line, get a scene", "out": [{"clip": "clips/paper-collage.mp4"}, {"clip": "clips/vox.mp4"}, {"clip": "clips/minecraft.mp4"}, {"clip": "clips/sims.mp4"}]},
+  {"do": "link", "from": "your idea", "to": "your reel", "bg": "white"},
+  {"do": "pile", "word": "Editing", "then": "is done.", "cards": [{"title": "Cut the pauses"}, {"title": "Write captions"}, {"title": "Find pictures"}, {"icon": "music"}, {"title": "Export again"}, {"title": "Fix the colour"}]},
+  {"do": "relay", "say": "You stay the director", "steps": [{"who": "Find", "text": "This reel beat its account"}, {"who": "Script", "text": "Your version is ready"}, {"who": "Edit", "text": "Your take is cut"}], "ask": "Is this the one?", "button": "Yes, that one", "end": "You press post."},
+  {"do": "end", "say": "Find what works. Film your version.", "url": "Free and open source"}
+ ]}

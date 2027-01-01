@@ -1,0 +1,235 @@
+{
+ "title": "The longest flight on earth",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0,
+  "start": 0.1,
+  "pause": 0.26,
+  "tail": 1.2
+ },
+ "say": [
+  "The longest flight on earth takes almost nineteen hours.",
+  "It leaves Singapore, and lands in New York.",
+  "That is more than fifteen thousand kilometers, without a stop.",
+  "Take off at midnight, and in New York it is still eleven in the morning, the day before.",
+  "Then you land before sunrise, on the very date you left."
+ ],
+ "clock": [
+  [
+   0,
+   "2027-01-09T16:00Z"
+  ],
+  [
+   "5:then",
+   "2027-01-09T16:00:50Z"
+  ],
+  [
+   "5:land",
+   "2027-01-10T10:40Z"
+  ],
+  [
+   "end",
+   "2027-01-10T10:40:50Z"
+  ]
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "look": [
+    22,
+    114
+   ],
+   "km": 20000,
+   "lift": 0.09
+  },
+  {
+   "at": "1:nineteen",
+   "look": [
+    20,
+    112
+   ],
+   "km": 18500
+  },
+  {
+   "at": "2:singapore",
+   "look": [
+    22,
+    114
+   ],
+   "km": 18500
+  },
+  {
+   "at": "2:york+0.4",
+   "look": [
+    40,
+    170
+   ],
+   "km": 22500,
+   "turn": 25
+  },
+  {
+   "at": "3:kilometers",
+   "look": [
+    54,
+    -172
+   ],
+   "km": 24500,
+   "turn": 30
+  },
+  {
+   "at": "4:",
+   "look": [
+    56,
+    -164
+   ],
+   "km": 27000,
+   "turn": 24
+  },
+  {
+   "at": "4:morning",
+   "look": [
+    57,
+    -160
+   ],
+   "km": 26000,
+   "turn": 22
+  },
+  {
+   "at": "5:then",
+   "look": [
+    54,
+    -140
+   ],
+   "km": 24500,
+   "turn": 16
+  },
+  {
+   "at": "5:sunrise",
+   "look": [
+    38,
+    -80
+   ],
+   "km": 15500,
+   "turn": 0
+  },
+  {
+   "at": "5:date",
+   "look": [
+    38,
+    -79
+   ],
+   "km": 14600
+  },
+  {
+   "at": "end",
+   "look": [
+    38,
+    -78
+   ],
+   "km": 14000
+  }
+ ],
+ "arcs": [
+  {
+   "from": "Singapore",
+   "to": "New York",
+   "at": "1:longest",
+   "until": "end+1",
+   "long": 5.2,
+   "high": 0.13,
+   "color": "#ffb347"
+  }
+ ],
+ "pins": [
+  {
+   "place": "Singapore",
+   "at": 0,
+   "until": "3:",
+   "card": [
+    0.27,
+    0.56
+   ],
+   "note": "take-off"
+  },
+  {
+   "place": "New York",
+   "at": "2:york-0.1",
+   "until": "3:end",
+   "card": [
+    0.75,
+    0.6
+   ],
+   "note": "landing"
+  },
+  {
+   "place": "Singapore",
+   "at": "4:take",
+   "until": "4:end",
+   "clock": true,
+   "card": [
+    0.24,
+    0.55
+   ]
+  },
+  {
+   "place": "New York",
+   "at": "4:in",
+   "until": "4:end",
+   "clock": true,
+   "card": [
+    0.75,
+    0.6
+   ]
+  },
+  {
+   "place": "New York",
+   "at": "5:",
+   "until": "end+1",
+   "clock": true,
+   "card": [
+    0.27,
+    0.31
+   ]
+  }
+ ],
+ "counters": [
+  {
+   "says": "without a stop",
+   "to": 15300,
+   "unit": "km",
+   "at": "3:that",
+   "until": "3:end+0.2",
+   "long": 1.8
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Singapore to New York (JFK) is the longest scheduled flight",
+   "sources": [
+    "https://www.oag.com/blog/exploring-the-worlds-10-longest-non-stop-airline-routes",
+    "https://en.wikipedia.org/wiki/Singapore_Airlines_Flights_23_and_24"
+   ]
+  },
+  {
+   "claim": "15 332 km (OAG) or 15 349 km (Wikipedia) by the shortest way: the counter stops at 15 300",
+   "sources": [
+    "https://www.oag.com/blog/exploring-the-worlds-10-longest-non-stop-airline-routes",
+    "https://en.wikipedia.org/wiki/Singapore_Airlines_Flights_23_and_24"
+   ]
+  },
+  {
+   "claim": "18 hours 40 minutes on average (OAG), 18 hours 55 in the October 2026 timetable (AirAdvisor)",
+   "sources": [
+    "https://www.oag.com/blog/exploring-the-worlds-10-longest-non-stop-airline-routes",
+    "https://airadvisor.com/en-us/blog/the-top-longest-flights-in-the-world"
+   ]
+  },
+  {
+   "claim": "In January Singapore (UTC+8) is 13 hours ahead of New York (UTC-5). The midnight take-off is an example, not the timetable",
+   "sources": [
+    "IANA time zone database, Asia/Singapore",
+    "IANA time zone database, America/New_York"
+   ]
+  }
+ ]
+}

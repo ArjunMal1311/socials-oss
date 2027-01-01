@@ -1,0 +1,263 @@
+{
+  "title": "What coffee does to your brain",
+  "voice": {"name": "af_heart", "speed": 1.0, "pause": 0.24, "tail": 1.5},
+  "say": [
+    "Coffee doesn't give you energy. It hides that you're tired.",
+    "The longer you're awake, the more adenosine plugs into your brain and slows it down.",
+    "Caffeine fits the same sockets, but it just sits there.",
+    "So you feel awake, while adenosine keeps piling up behind it.",
+    "Then the caffeine lets go.",
+    "The whole pile plugs in, sometimes all at once.",
+    "That's the crash. The tiredness was only waiting its turn."
+  ],
+  "facts": [
+    {
+      "claim": "Caffeine lends you the awake feeling, it makes no energy; when it lets go, the adenosine that waited latches on, sometimes all at once",
+      "source": "https://theconversation.com/nope-coffee-wont-give-you-extra-energy-itll-just-borrow-a-bit-that-youll-pay-for-later-197897"
+    },
+    {
+      "claim": "The longer you are awake, the more adenosine docks in the brain and slows it; caffeine fits the same receptors",
+      "source": "https://www.psu.edu/news/research/story/probing-question-caffeine-harmful-your-health"
+    },
+    {
+      "claim": "Adenosine keeps building up while caffeine sits in its place",
+      "source": "https://www.irishtimes.com/life-and-style/food-and-drink/why-does-a-cup-of-coffee-sometimes-make-you-tired-1.4670409"
+    },
+    {
+      "claim": "Adenosine builds up the longer you are awake, and the more there is, the sleepier you get",
+      "source": "https://www.sleepfoundation.org/nutrition/caffeine-and-sleep"
+    }
+  ],
+  "captionAt": [
+    [0, 0.77],
+    ["2:-0.01", 0.77],
+    ["2:", 0.83],
+    ["2:into+0.19", 0.83],
+    ["2:into+0.2", 0.6],
+    ["3:just-0.21", 0.6],
+    ["3:just-0.2", 0.855],
+    ["4:-0.01", 0.855],
+    ["4:", 0.77],
+    ["6:-0.01", 0.77],
+    ["6:", 0.6],
+    ["7:-0.01", 0.6],
+    ["7:", 0.27]
+  ],
+  "world": {
+    "seats": {"across": 5, "rows": 6, "gap": 1.3, "low": 0.88},
+    "planks": [[1.75, 2.3, -0.72, 1.7], [-1.85, 3.35, -0.62, 1.8]],
+    "strings": [[[-6, 5.7, 1.4], [6, 5.1, 0.5], 0.9, 7]]
+  },
+  "plugs": {"adenosine": {"shape": "jelly", "color": "#1f6bff", "light": 0}, "caffeine": {"shape": "bean", "color": "#4a2412", "light": 1}},
+  "crew": [
+    {
+      "name": "mo",
+      "is": 0,
+      "face": [[-9, 14], ["2:into+0.2", 20], ["3:", -160], ["4:", 0], ["5:", -22], ["6:", 170], ["6:sometimes", 20], ["7:", 4]],
+      "path": [
+        [-9, [-0.5, 0.0]],
+        ["2:", [-3.0, 1.4], "cut"],
+        ["2:into+0.2", [-0.75, 0.7], "cut"],
+        ["3:", [-1.9, 0.6], "cut"],
+        ["4:", [-0.45, 0.7], "cut"],
+        ["5:", [0.44, -0.55], "cut"],
+        ["6:", [-0.5, 0.8], "cut"],
+        ["6:sometimes", [-0.5, 0.8]],
+        ["7:-0.1", [-0.4, 3.0]],
+        ["7:", [-0.45, 3.1], "cut"]
+      ],
+      "acts": [
+        [-0.75, "yawn"],
+        ["doesn't-0.05", "jolt"],
+        ["energy", "buzz"],
+        ["2:into+0.2", "doze"],
+        ["3:", "lookup"],
+        ["4:", "buzz"],
+        ["4:while", "cheer"],
+        ["5:", "stand"],
+        ["5:lets+0.05", "jolt"],
+        ["5:go", "worry"],
+        ["6:", "worry"],
+        ["7:", "sleep"],
+        ["7:turn+0.15", "drop"]
+      ],
+      "lamp": [[0, 1], ["7:crash", 1], ["7:crash+0.5", 0.25], ["7:turn+0.7", 0.25], ["7:turn+0.9", 0]],
+      "fall": "right"
+    },
+    {
+      "name": "pim",
+      "is": 1,
+      "hair": 0.7,
+      "fall": "left",
+      "face": [
+        [-9, 72],
+        ["2:adenosine-0.1", 72],
+        ["2:adenosine+0.35", 122],
+        ["2:into+0.2", 160],
+        ["3:", 180],
+        ["4:", 0],
+        ["6:", 180],
+        ["6:sometimes", 0],
+        ["7:", 25]
+      ],
+      "path": [
+        [-9, [-2.5, 0.0]],
+        ["2:", [-2.5, 0.0]],
+        ["2:adenosine-0.1", [-1.78, -0.42]],
+        ["2:into+0.2", [-1.5, 0.1], "cut"],
+        ["3:", [-0.7, 0.2], "cut"],
+        ["3:just-0.2", [-2.8, 2.4], "cut"],
+        ["4:", [-1.7, 0.1], "cut"],
+        ["4:awake", [1.0, 0.4]],
+        ["4:keeps", [-1.4, 0.2]],
+        ["4:end", [0.6, 0.6]],
+        ["5:", [-2.0, 0.2], "cut"],
+        ["6:", [-1.3, 0.3], "cut"],
+        ["6:plugs", [-1.3, 0.3]],
+        ["7:-0.1", [-1.5, 2.9]],
+        ["7:", [-1.12, 2.65], "cut"]
+      ],
+      "acts": [
+        [-9, "carry"],
+        ["2:plugs-0.35", "push"],
+        ["2:into+0.2", "yawn"],
+        ["2:slows", "doze"],
+        ["3:", "lookup"],
+        ["4:", "stand"],
+        ["6:", "worry"],
+        ["6:plugs", "stand"],
+        ["7:", "doze"],
+        ["7:crash+0.25", "drop"]
+      ],
+      "lamp": [[0, 1], ["7:crash", 1], ["7:crash+0.8", 0]]
+    },
+    {
+      "name": "ada",
+      "is": 2,
+      "hair": 0.7,
+      "fall": "right",
+      "face": [[-9, 200], ["2:into+0.2", -30], ["3:", 222], ["4:", 0], ["6:", 190], ["6:sometimes", 0], ["7:", -20]],
+      "path": [
+        [-9, [2.6, 0.3]],
+        ["2:into+0.2", [1.5, 0.2], "cut"],
+        ["2:down", [0.55, 0.5]],
+        ["3:", [1.38, 0.43], "cut"],
+        ["4:", [1.5, 0.9], "cut"],
+        ["4:feel", [-1.5, 1.0]],
+        ["4:while", [0.9, 1.1]],
+        ["4:piling", [-1.6, 0.9]],
+        ["4:end", [0.2, 0.2]],
+        ["5:", [2.4, 0.2], "cut"],
+        ["6:", [0.7, 0.5], "cut"],
+        ["6:in", [0.7, 0.5]],
+        ["7:-0.1", [0.5, 2.9]],
+        ["7:", [0.55, 2.5], "cut"]
+      ],
+      "acts": [
+        [-9, "stand"],
+        ["2:slows+0.3", "doze"],
+        ["3:", "push"],
+        ["4:", "stand"],
+        ["6:", "lookup"],
+        ["6:in", "stand"],
+        ["7:", "sleep"],
+        ["7:crash+0.6", "drop"]
+      ],
+      "lamp": [[0, 1], ["7:crash+0.4", 1], ["7:crash+1.1", 0]]
+    },
+    {
+      "name": "bo",
+      "is": 3,
+      "hair": 0.7,
+      "face": [[-9, 0]],
+      "path": [[-9, [1.75, -0.72, 2.3]]],
+      "acts": [
+        [-9, "stand"],
+        ["2:into+0.5", "yawn"],
+        ["2:slows+0.3", "sleep"],
+        ["3:", "jolt"],
+        ["3:the", "buzz"],
+        ["4:", "cheer"],
+        ["5:", "worry"],
+        ["7:", "sleep"]
+      ],
+      "lamp": [[0, 1], ["7:", 1], ["7:crash", 0.1]]
+    }
+  ],
+  "acts": [
+    {"do": "dock", "at": -5, "kind": "adenosine", "seats": "all", "every": 0},
+    {"do": "undock", "at": 0.28, "seats": [2]},
+    {"do": "dock", "at": "doesn't", "kind": "caffeine", "seats": [2], "from": [1.1, 2.6, 1.6], "long": 0.62},
+    {"do": "shake", "at": "doesn't", "by": 0.8},
+    {"do": "undock", "at": "give", "seats": [7, 6, 3, 1, 11, 12, 10], "every": 0.07},
+    {"do": "dock", "at": "1:you+0.05", "kind": "caffeine", "seats": [7, 6, 3, 1, 11, 12, 10], "every": 0.08, "long": 0.5},
+    {"do": "bump", "at": "hides-0.25", "until": "2:", "kind": "adenosine", "seat": 2, "every": 0.5},
+    {"do": "undock", "at": "2:", "seats": "all", "cut": true},
+    {"do": "dock", "at": "2:plugs+0.1", "kind": "adenosine", "seats": [1], "by": "pim", "long": 0.45},
+    {
+      "do": "label",
+      "at": "2:adenosine",
+      "until": "2:plugs+0.1",
+      "text": "adenosine",
+      "to": {"plug": "adenosine", "of": 1},
+      "shift": [0, -170],
+      "color": "#8fc4ff"
+    },
+    {"do": "dock", "at": "2:into+0.4", "kind": "adenosine", "seats": "free", "every": 0.058, "long": 1.0},
+    {
+      "do": "undock",
+      "at": "3:-0.05",
+      "seats": [26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
+      "every": 0.02
+    },
+    {"do": "dock", "at": "3:fits-0.25", "kind": "caffeine", "seats": "all", "every": 0.045, "long": 0.7},
+    {
+      "do": "label",
+      "at": "3:same+0.15",
+      "until": "3:just-0.35",
+      "text": "caffeine",
+      "to": {"plug": "caffeine", "of": 7},
+      "shift": [0, -200],
+      "color": "#ffc38a"
+    },
+    {"do": "bump", "at": "3:but-0.1", "until": "4:", "kind": "adenosine", "seat": 3, "by": "ada", "every": 0.62},
+    {
+      "do": "pile",
+      "kind": "adenosine",
+      "place": [2.0, 2.7],
+      "wide": 0.75,
+      "high": 3.6,
+      "rows": [["4:-0.75", 0], ["4:", 26], ["4:awake", 70], ["4:end", 210], ["5:end", 230]],
+      "rush": {"at": "6:", "long": 1.9, "to": [0, -1.0], "pull": 15},
+      "keep": [[-0.35, 2.95, 1.15], [0.0, 0.5, 0.95], [-0.6, 4.3, 0.9], [-0.5, 5.7, 0.9]]
+    },
+    {"do": "undock", "at": "5:lets", "seats": [2], "away": [-0.95, 1.0, 1.25]},
+    {"do": "undock", "at": "5:go", "seats": "all", "kind": "caffeine", "every": 0.03},
+    {"do": "dock", "at": "6:plugs", "kind": "adenosine", "seats": "all", "from": "pile", "every": 0.052, "long": 0.8},
+    {"do": "shake", "at": "6:plugs", "by": 0.6, "fade": 1.4},
+    {"do": "shake", "at": "7:turn+0.77", "by": 0.5}
+  ],
+  "camera": [
+    {"at": 0, "from": [0.2, 0.98, 2.4], "to": [-0.3, 0.86, -0.2], "fov": 42, "focus": 2.3, "lens": 0.026},
+    {"at": "hides", "from": [0.1, 1.04, 2.75], "to": [-0.26, 0.92, -0.3], "fov": 41, "focus": 2.75, "lens": 0.022},
+    {"at": "2:-0.03", "from": [-0.05, 1.06, 2.75], "to": [-0.2, 0.94, -0.3], "fov": 40, "focus": 2.75, "lens": 0.022},
+    {"at": "2:", "cut": true, "from": [0.1, 1.12, 2.0], "to": [-2.1, 0.98, -0.3], "fov": 40, "lens": 0.026, "focus": "pim"},
+    {"at": "2:into+0.17", "from": [0.25, 1.08, 1.35], "to": [-1.5, 0.95, -0.6], "fov": 40, "lens": 0.026, "focus": "pim"},
+    {"at": "2:into+0.2", "cut": true, "from": [0.3, 1.5, 6.4], "to": [0, 1.95, -1.0], "fov": 45},
+    {"at": "3:-0.03", "from": [0, 2.2, 7.3], "to": [0, 2.2, -1.0], "fov": 45},
+    {"at": "3:", "cut": true, "from": [-0.6, 0.75, 3.1], "to": [0.0, 2.05, -1.2], "fov": 52},
+    {"at": "3:just-0.23", "from": [-0.45, 0.9, 2.6], "to": [0.05, 1.95, -1.2], "fov": 50},
+    {"at": "3:just-0.2", "cut": true, "from": [-0.95, 1.15, 1.35], "to": [1.3, 1.04, -0.12], "fov": 47, "lens": 0.022},
+    {"at": "4:-0.03", "from": [-0.7, 1.12, 1.2], "to": [1.3, 1.04, -0.14], "fov": 47, "lens": 0.022},
+    {"at": "4:", "cut": true, "from": [-0.55, 0.95, 3.4], "to": [-0.2, 0.95, 0.0], "fov": 44},
+    {"at": "4:while", "from": [-0.6, 1.2, 4.4], "to": [0.0, 1.1, 0.0], "fov": 45},
+    {"at": "5:-0.03", "from": [-0.4, 2.7, 8.3], "to": [0.35, 1.5, 0.5], "fov": 46},
+    {"at": "5:", "cut": true, "from": [-0.35, 0.98, 1.55], "to": [0.3, 0.93, -1.0], "fov": 44, "lens": 0.022, "focus": "mo"},
+    {"at": "6:-0.03", "from": [-0.25, 1.0, 1.25], "to": [0.3, 0.94, -1.0], "fov": 43, "lens": 0.022, "focus": "mo"},
+    {"at": "6:", "cut": true, "from": [-0.8, 3.0, 8.2], "to": [0.1, 1.7, -0.4], "fov": 46},
+    {"at": "7:-0.03", "from": [-0.4, 2.0, 6.8], "to": [0.0, 1.9, -0.8], "fov": 47},
+    {"at": "7:", "cut": true, "from": [-0.15, 1.25, 7.2], "to": [-0.3, 1.05, 1.6], "fov": 41, "focus": "mo"},
+    {"at": "7:turn", "from": [-0.15, 1.0, 5.9], "to": [-0.22, 0.8, 2.6], "fov": 40, "focus": "mo"},
+    {"at": "end", "from": [-0.1, 1.15, 5.6], "to": [-0.1, 0.62, 2.6], "fov": 40, "focus": "mo"}
+  ]
+}

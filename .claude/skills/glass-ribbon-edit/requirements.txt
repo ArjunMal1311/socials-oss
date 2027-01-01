@@ -1,0 +1,5 @@
+rembg>=2.0
+onnxruntime
+faster-whisper
+numpy
+pillow

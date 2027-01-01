@@ -1,0 +1,129 @@
+{
+ "product": {"name": "Socials", "logo": "logo.svg", "color": "#d9532c", "ask": "Free on GitHub", "url": "socials.dibbly.xyz"},
+ "voice": {"name": "am_michael", "speed": 0.96},
+ "scenes": [
+  {
+   "kind": "line",
+   "say": "Filming kept getting easier.",
+   "flash": ["pics/horse.jpg", "pics/projector.jpg", "pics/lens.jpg", "pics/phone-lights.jpg", "pics/street.jpg", "pics/tv-family.jpg"]
+  },
+  {
+   "kind": "montage",
+   "word": "Cameras",
+   "say": "Cameras.",
+   "shots": ["pics/horse.jpg", {"file": "clips/roof.mp4", "focus": [0.5, 0.35]}, "pics/lens.jpg", {"file": "clips/cameraman.mp4", "focus": [0.6, 0.3]}]
+  },
+  {
+   "kind": "montage",
+   "word": "Cinema",
+   "say": "Cinema.",
+   "shots": [{"file": "pics/projector.jpg", "focus": [0.45, 0.45]}, {"file": "pics/lyric.jpg", "focus": [0.36, 0.62], "zoom": 1.45}, "pics/crowd.jpg"]
+  },
+  {
+   "kind": "montage",
+   "word": "Television",
+   "say": "Television.",
+   "shots": ["clips/studio.mp4", {"file": "clips/tv-set.mp4", "focus": [0.5, 0.4]}, {"file": "clips/kids.mp4", "focus": [0.5, 0.4]}, "pics/tv-studio.jpg"]
+  },
+  {
+   "kind": "montage",
+   "word": "Phones",
+   "say": "Phones.",
+   "shots": [
+    "pics/phone-lights.jpg",
+    {"file": "pics/phone-friends.jpg", "focus": [0.35, 0.5]},
+    {"file": "pics/phone-leaves.jpg", "focus": [0.5, 0.5], "zoom": 1.1},
+    {"file": "pics/phone-concert.jpg", "focus": [0.45, 0.75], "zoom": 1.7}
+   ]
+  },
+  {
+   "kind": "pinboard",
+   "say": "Knowing what to film didn't.",
+   "shots": ["clips/phones.mp4", "pics/office.jpg", "pics/attic.jpg", "pics/typists.jpg", "clips/drawers.mp4", "pics/typewriter.jpg"]
+  },
+  {"kind": "footage", "window": true, "say": "So you sit down, and you guess.", "shots": ["clips/newsroom.mp4"]},
+  {
+   "kind": "screen",
+   "shot": "screens/notes",
+   "say": "You write a list. You pick the least bad one.",
+   "path": [{"look": "what do I film tomorrow", "margin": 1.7}, {"look": "day in the life (again)", "margin": 2.1, "on": "pick", "tilt": [4, 8, -3]}],
+   "marks": [{"text": "what do I film tomorrow", "at": 0.6}, {"text": "day in the life (again)", "on": "bad"}],
+   "tall": {
+    "path": [{"look": [30, 20, 560, 560], "margin": 1.02, "tilt": [3, -6, 2]}, {"look": [30, 50, 560, 420], "margin": 1.02, "on": "pick", "tilt": [2, 5, -2]}]
+   }
+  },
+  {
+   "kind": "footage",
+   "say": "You post it. And you hope somebody shows up.",
+   "shots": ["clips/type.mp4", {"file": "pics/empty-cinema.jpg", "zoom": 1.05}],
+   "cuts": ["hope"]
+  },
+  {
+   "kind": "footage",
+   "say": "The answers were public the whole time. Nobody could read them all.",
+   "shots": [{"file": "clips/paper.mp4", "focus": [0.5, 0.45]}, "clips/mailbag.mp4", {"file": "clips/sorting.mp4", "focus": [0.5, 0.4]}],
+   "cuts": ["Nobody", "read"],
+   "tall": {
+    "shots": [
+     {"file": "clips/paper.mp4", "focus": [0.25, 0.5]},
+     {"file": "clips/mailbag.mp4", "focus": [0.55, 0.5]},
+     {"file": "clips/sorting.mp4", "focus": [0.5, 0.4]}
+    ]
+   }
+  },
+  {"kind": "turn", "say": "Until now.", "then": "This is Socials."},
+  {
+   "kind": "app",
+   "shot": "screens/home",
+   "say": "It finds the reels that work in your niche.",
+   "path": [{"look": [280, 0, 880, 560], "margin": 1.0}, {"look": [235, 600, 970, 505], "margin": 1.06, "on": "reels"}],
+   "show": [
+    "Make the agent write a plan before it touches a single file @demo_agent_lab",
+    "Stop scrolling JSON logs. One jq line shows only the errors. @demo_terminal_tips",
+    "The tests pass because the agent edited the tests @demo_terminal_tips",
+    "Your agent keeps making the same mistake @demo_shipfast_dev",
+    "Two agents, one repo, no conflicts: git worktree @demo_agent_lab"
+   ],
+   "showAt": 1.5,
+   "tall": {
+    "shot": "screens/phone",
+    "path": [{"look": [0, 0, 430, 764], "margin": 1}, {"look": [0, 440, 430, 764], "margin": 1, "on": "reels"}],
+    "show": [
+     "Make the agent write a plan before it touches a single file @demo_agent_lab",
+     "Stop scrolling JSON logs. One jq line shows only the errors. @demo_terminal_tips",
+     "The tests pass because the agent edited the tests @demo_terminal_tips",
+     "Your agent keeps making the same mistake @demo_shipfast_dev"
+    ]
+   }
+  },
+  {
+   "kind": "app",
+   "shot": "screens/home",
+   "say": "Then it works out why they worked.",
+   "path": [{"look": [235, 600, 970, 505], "margin": 1.06}, {"look": [640, 655, 550, 435], "margin": 1.08, "on": "why"}],
+   "tall": {"shot": "screens/phone", "path": [{"look": [0, 440, 430, 764], "margin": 1}, {"look": [14, 812, 402, 140], "margin": 1.04, "on": "why"}]}
+  },
+  {
+   "kind": "halo",
+   "cards": [
+    {"text": "The reel. Found.", "shot": "screens/home", "look": [250, 650, 652, 250]},
+    {"text": "The idea. Written.", "shot": "screens/home", "look": [918, 864, 272, 112]},
+    {"text": "The edit. Made.", "shot": "screens/home", "look": [814, 1399, 292, 518]}
+   ]
+  },
+  {"kind": "line", "light": true, "halo": true, "say": "One thing left. You press record."},
+  {
+   "kind": "gallery",
+   "say": "Every machine in this room made filming easier. The next one tells you what to film.",
+   "objects": [
+    {"model": "Camera_01", "size": 1.35},
+    {"model": "filmstrip_projector_8mm", "size": 1.5},
+    "Television_01",
+    "vintage_video_camera",
+    "classic_laptop",
+    "television_02"
+   ]
+  },
+  {"kind": "end"}
+ ]
+}

@@ -1,0 +1,1148 @@
+{
+ "title": "Four old stories: a lost ship, a gold rush, a volcano, the first line across an ocean",
+ "shots": [
+  {
+   "name": "ice",
+   "kind": "ice",
+   "seconds": 5
+  },
+  {
+   "name": "gauge",
+   "kind": "graph",
+   "seconds": 5,
+   "title": "BATAVIA GAS WORKS",
+   "note": "pressure gauge, 27 August 1883",
+   "sharp": true,
+   "points": [
+    [
+     0,
+     0.1
+    ],
+    [
+     0.08,
+     0.12
+    ],
+    [
+     0.15,
+     0.09
+    ],
+    [
+     0.22,
+     0.13
+    ],
+    [
+     0.3,
+     0.1
+    ],
+    [
+     0.37,
+     0.17
+    ],
+    [
+     0.42,
+     0.11
+    ],
+    [
+     0.5,
+     0.14
+    ],
+    [
+     0.55,
+     0.1
+    ],
+    [
+     0.585,
+     0.13
+    ],
+    [
+     0.63,
+     1.0
+    ],
+    [
+     0.68,
+     0.05
+    ],
+    [
+     0.73,
+     0.42
+    ],
+    [
+     0.78,
+     0.12
+    ],
+    [
+     0.84,
+     0.25
+    ],
+    [
+     0.9,
+     0.12
+    ],
+    [
+     1,
+     0.14
+    ]
+   ],
+   "marks": [
+    [
+     0,
+     "8 a.m."
+    ],
+    [
+     0.3,
+     "9"
+    ],
+    [
+     0.6,
+     "10"
+    ],
+    [
+     0.9,
+     "11"
+    ]
+   ],
+   "levels": [
+    [
+     0,
+     "0"
+    ],
+    [
+     0.4,
+     "1"
+    ],
+    [
+     0.8,
+     "2 in"
+    ]
+   ],
+   "peak": [
+    0.63,
+    1.0,
+    "off the scale"
+   ]
+  },
+  {
+   "name": "chapter",
+   "kind": "chapter",
+   "seconds": 5,
+   "title": "CHAPTER II",
+   "sub": "THE LOST SHIP",
+   "thing": "bell"
+  },
+  {
+   "name": "wire",
+   "kind": "wire",
+   "seconds": 4.5,
+   "message": "ATLANTIC 1858",
+   "card": [
+    "5 August 1858",
+    "Ireland to",
+    "Newfoundland,",
+    "one cable"
+   ]
+  },
+  {
+   "name": "lamp",
+   "kind": "lamp",
+   "seconds": 5,
+   "word": "VANISHED",
+   "thing": "compass"
+  },
+  {
+   "name": "yukon",
+   "kind": "spread",
+   "seconds": 4.5,
+   "center": [
+    64.2,
+    -133.4
+   ],
+   "wide": 22,
+   "from": [
+    64.06,
+    -139.43
+   ],
+   "area": [
+    [
+     60.3,
+     -141
+    ],
+    [
+     69.7,
+     -141
+    ],
+    [
+     69.3,
+     -138.5
+    ],
+    [
+     68.95,
+     -136.5
+    ],
+    [
+     68.0,
+     -136.5
+    ],
+    [
+     67.0,
+     -136.2
+    ],
+    [
+     67.0,
+     -134.0
+    ],
+    [
+     66.3,
+     -133.6
+    ],
+    [
+     66.0,
+     -132.9
+    ],
+    [
+     65.1,
+     -132.5
+    ],
+    [
+     64.5,
+     -131.6
+    ],
+    [
+     63.9,
+     -130.2
+    ],
+    [
+     63.2,
+     -129.2
+    ],
+    [
+     62.5,
+     -128.2
+    ],
+    [
+     61.8,
+     -126.9
+    ],
+    [
+     61.0,
+     -125.0
+    ],
+    [
+     60.0,
+     -123.9
+    ],
+    [
+     60.0,
+     -139.05
+    ],
+    [
+     60.35,
+     -139.1
+    ],
+    [
+     60.1,
+     -139.7
+    ],
+    [
+     60.3,
+     -140.5
+    ]
+   ],
+   "labels": [
+    {
+     "text": "YUKON",
+     "at": [
+      61.55,
+      -133.1
+     ],
+     "size": 108
+    }
+   ]
+  },
+  {
+   "name": "wreck",
+   "kind": "deep",
+   "seconds": 5,
+   "depth": 3008,
+   "unit": "m",
+   "place": "Weddell Sea, 2022"
+  },
+  {
+   "name": "timeline",
+   "kind": "timeline",
+   "seconds": 5.5,
+   "title": "THE LOST SHIP",
+   "events": [
+    {
+     "date": "18 JAN 1915",
+     "title": "STUCK IN THE ICE",
+     "text": "The pack closes around a wooden three-master.",
+     "photo": {
+      "kind": "ice",
+      "at": 3,
+      "film": {
+       "ex": 2.6
+      }
+     }
+    },
+    {
+     "date": "21 NOV 1915",
+     "title": "SHE GOES DOWN",
+     "text": "After ten months the ice lets go, and she sinks.",
+     "photo": {
+      "kind": "ice",
+      "at": 1,
+      "turn": 0.3,
+      "zoom": 1.3,
+      "film": {
+       "ex": 2.6
+      }
+     }
+    },
+    {
+     "date": "5 MAR 2022",
+     "title": "FOUND",
+     "text": "Upright on the sea floor, 107 years later.",
+     "photo": {
+      "kind": "deep",
+      "at": 4.5,
+      "depth": 0,
+      "film": {
+       "ex": 3.2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "omen",
+   "kind": "omen",
+   "seconds": 5,
+   "number": "1883",
+   "word": "Krakatau"
+  },
+  {
+   "name": "notebook",
+   "kind": "notebook",
+   "seconds": 5,
+   "year": "1896",
+   "lines": [
+    "16 August.",
+    "Gold in the creek!"
+   ],
+   "left": [
+    "Klondike,",
+    "Yukon"
+   ]
+  },
+  {
+   "name": "paper",
+   "kind": "newspaper",
+   "seconds": 5,
+   "paper": "The Harbour Post",
+   "date": "Wednesday, 9 March 2022",
+   "headline": [
+    "LOST SHIP FOUND",
+    "AFTER 107 YEARS"
+   ],
+   "sub": "She stands upright, 3,008 metres down",
+   "caption": "The three-master in the pack ice.",
+   "photo": {
+    "kind": "ice",
+    "at": 2,
+    "zoom": 1.1,
+    "film": {
+     "ex": 2.4
+    }
+   },
+   "body": [
+    "The wooden ship that the ice crushed in 1915 has been found on the floor of the Weddell Sea.",
+    "She lies 3,008 metres down, upright and in one piece, a few miles from the place where she was last seen.",
+    "She left South Georgia on 5 December 1914 and was caught in the pack on 18 January 1915.",
+    "For ten months she drifted with the ice.",
+    "Her crew gave her up on 27 October, and she sank on 21 November.",
+    "All twenty-eight men of the ship came home.",
+    "The search party found her on 5 March and told the world four days later.",
+    "Nothing will be brought up: the wreck stays where it is."
+   ]
+  },
+  {
+   "name": "sound",
+   "kind": "distance",
+   "seconds": 5,
+   "center": [
+    -14.5,
+    82.5
+   ],
+   "wide": 92,
+   "from": {
+    "at": [
+     -6.1,
+     105.42
+    ],
+    "name": "Krakatau",
+    "dy": 170
+   },
+   "to": {
+    "at": [
+     -19.7,
+     63.42
+    ],
+    "name": "Rodrigues",
+    "dy": 160
+   },
+   "light": [
+    [
+     0,
+     102
+    ],
+    [
+     -7.3,
+     110
+    ]
+   ],
+   "km": 4800,
+   "date": "27 August 1883",
+   "dateAt": 0.83
+  },
+  {
+   "name": "town",
+   "kind": "town",
+   "seconds": 5,
+   "year": "1898"
+  },
+  {
+   "name": "note",
+   "kind": "note",
+   "seconds": 4.5,
+   "title": "One year's outfit",
+   "lines": [
+    "food for a year",
+    "tent and stove",
+    "pick, shovel, saw",
+    "gold pan"
+   ],
+   "sign": "= one ton"
+  },
+  {
+   "name": "photos",
+   "kind": "photos",
+   "seconds": 5,
+   "photos": [
+    {
+     "kind": "town",
+     "at": 1,
+     "year": ""
+    },
+    {
+     "kind": "ice",
+     "at": 1,
+     "turn": 0.35,
+     "film": {
+      "ex": 2.6
+     }
+    },
+    {
+     "kind": "omen",
+     "at": 3,
+     "number": "",
+     "word": "",
+     "x": 0.8,
+     "zoom": 1.25
+    },
+    {
+     "kind": "deep",
+     "at": 4.5,
+     "depth": 0,
+     "film": {
+      "ex": 3.2
+     }
+    }
+   ]
+  },
+  {
+   "name": "pole",
+   "kind": "routes",
+   "seconds": 5,
+   "polar": true,
+   "center": [
+    -80.4,
+    184
+   ],
+   "wide": 34,
+   "title": [
+    "THE RACE",
+    "TO THE POLE"
+   ],
+   "titleAt": [
+    0.2,
+    0.17
+   ],
+   "routes": [
+    {
+     "points": [
+      [
+       -78.5,
+       -163.6
+      ],
+      [
+       -80,
+       -163.4
+      ],
+      [
+       -82,
+       -163.6
+      ],
+      [
+       -84.2,
+       -163.8
+      ],
+      [
+       -85.4,
+       -165
+      ],
+      [
+       -86.5,
+       -167
+      ],
+      [
+       -88,
+       -168
+      ],
+      [
+       -90,
+       180
+      ]
+     ],
+     "color": "#a3160f"
+    },
+    {
+     "points": [
+      [
+       -77.64,
+       166.4
+      ],
+      [
+       -78.3,
+       168.2
+      ],
+      [
+       -79.5,
+       169.6
+      ],
+      [
+       -81.5,
+       170.4
+      ],
+      [
+       -83.5,
+       171.2
+      ],
+      [
+       -85.1,
+       165
+      ],
+      [
+       -86.6,
+       161
+      ],
+      [
+       -88,
+       160
+      ],
+      [
+       -90,
+       180
+      ]
+     ],
+     "color": "#1c2f4a",
+     "until": 4.6
+    }
+   ],
+   "places": [
+    {
+     "at": [
+      -90,
+      0
+     ],
+     "name": "South Pole",
+     "note": "14 December 1911",
+     "dy": 70
+    },
+    {
+     "at": [
+      -78.5,
+      -163.6
+     ],
+     "name": "Bay of Whales",
+     "color": "#a3160f",
+     "dy": -36
+    },
+    {
+     "at": [
+      -77.64,
+      166.4
+     ],
+     "name": "Cape Evans",
+     "color": "#1c2f4a",
+     "side": "left",
+     "dy": 96
+    }
+   ],
+   "compassAt": [
+    2.45,
+    0.06,
+    0.95
+   ],
+   "names": [
+    {
+     "text": "ROSS SEA",
+     "at": [
+      -75.0,
+      182
+     ],
+     "size": 112
+    },
+    {
+     "text": "Great Ice",
+     "at": [
+      -81.6,
+      183
+     ],
+     "size": 72
+    },
+    {
+     "text": "Barrier",
+     "at": [
+      -80.2,
+      183
+     ],
+     "size": 72
+    }
+   ],
+   "coast": [
+    [
+     [
+      -69.2,
+      160
+     ],
+     [
+      -70.6,
+      163.5
+     ],
+     [
+      -70.9,
+      167
+     ],
+     [
+      -71.4,
+      170.3
+     ],
+     [
+      -72.6,
+      170.2
+     ],
+     [
+      -73.6,
+      169.4
+     ],
+     [
+      -74.2,
+      165.8
+     ],
+     [
+      -74.8,
+      164.6
+     ],
+     [
+      -75.4,
+      162.9
+     ],
+     [
+      -76.2,
+      162.8
+     ],
+     [
+      -77.0,
+      163.4
+     ],
+     [
+      -77.6,
+      164.2
+     ],
+     [
+      -78.2,
+      164.6
+     ],
+     [
+      -78.8,
+      161.8
+     ],
+     [
+      -79.6,
+      160.4
+     ],
+     [
+      -80.6,
+      160.6
+     ],
+     [
+      -81.5,
+      161.2
+     ],
+     [
+      -82.4,
+      163
+     ],
+     [
+      -83.1,
+      167
+     ],
+     [
+      -83.5,
+      171.5
+     ],
+     [
+      -83.9,
+      176
+     ],
+     [
+      -84.4,
+      -179
+     ],
+     [
+      -84.8,
+      -172
+     ],
+     [
+      -85.1,
+      -165
+     ],
+     [
+      -85.0,
+      -157
+     ],
+     [
+      -84.3,
+      -150
+     ],
+     [
+      -83.2,
+      -150
+     ],
+     [
+      -82.0,
+      -152
+     ],
+     [
+      -80.8,
+      -150
+     ],
+     [
+      -79.8,
+      -153
+     ],
+     [
+      -78.8,
+      -156
+     ],
+     [
+      -78.0,
+      -158
+     ],
+     [
+      -77.2,
+      -157.6
+     ],
+     [
+      -76.9,
+      -153
+     ],
+     [
+      -76.2,
+      -149
+     ],
+     [
+      -75.6,
+      -143
+     ],
+     [
+      -75.2,
+      -137
+     ],
+     [
+      -74.6,
+      -130
+     ],
+     [
+      -74.0,
+      -120
+     ],
+     [
+      -74.5,
+      -110
+     ],
+     [
+      -74.5,
+      -95
+     ],
+     [
+      -70,
+      -60
+     ],
+     [
+      -70,
+      0
+     ],
+     [
+      -68,
+      60
+     ],
+     [
+      -67,
+      110
+     ],
+     [
+      -67,
+      145
+     ]
+    ],
+    [
+     [
+      -77.25,
+      166.2
+     ],
+     [
+      -77.2,
+      168
+     ],
+     [
+      -77.4,
+      169.4
+     ],
+     [
+      -77.75,
+      168.6
+     ],
+     [
+      -77.85,
+      166.7
+     ],
+     [
+      -77.6,
+      166.0
+     ]
+    ]
+   ],
+   "shelf": [
+    [
+     [
+      -77.7,
+      166.8
+     ],
+     [
+      -77.5,
+      170
+     ],
+     [
+      -77.7,
+      175
+     ],
+     [
+      -78.0,
+      180
+     ],
+     [
+      -78.4,
+      -172
+     ],
+     [
+      -78.5,
+      -164
+     ],
+     [
+      -78.1,
+      -159
+     ],
+     [
+      -78.8,
+      -156
+     ],
+     [
+      -79.8,
+      -153
+     ],
+     [
+      -80.8,
+      -150
+     ],
+     [
+      -82,
+      -152
+     ],
+     [
+      -83.2,
+      -150
+     ],
+     [
+      -84.3,
+      -150
+     ],
+     [
+      -85,
+      -157
+     ],
+     [
+      -85.1,
+      -165
+     ],
+     [
+      -84.8,
+      -172
+     ],
+     [
+      -84.4,
+      -179
+     ],
+     [
+      -83.9,
+      176
+     ],
+     [
+      -83.5,
+      171.5
+     ],
+     [
+      -83.1,
+      167
+     ],
+     [
+      -82.4,
+      163
+     ],
+     [
+      -81.5,
+      161.2
+     ],
+     [
+      -80.6,
+      160.6
+     ],
+     [
+      -79.6,
+      160.4
+     ],
+     [
+      -78.8,
+      161.8
+     ],
+     [
+      -78.2,
+      164.6
+     ],
+     [
+      -77.7,
+      166.8
+     ]
+    ]
+   ],
+   "hills": [
+    [
+     [
+      -72,
+      166.5
+     ],
+     [
+      -73.6,
+      163.5
+     ],
+     [
+      -75.0,
+      161.6
+     ]
+    ],
+    [
+     [
+      -79.6,
+      157.4
+     ],
+     [
+      -81,
+      158
+     ],
+     [
+      -82.6,
+      160
+     ]
+    ],
+    [
+     [
+      -85.6,
+      -177
+     ],
+     [
+      -86.0,
+      -168
+     ],
+     [
+      -86.1,
+      -156
+     ],
+     [
+      -85.6,
+      -146
+     ]
+    ]
+   ]
+  }
+ ],
+ "wall": {
+  "seconds": 16,
+  "order": [
+   {
+    "shot": "ice"
+   },
+   {
+    "shot": "gauge",
+    "start": 2.2
+   },
+   {
+    "shot": "chapter",
+    "start": 1.2
+   },
+   {
+    "shot": "wire"
+   },
+   {
+    "shot": "lamp",
+    "start": 1.8
+   },
+   {
+    "shot": "yukon",
+    "start": 0.9
+   },
+   {
+    "shot": "wreck",
+    "start": 2.6
+   },
+   {
+    "shot": "timeline",
+    "start": 0.5
+   },
+   {
+    "shot": "omen",
+    "start": 0.7
+   },
+   {
+    "shot": "notebook",
+    "start": 0.1
+   },
+   {
+    "shot": "paper"
+   },
+   {
+    "shot": "sound",
+    "start": 1.6
+   },
+   {
+    "shot": "town",
+    "start": 0.6
+   },
+   {
+    "shot": "note",
+    "start": 1.0
+   },
+   {
+    "shot": "photos",
+    "start": 1.1
+   },
+   {
+    "shot": "pole",
+    "start": 1.4
+   }
+  ],
+  "dives": [
+   {
+    "shot": "ice",
+    "at": 5.6,
+    "hold": 1.75,
+    "from": 1.2
+   },
+   {
+    "shot": "wire",
+    "hold": 1.55,
+    "from": 0.9
+   },
+   {
+    "shot": "paper",
+    "hold": 1.75,
+    "from": 0.05
+   }
+  ]
+ },
+ "facts": [
+  {
+   "claim": "Krakatau's loudest explosion was on 27 August 1883 and was heard on Rodrigues, about 4,800 km away",
+   "sources": [
+    "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa",
+    "https://watchers.news/epicenter/detonations-from-krakatoa-on-26-and-27-august-1883-were-heard-over-nearly-one-thirteenth-of-the-globe-as-far-as-rodrigues-about-4800-km-away-where-the-chief-of-police-logged-roars-like-heavy-guns-u/"
+   ]
+  },
+  {
+   "claim": "At the gas works in Batavia the pressure gauge jumped by more than 2.5 inches of mercury, off its scale. The curve before and after the jump is drawn, not measured",
+   "sources": [
+    "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa",
+    "https://royalsociety.org/blog/2024/01/crowdsourcing-krakatoa"
+   ]
+  },
+  {
+   "claim": "The ship was stuck in the ice on 18 January 1915, given up on 27 October and sank on 21 November 1915; she had left South Georgia on 5 December 1914",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Endurance_(1912_ship)",
+    "https://www.rgs.org/media/a5bf5aph/part4abandonship.pdf"
+   ]
+  },
+  {
+   "claim": "She was found on 5 March 2022, upright, at 3,008 metres in the Weddell Sea; announced on 9 March 2022; all 28 men survived",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Endurance_(1912_ship)",
+    "https://www.aljazeera.com/news/2022/3/9/shackletons-lost-ship-discovered-off-antarctica-after-100-years"
+   ]
+  },
+  {
+   "claim": "Gold was found in a creek of the Klondike on 16 August 1896",
+   "sources": [
+    "https://parks.canada.ca/lhn-nhs/yt/klondike/culture/lhn-hns-disc",
+    "https://en.wikipedia.org/wiki/Klondike_Gold_Rush"
+   ]
+  },
+  {
+   "claim": "1898 was the height of the gold rush in Dawson, the town at the Klondike",
+   "sources": [
+    "https://parks.canada.ca/lhn-nhs/yt/klondike/culture/lhn-nhs-dawson",
+    "https://en.wikipedia.org/wiki/Klondike_Gold_Rush"
+   ]
+  },
+  {
+   "claim": "Everybody had to bring supplies for a year, about one ton",
+   "sources": [
+    "https://home.nps.gov/klgo/learn/historyculture/tonofgoods.htm",
+    "https://en.wikipedia.org/wiki/Klondike_Gold_Rush"
+   ]
+  },
+  {
+   "claim": "The first telegraph cable between Ireland and Newfoundland was finished on 5 August 1858",
+   "sources": [
+    "https://www.history.com/this-day-in-history/august-5/first-transatlantic-telegraph-cable-completed",
+    "https://www.rte.ie/brainstorm/2021/0616/1228379-transatlantic-cable-valentia-island-newfoundland"
+   ]
+  },
+  {
+   "claim": "The South Pole was reached on 14 December 1911 from the Bay of Whales; the second party started from Cape Evans",
+   "sources": [
+    "https://www.scientificamerican.com/article/south-pole-discovered-december-14-1911/",
+    "https://www.rmg.co.uk/stories/maritime-history/race-south-pole-scott-amundsen",
+    "https://nzaht.org/conserve/explorer-bases/scotts-hut-cape-evans"
+   ]
+  }
+ ]
+}

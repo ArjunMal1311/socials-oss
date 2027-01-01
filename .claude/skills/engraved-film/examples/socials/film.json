@@ -1,0 +1,23 @@
+{"product": {"name": "socials", "color": "#d9532c", "second": "#0e7c7b", "ink": "#17130f", "mark": "mark.svg"},
+ "facts": [{"claim": "58 skills in the repo", "source": "docs/skills.toml on GitHub, 29 December 2026"},
+           {"claim": "5.9×, 5.8×, 5.1×, 4.8× usual views", "source": "the example niche that `socials demo` prints, shown on the website"}],
+ "scenes": [
+  {"do": "flip", "say": "What will you film today?", "pics": [
+    {"clip": "clips/old-roof.mp4", "at": [0.44, 0.3], "zoom": 1.2}, {"clip": "clips/old-kids.mp4", "from": 0.3, "at": [0.47, 0.4], "zoom": 1.25}, {"clip": "clips/old-tv-set.mp4", "from": 0.6, "at": [0.62, 0.62], "zoom": 1.1},
+    {"clip": "clips/old-cameraman.mp4", "from": 0.9, "at": [0.67, 0.25], "zoom": 1.2}, {"clip": "clips/old-type.mp4", "from": 1.2, "at": [0.72, 0.18], "zoom": 1.08}]},
+  {"do": "world", "say": "Find reels that work", "show": [
+    {"shot": "screens/home", "look": [234, 586, 972, 540]}, {"clip": "clips/storybook.mp4"}, {"shot": "screens/home", "look": [240, 638, 672, 434]}, {"clip": "clips/minecraft.mp4"}, {"shot": "screens/home", "look": [100, 90, 1240, 700]}, {"clip": "clips/paper-collage.mp4"}, {"clip": "clips/vox.mp4"}]},
+  {"do": "ring", "say": "in your niche", "around": ["code", "music", "camera", "cart", "heart", "chart", "globe", "pen"]},
+  {"do": "burst", "pics": [{"thing": "camera"}, {"clip": "clips/old-cameraman.mp4", "from": 0.4, "at": [0.8, 0.4]}, {"thing": "tv"}, {"clip": "clips/old-kids.mp4", "from": 1, "at": [0.5, 0.4]}, {"thing": "megaphone"}, {"clip": "clips/old-phones.mp4", "at": [0.4, 0.5]}, {"thing": "clapper"}, {"clip": "clips/old-studio.mp4", "at": [0.5, 0.5]}]},
+  {"do": "fan", "say": "See why they worked", "tags": ["example niche", "socials demo"], "cards": [
+    {"title": "Make the agent write a plan first", "sub": "@demo_agent_lab", "text": "Shows the wrong plan in the first second, then the fix.", "value": "5.9×", "note": "its usual views", "icon": "code"},
+    {"title": "Stop scrolling JSON logs", "sub": "@demo_terminal_tips", "text": "One line shows only the errors.", "value": "5.8×", "note": "its usual views", "icon": "search"},
+    {"title": "The agent edited the tests", "sub": "@demo_terminal_tips", "text": "That's why they pass.", "value": "5.1×", "note": "its usual views", "icon": "bolt"},
+    {"title": "The same mistake, again and again", "sub": "@demo_shipfast_dev", "text": "Your agent keeps making it.", "value": "4.8×", "note": "its usual views", "icon": "back"}]},
+  {"do": "ask", "say": "Which one is yours?", "rows": [["Find", "what beat its usual"], ["Learn", "why it worked"], ["Script", "in your own words"], ["Edit", "in any look"]], "tags": ["on your computer", "in your coding agent"]},
+  {"do": "tunnel"},
+  {"do": "type", "say": "/storybook how pyramids were built"},
+  {"do": "count", "value": "58", "say": "skills", "chips": ["No camera", "Your footage", "3D"], "cards": [{"clip": "clips/sims.mp4"}, {"clip": "clips/flat-glow.mp4"}, {"clip": "clips/storybook.mp4"}]},
+  {"do": "open", "show": {"shot": "screens/home", "look": [100, 0, 1240, 700]}, "press": "Get it on GitHub", "tall": {"show": {"shot": "screens/phone", "look": [0, 0, 430, 764]}, "press": "Get it on GitHub"}},
+  {"do": "name", "say": "Find. Script. Film. Edit.", "strip": [{"clip": "clips/vox.mp4"}, {"shot": "screens/home", "look": [234, 586, 972, 540]}, {"clip": "clips/minecraft.mp4"}, {"clip": "clips/paper-collage.mp4"}, {"clip": "clips/low-poly.mp4"}, {"clip": "clips/sims.mp4"}, {"clip": "clips/flat-glow.mp4"}]},
+  {"do": "end", "url": "socials.dibbly.xyz", "say": "Free and open source"}]}

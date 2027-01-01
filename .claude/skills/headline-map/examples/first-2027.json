@@ -1,0 +1,1331 @@
+{
+ "title": "This island gets 2027 first",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0,
+  "start": 0.1,
+  "pause": 0.24,
+  "tail": 1.3,
+  "sounds": {
+   "Kiritimati": "Kirissmus",
+   "Pago": "Pahngo"
+  }
+ },
+ "say": [
+  "This island gets 2027 first.",
+  "It's called Kiritimati, and at midnight here, London is still at ten in the morning.",
+  {
+   "say": "Then midnight walks west.",
+   "after": 0.18
+  },
+  {
+   "say": "New Zealand.",
+   "after": 0.5
+  },
+  {
+   "say": "Japan.",
+   "after": 0.55
+  },
+  {
+   "say": "India, eight and a half hours later.",
+   "after": 0.3
+  },
+  {
+   "say": "New York.",
+   "after": 0.5
+  },
+  "One of the last towns to get it is Pago Pago, in American Samoa.",
+  "And Samoa, right next door, had its party a whole day earlier."
+ ],
+ "places": {
+  "New Zealand": [
+   -39.6,
+   175.6,
+   "Pacific/Auckland"
+  ],
+  "Japan": [
+   36.0,
+   138.4,
+   "Asia/Tokyo"
+  ],
+  "India": [
+   22.0,
+   78.6,
+   "Asia/Kolkata"
+  ],
+  "Samoa": [
+   -13.9,
+   -171.86,
+   "Pacific/Apia"
+  ],
+  "American Samoa": [
+   -14.3,
+   -170.72,
+   "Pacific/Pago_Pago"
+  ],
+  "Kiritimati": [
+   1.9,
+   -157.4,
+   "Pacific/Kiritimati"
+  ]
+ },
+ "front": {
+  "midnight": "2027-01-01"
+ },
+ "clock": [
+  [
+   0,
+   "midnight Kiritimati"
+  ],
+  [
+   "2:called",
+   "midnight Kiritimati +0.85 min"
+  ],
+  [
+   "3:midnight-0.1",
+   "midnight Kiritimati +0.9 min"
+  ],
+  [
+   "4:",
+   "midnight New Zealand"
+  ],
+  [
+   "4:+0.75",
+   "midnight New Zealand +0.8 min"
+  ],
+  [
+   "5:",
+   "midnight Japan"
+  ],
+  [
+   "5:+0.75",
+   "midnight Japan +0.8 min"
+  ],
+  [
+   "6:",
+   "midnight India"
+  ],
+  [
+   "6:later",
+   "midnight India +0.8 min"
+  ],
+  [
+   "7:",
+   "midnight New York"
+  ],
+  [
+   "7:+0.75",
+   "midnight New York +0.8 min"
+  ],
+  [
+   "8:pago",
+   "midnight American Samoa"
+  ],
+  [
+   "end",
+   "midnight American Samoa +0.8 min"
+  ]
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "look": [
+    1.87,
+    -157.385
+   ],
+   "km": 112,
+   "tilt": 52,
+   "turn": -38,
+   "lift": 0.09,
+   "wide": 40
+  },
+  {
+   "at": "1:first",
+   "km": 101,
+   "tilt": 56,
+   "turn": -28
+  },
+  {
+   "at": "2:called",
+   "km": 98,
+   "tilt": 58,
+   "turn": -20
+  },
+  {
+   "at": "2:and",
+   "km": 150,
+   "tilt": 50,
+   "turn": -10
+  },
+  {
+   "at": "2:at",
+   "look": [
+    1.95,
+    -157.3
+   ],
+   "km": 760,
+   "tilt": 38,
+   "turn": -4
+  },
+  {
+   "at": "2:midnight",
+   "look": [
+    16,
+    -151
+   ],
+   "km": 8200,
+   "tilt": 22,
+   "turn": 12,
+   "lift": 0.1
+  },
+  {
+   "at": "2:here+0.15",
+   "look": [
+    65.3,
+    -117.3
+   ],
+   "km": 30500,
+   "tilt": 0,
+   "turn": 43,
+   "lift": 0.115
+  },
+  {
+   "at": "2:london-0.1",
+   "look": [
+    65,
+    -114
+   ],
+   "km": 29500,
+   "turn": 42
+  },
+  {
+   "at": "2:still+0.15",
+   "look": [
+    38,
+    -14
+   ],
+   "km": 21500,
+   "turn": 6
+  },
+  {
+   "at": "2:end",
+   "look": [
+    35,
+    -7
+   ],
+   "km": 19500,
+   "turn": 2
+  },
+  {
+   "at": "3:midnight+0.35",
+   "look": [
+    12,
+    -105
+   ],
+   "km": 21500,
+   "turn": 0
+  },
+  {
+   "at": "4:-0.05",
+   "look": [
+    -36,
+    166
+   ],
+   "km": 20000,
+   "turn": 0,
+   "lift": 0.085
+  },
+  {
+   "at": "4:+0.65",
+   "look": [
+    -34,
+    163
+   ],
+   "km": 19500
+  },
+  {
+   "at": "5:",
+   "look": [
+    30,
+    132
+   ],
+   "km": 18500
+  },
+  {
+   "at": "5:+0.65",
+   "look": [
+    30,
+    128
+   ],
+   "km": 18200
+  },
+  {
+   "at": "6:+0.05",
+   "look": [
+    16,
+    78
+   ],
+   "km": 18000
+  },
+  {
+   "at": "6:later",
+   "look": [
+    17,
+    71
+   ],
+   "km": 17500
+  },
+  {
+   "at": "7:",
+   "look": [
+    34,
+    -78
+   ],
+   "km": 19000
+  },
+  {
+   "at": "7:+0.75",
+   "look": [
+    32,
+    -84
+   ],
+   "km": 19500
+  },
+  {
+   "at": "8:last",
+   "look": [
+    -2,
+    -163
+   ],
+   "km": 16500
+  },
+  {
+   "at": "8:get",
+   "look": [
+    -13.9,
+    -170.6
+   ],
+   "km": 3000,
+   "tilt": 20,
+   "turn": -20,
+   "lift": 0.06
+  },
+  {
+   "at": "8:pago-0.1",
+   "look": [
+    -14.29,
+    -170.71
+   ],
+   "km": 150,
+   "tilt": 54,
+   "turn": -48,
+   "lift": 0.06
+  },
+  {
+   "at": "8:end",
+   "look": [
+    -14.28,
+    -170.74
+   ],
+   "km": 124,
+   "tilt": 60,
+   "turn": -62
+  },
+  {
+   "at": "9:door",
+   "look": [
+    -14.06,
+    -171.28
+   ],
+   "km": 430,
+   "tilt": 61,
+   "turn": -80,
+   "lift": 0.085,
+   "wide": 24
+  },
+  {
+   "at": "9:whole",
+   "km": 414,
+   "tilt": 62,
+   "turn": -82.5
+  },
+  {
+   "at": "end",
+   "look": [
+    -14.06,
+    -171.28
+   ],
+   "km": 400,
+   "tilt": 63,
+   "turn": -85,
+   "lift": 0.085
+  }
+ ],
+ "pins": [
+  {
+   "place": "Kiritimati",
+   "at": 0,
+   "until": "2:midnight",
+   "clock": true,
+   "card": [
+    0.25,
+    0.59
+   ]
+  },
+  {
+   "place": "Kiritimati",
+   "at": "2:here+0.1",
+   "until": "2:end",
+   "clock": true,
+   "card": [
+    0.24,
+    0.5
+   ]
+  },
+  {
+   "place": "London",
+   "at": "2:london-0.1",
+   "until": "2:end",
+   "clock": true,
+   "card": [
+    0.76,
+    0.2
+   ]
+  },
+  {
+   "place": "New Zealand",
+   "at": "3:walks",
+   "until": "4:+0.6",
+   "clock": true,
+   "card": [
+    0.25,
+    0.31
+   ]
+  },
+  {
+   "place": "Japan",
+   "at": "5:-0.35",
+   "until": "5:+0.6",
+   "clock": true,
+   "card": [
+    0.25,
+    0.31
+   ]
+  },
+  {
+   "place": "India",
+   "at": "6:-0.4",
+   "until": "6:later-0.1",
+   "clock": true,
+   "card": [
+    0.25,
+    0.31
+   ]
+  },
+  {
+   "place": "New York",
+   "at": "7:-0.35",
+   "until": "7:+0.6",
+   "clock": true,
+   "card": [
+    0.25,
+    0.31
+   ]
+  },
+  {
+   "place": "American Samoa",
+   "at": "8:is",
+   "until": "8:end",
+   "clock": true,
+   "card": [
+    0.72,
+    0.36
+   ]
+  },
+  {
+   "place": "American Samoa",
+   "at": "9:",
+   "until": "end+1",
+   "clock": true,
+   "card": [
+    0.73,
+    0.575
+   ]
+  },
+  {
+   "place": "Samoa",
+   "at": "9:samoa",
+   "until": "end+1",
+   "clock": true,
+   "card": [
+    0.24,
+    0.245
+   ]
+  }
+ ],
+ "parties": [
+  {
+   "place": "Kiritimati",
+   "from": 0,
+   "early": 1.4,
+   "until": "2:and",
+   "size": 210,
+   "gap": 0.2,
+   "spread": 1.1
+  },
+  {
+   "place": "Kiritimati",
+   "from": "2:midnight",
+   "until": "2:is",
+   "size": 78,
+   "gap": 0.24,
+   "spread": 0.5
+  },
+  {
+   "place": "New Zealand",
+   "until": "4:+0.75",
+   "size": 105,
+   "gap": 0.13
+  },
+  {
+   "place": "Japan",
+   "until": "5:+0.75",
+   "size": 105,
+   "gap": 0.13
+  },
+  {
+   "place": "India",
+   "until": "6:later",
+   "size": 115,
+   "gap": 0.15,
+   "spread": 1.2
+  },
+  {
+   "place": "New York",
+   "until": "7:+0.75",
+   "size": 105,
+   "gap": 0.13
+  },
+  {
+   "place": "American Samoa",
+   "until": "8:end",
+   "size": 150,
+   "gap": 0.22,
+   "spread": 0.8
+  },
+  {
+   "place": "American Samoa",
+   "from": "9:",
+   "until": "end-0.5",
+   "size": 105,
+   "gap": 0.24,
+   "spread": 0.8
+  }
+ ],
+ "counters": [
+  {
+   "says": "after Kiritimati",
+   "since": "midnight Kiritimati",
+   "at": "3:midnight",
+   "until": "8:american"
+  }
+ ],
+ "lines": [
+  {
+   "path": [
+    [
+     48,
+     -180
+    ],
+    [
+     5.5,
+     -180
+    ],
+    [
+     5,
+     -160
+    ],
+    [
+     4.5,
+     -150
+    ],
+    [
+     -10.5,
+     -150
+    ],
+    [
+     -11,
+     -156
+    ],
+    [
+     -13,
+     -171.1
+    ],
+    [
+     -15.2,
+     -171.1
+    ],
+    [
+     -15.6,
+     -172.5
+    ],
+    [
+     -45,
+     -172.5
+    ],
+    [
+     -51.5,
+     -180
+    ]
+   ],
+   "at": "8:one",
+   "until": "end+1",
+   "long": 0.7,
+   "color": "#8fd0ff",
+   "wide": 8
+  }
+ ],
+ "notes": [
+  {
+   "spot": [
+    -3,
+    -165
+   ],
+   "says": "DATE LINE",
+   "at": "8:one",
+   "until": "8:to",
+   "color": "#bfe3ff",
+   "shift": [
+    0,
+    0
+   ],
+   "big": 40
+  },
+  {
+   "spot": [
+    -13.83,
+    -171.1
+   ],
+   "says": "DATE LINE",
+   "at": "9:next",
+   "until": "end+1",
+   "color": "#bfe3ff",
+   "shift": [
+    0,
+    -38
+   ]
+  },
+  {
+   "spot": [
+    -14.27,
+    -171.1
+   ],
+   "says": "24 HOURS APART",
+   "at": "9:whole",
+   "until": "end+1",
+   "color": "#ffffff",
+   "big": 50,
+   "shift": [
+    20,
+    -52
+   ]
+  }
+ ],
+ "islands": [
+  {
+   "at": [
+    1.86,
+    -157.38
+   ],
+   "km": 90,
+   "is": "atoll",
+   "rise": 9,
+   "pools": [
+    1.9,
+    -157.33,
+    13
+   ],
+   "parts": [
+    {
+     "outline": [
+      [
+       1.975,
+       -157.488
+      ],
+      [
+       2.015,
+       -157.482
+      ],
+      [
+       2.045,
+       -157.44
+      ],
+      [
+       2.05,
+       -157.38
+      ],
+      [
+       2.03,
+       -157.32
+      ],
+      [
+       1.995,
+       -157.285
+      ],
+      [
+       1.95,
+       -157.283
+      ],
+      [
+       1.905,
+       -157.295
+      ],
+      [
+       1.865,
+       -157.275
+      ],
+      [
+       1.83,
+       -157.235
+      ],
+      [
+       1.8,
+       -157.19
+      ],
+      [
+       1.77,
+       -157.155
+      ],
+      [
+       1.735,
+       -157.15
+      ],
+      [
+       1.71,
+       -157.17
+      ],
+      [
+       1.715,
+       -157.22
+      ],
+      [
+       1.735,
+       -157.28
+      ],
+      [
+       1.755,
+       -157.34
+      ],
+      [
+       1.77,
+       -157.4
+      ],
+      [
+       1.8,
+       -157.455
+      ],
+      [
+       1.825,
+       -157.5
+      ],
+      [
+       1.838,
+       -157.545
+      ],
+      [
+       1.862,
+       -157.578
+      ],
+      [
+       1.895,
+       -157.568
+      ],
+      [
+       1.922,
+       -157.525
+      ],
+      [
+       1.94,
+       -157.5
+      ]
+     ],
+     "lagoon": [
+      [
+       1.965,
+       -157.53
+      ],
+      [
+       1.945,
+       -157.5
+      ],
+      [
+       1.915,
+       -157.485
+      ],
+      [
+       1.88,
+       -157.475
+      ],
+      [
+       1.85,
+       -157.43
+      ],
+      [
+       1.835,
+       -157.375
+      ],
+      [
+       1.85,
+       -157.335
+      ],
+      [
+       1.89,
+       -157.345
+      ],
+      [
+       1.925,
+       -157.35
+      ],
+      [
+       1.96,
+       -157.365
+      ],
+      [
+       1.985,
+       -157.4
+      ],
+      [
+       1.99,
+       -157.44
+      ],
+      [
+       1.972,
+       -157.47
+      ],
+      [
+       1.968,
+       -157.5
+      ]
+     ]
+    }
+   ],
+   "towns": [
+    [
+     1.985,
+     -157.475,
+     0.8
+    ],
+    [
+     2.015,
+     -157.465,
+     0.7
+    ],
+    [
+     1.995,
+     -157.36,
+     0.45
+    ],
+    [
+     1.862,
+     -157.555,
+     0.2
+    ]
+   ],
+   "roads": [
+    [
+     [
+      1.985,
+      -157.475
+     ],
+     [
+      2.03,
+      -157.44
+     ],
+     [
+      2.035,
+      -157.38
+     ],
+     [
+      2.0,
+      -157.31
+     ],
+     [
+      1.95,
+      -157.3
+     ]
+    ]
+   ]
+  },
+  {
+   "at": [
+    -13.95,
+    -171.68
+   ],
+   "km": 360,
+   "is": "volcano",
+   "rise": 5,
+   "parts": [
+    {
+     "outline": [
+      [
+       -13.455,
+       -172.37
+      ],
+      [
+       -13.485,
+       -172.25
+      ],
+      [
+       -13.56,
+       -172.18
+      ],
+      [
+       -13.66,
+       -172.17
+      ],
+      [
+       -13.76,
+       -172.2
+      ],
+      [
+       -13.8,
+       -172.29
+      ],
+      [
+       -13.815,
+       -172.42
+      ],
+      [
+       -13.8,
+       -172.52
+      ],
+      [
+       -13.72,
+       -172.62
+      ],
+      [
+       -13.63,
+       -172.72
+      ],
+      [
+       -13.54,
+       -172.8
+      ],
+      [
+       -13.49,
+       -172.75
+      ],
+      [
+       -13.5,
+       -172.64
+      ],
+      [
+       -13.46,
+       -172.52
+      ]
+     ],
+     "peaks": [
+      [
+       -13.62,
+       -172.48,
+       1858
+      ],
+      [
+       -13.6,
+       -172.62,
+       1300
+      ],
+      [
+       -13.64,
+       -172.33,
+       1300
+      ]
+     ]
+    },
+    {
+     "outline": [
+      [
+       -13.83,
+       -172.07
+      ],
+      [
+       -13.79,
+       -171.96
+      ],
+      [
+       -13.785,
+       -171.86
+      ],
+      [
+       -13.815,
+       -171.8
+      ],
+      [
+       -13.81,
+       -171.72
+      ],
+      [
+       -13.84,
+       -171.62
+      ],
+      [
+       -13.86,
+       -171.54
+      ],
+      [
+       -13.92,
+       -171.45
+      ],
+      [
+       -14.01,
+       -171.42
+      ],
+      [
+       -14.05,
+       -171.47
+      ],
+      [
+       -14.04,
+       -171.58
+      ],
+      [
+       -14.03,
+       -171.7
+      ],
+      [
+       -13.99,
+       -171.82
+      ],
+      [
+       -13.92,
+       -171.93
+      ],
+      [
+       -13.88,
+       -172.04
+      ]
+     ],
+     "peaks": [
+      [
+       -13.93,
+       -171.75,
+       1100
+      ],
+      [
+       -13.95,
+       -171.6,
+       1000
+      ],
+      [
+       -13.89,
+       -171.88,
+       700
+      ]
+     ]
+    },
+    {
+     "outline": [
+      [
+       -14.335,
+       -170.835
+      ],
+      [
+       -14.305,
+       -170.81
+      ],
+      [
+       -14.29,
+       -170.765
+      ],
+      [
+       -14.27,
+       -170.72
+      ],
+      [
+       -14.25,
+       -170.68
+      ],
+      [
+       -14.24,
+       -170.635
+      ],
+      [
+       -14.245,
+       -170.585
+      ],
+      [
+       -14.255,
+       -170.555
+      ],
+      [
+       -14.28,
+       -170.565
+      ],
+      [
+       -14.288,
+       -170.6
+      ],
+      [
+       -14.278,
+       -170.635
+      ],
+      [
+       -14.29,
+       -170.662
+      ],
+      [
+       -14.278,
+       -170.682
+      ],
+      [
+       -14.272,
+       -170.7
+      ],
+      [
+       -14.285,
+       -170.698
+      ],
+      [
+       -14.3,
+       -170.682
+      ],
+      [
+       -14.325,
+       -170.695
+      ],
+      [
+       -14.35,
+       -170.72
+      ],
+      [
+       -14.378,
+       -170.755
+      ],
+      [
+       -14.36,
+       -170.79
+      ],
+      [
+       -14.35,
+       -170.825
+      ]
+     ],
+     "peaks": [
+      [
+       -14.295,
+       -170.735,
+       653
+      ],
+      [
+       -14.27,
+       -170.65,
+       520
+      ],
+      [
+       -14.31,
+       -170.79,
+       450
+      ],
+      [
+       -14.262,
+       -170.6,
+       380
+      ]
+     ]
+    }
+   ],
+   "towns": [
+    [
+     -13.835,
+     -171.765,
+     0.9
+    ],
+    [
+     -13.73,
+     -172.2,
+     0.3
+    ],
+    [
+     -14.278,
+     -170.695,
+     0.5
+    ],
+    [
+     -14.335,
+     -170.725,
+     0.7
+    ],
+    [
+     -14.285,
+     -170.65,
+     0.2
+    ]
+   ],
+   "roads": [
+    [
+     [
+      -13.84,
+      -172.03
+     ],
+     [
+      -13.81,
+      -171.9
+     ],
+     [
+      -13.83,
+      -171.76
+     ],
+     [
+      -13.86,
+      -171.6
+     ],
+     [
+      -13.94,
+      -171.46
+     ]
+    ],
+    [
+     [
+      -13.49,
+      -172.38
+     ],
+     [
+      -13.52,
+      -172.24
+     ],
+     [
+      -13.64,
+      -172.19
+     ],
+     [
+      -13.75,
+      -172.22
+     ]
+    ],
+    [
+     [
+      -14.345,
+      -170.8
+     ],
+     [
+      -14.34,
+      -170.74
+     ],
+     [
+      -14.29,
+      -170.69
+     ],
+     [
+      -14.28,
+      -170.62
+     ]
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Kiritimati (Kiribati, UTC+14) is the first place on earth to reach the new year",
+   "sources": [
+    "https://www.nationalgeographic.com/culture/article/new-year-map-first-last-countries-international-date-line",
+    "https://en.wikipedia.org/wiki/Kiritimati",
+    "IANA time zone database, Pacific/Kiritimati"
+   ]
+  },
+  {
+   "claim": "At that moment it is 10:00 on 31 December in London (UTC+0 in winter)",
+   "sources": [
+    "https://gulfnews.com/world/where-will-you-be-when-time-rings-in-the-new-year-1.500009068",
+    "IANA time zone database, Europe/London"
+   ]
+  },
+  {
+   "claim": "New Zealand follows one hour later (summer time, UTC+13, from 27 September 2026 to 4 April 2027)",
+   "sources": [
+    "https://www.timeanddate.com/time/change/new-zealand/auckland?year=2026",
+    "https://savvytime.com/daylight-saving-time/new-zealand",
+    "IANA time zone database, Pacific/Auckland"
+   ]
+  },
+  {
+   "claim": "Japan UTC+9, New York UTC-5",
+   "sources": [
+    "https://gulfnews.com/world/where-will-you-be-when-time-rings-in-the-new-year-1.500009068",
+    "IANA time zone database, Asia/Tokyo and America/New_York"
+   ]
+  },
+  {
+   "claim": "India (UTC+5:30) follows eight and a half hours after Kiritimati",
+   "sources": [
+    "worked out: 14 - 5.5 = 8.5 hours",
+    "IANA time zone database, Asia/Kolkata"
+   ]
+  },
+  {
+   "claim": "American Samoa (UTC-11) is among the last inhabited places; Niue gets midnight in the same minute, so the film says 'one of the last towns'. Baker and Howland are later, but nobody lives there",
+   "sources": [
+    "https://www.nationalgeographic.com/culture/article/new-year-map-first-last-countries-international-date-line",
+    "https://www.lokmattimes.com/international/american-samoa-niue-island-become-last-inhabited-regions-to-enter-2026"
+   ]
+  },
+  {
+   "claim": "Samoa (UTC+13, no summer time since 2021) lies 64 km west of American Samoa (UTC-11): the same time of day, one date apart",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Samoa",
+    "https://en.wikipedia.org/wiki/Daylight_saving_time_in_Samoa",
+    "IANA time zone database, Pacific/Apia and Pacific/Pago_Pago"
+   ]
+  }
+ ],
+ "edge": [
+  [
+   "8:end",
+   1
+  ],
+  [
+   "9:samoa",
+   0
+  ]
+ ],
+ "moonNear": [
+  [
+   "8:",
+   [
+    -0.55,
+    0.62,
+    -0.1
+   ]
+  ],
+  [
+   "9:samoa",
+   [
+    -0.8,
+    0.45,
+    0.32
+   ]
+  ]
+ ],
+ "light": [
+  [
+   "8:last",
+   1
+  ],
+  [
+   "8:get",
+   1.7
+  ],
+  [
+   "8:pago",
+   1
+  ],
+  [
+   "9:",
+   1
+  ],
+  [
+   "9:door",
+   1.35
+  ]
+ ],
+ "clouds": 0.55
+}

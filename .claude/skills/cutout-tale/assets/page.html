@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:'EB Garamond';src:url(../fonts/EBGaramond.ttf);font-weight:400 800}
+@font-face{font-family:'EB Garamond';font-style:italic;src:url(../fonts/EBGaramond-Italic.ttf);font-weight:400 800}
+@font-face{font-family:'DM Serif Display';src:url(../fonts/DMSerifDisplay.ttf)}
+body{margin:0;background:#111}
+</style>
+<body>
+<script src="paper.js"></script><script src="people.js"></script><script src="animals.js"></script><script src="places.js"></script><script src="puppet.js"></script><script src="film.js"></script>
+<script>Promise.all(['700 28px "EB Garamond"','italic 600 17px "EB Garamond"','60px "DM Serif Display"'].map(f=>document.fonts.load(f))).then(()=>{makeTextures();window.loaded=true})</script>

@@ -1,0 +1,18 @@
+{"about": "Mailmoth is made up. This film was written from one sentence: 'Mailmoth reads the support mail of a small shop, drafts answers from the shop's own help pages, and sends only what you approve.'",
+ "product": {"name": "Mailmoth", "color": "#0f7b55", "ink": "#101613"},
+ "buddy": {"shape": "ghost"},
+ "scenes": [
+  {"do": "meet", "say": "Say hi to", "cards": [
+    {"title": "Where is my order?"}, {"title": "Wrong size", "rows": ["Read the mail", "Find the rule", "Write the reply"], "done": 2}, {"icon": "mail", "look": "color"},
+    {"title": "Can I return this?"}, {"title": "Reply ready", "button": "Send"}, {"icon": "chat"}]},
+  {"do": "split", "say": "Reads every\nsupport mail", "notes": [{"title": "Mia, this morning", "text": "My lamp came without the bulb. Can you send one?"}, {"title": "Mailmoth", "text": "Found it in your help pages: missing parts are free."}]},
+  {"do": "swap", "old": "Less copy, paste.", "new": "More shop."},
+  {"do": "dot", "say": "in your own words"},
+  {"do": "chips", "chips": ["Where is it?", "✓ Answered", "Wrong size", "✓ Exchanged"], "icons": ["mail", "chat", "cart", "heart"]},
+  {"do": "type", "say": "Answers from your own help pages", "out": ["doc", "question", "cart", "clock", "back", "heart"]},
+  {"do": "phone", "say": "It asks when\nit's not sure", "status": "drafts waiting", "chat": [{"it": "Mia wants a new bulb. Send one for free?"}, {"me": "Yes, today"}, {"it": "✓ Packed and answered"}]},
+  {"do": "night", "say": ["You close shop.", "It keeps reading."], "clock": ["21:40", "7:15"], "label": "still sorting", "done": ["Returns sorted", "Replies drafted", "Refund flagged"], "icons": ["mail", "cart", "chat", "doc", "back", "heart", "question", "bell"]},
+  {"do": "relay", "say": "Morning, all set", "steps": [{"who": "Returns", "text": "Drafts are ready"}, {"who": "Orders", "text": "Everyone has an answer"}, {"who": "Refunds", "text": "One needs your yes"}], "ask": "Refund the blue lamp?", "button": "Refund it", "end": "Done before coffee."},
+  {"do": "call", "say": "Nothing goes out\nwithout you"},
+  {"do": "end", "say": "Support mail for small shops.", "url": "mailmoth.example"}
+ ]}

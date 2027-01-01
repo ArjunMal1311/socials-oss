@@ -1,0 +1,18 @@
+{"name": "2026-recap", "text": "2026", "shape": "9:16", "seconds": 8.2, "ending": 1.2,
+ "hero": {"id": "p3619", "still": true, "back": [0.357, 0.475], "zoom": [1.41, 1.56], "grade": "teal"},
+ "year": {"at": [0.5, 0.46], "width": 0.33},
+ "tiles": [
+  ["p0025", {"id": "v0274", "focus": 0.45}, {"id": "v1093", "from": 1.2, "focus": 0.35, "title": "Lisbon"}],
+  [{"id": "v0026", "from": 0.5}, {"id": "v0416", "from": 2.7, "focus": 0.6}, {"id": "v1044", "from": 1.5, "focus": 0.4}],
+  [{"id": "p0588", "focus": 0.4}, "v0649", {"id": "v1130", "from": 68.5}],
+  [{"id": "v0044", "from": 1.6}, "v0623", {"id": "v1081", "from": 0.6, "focus": 0.65}],
+  [{"id": "v0012", "focus": 0.4}, "v0607", {"id": "v1187", "focus": 0.6}],
+  [{"id": "v0156", "from": 5.8}, "v1007", {"id": "v1186", "from": 8.6, "focus": 0.6}],
+  [{"id": "v0168", "from": 3.0, "focus": 0.6}, {"id": "v0906", "from": 2.5, "focus": 0.6}, {"id": "v1348", "from": 3.4, "focus": 0.3}],
+  [{"id": "v0253", "from": 1.4, "focus": 0.7}, {"id": "v0932", "from": 1.0, "focus": 0.35}, {"id": "v1314", "from": 5.6, "focus": 0.4, "title": "New Year"}],
+  [{"id": "v0081", "from": 2.6, "focus": 0.6}, {"id": "v0702", "focus": 0.75}, {"id": "v1284", "from": 5.0, "focus": 0.6, "title": "Porto", "style": "serif"}],
+  [{"id": "v0248", "from": 2.8, "focus": 0.6}, {"id": "v0808", "from": 1.4, "focus": 0.86, "title": "Surfing", "style": "serif", "title_at": [0.5, 0.2]}, "p3843"],
+  [{"id": "v0224", "from": 8.0, "focus": 0.15}, {"id": "v0814", "from": 1.0, "focus": 0.75}, {"id": "v1359", "from": 2.2, "focus": 0.7}],
+  ["p0320", {"id": "v0572", "focus": 0.32}, {"id": "v1263", "from": 2.3, "focus": 0.75}],
+  [{"id": "v0052", "from": 0.2}, {"id": "v0840", "from": 1.5, "focus": 0.6}, "v1366"]
+ ]}

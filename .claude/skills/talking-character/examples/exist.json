@@ -1,0 +1,363 @@
+{
+ "title": "I don't exist",
+ "who": {
+  "maker": {},
+  "captain": {},
+  "fox": {}
+ },
+ "say": [
+  {
+   "who": "maker",
+   "say": "I don't exist.",
+   "mood": "dry",
+   "after": 1.15
+  },
+  {
+   "say": "No camera, no actor, and nobody recorded this voice.",
+   "mood": "calm"
+  },
+  {
+   "say": "Somebody typed these words, and their own computer made me say them.",
+   "mood": "warm"
+  },
+  {
+   "who": "captain",
+   "say": "Change one line, and I'm somebody else.",
+   "mood": "proud"
+  },
+  {
+   "who": "fox",
+   "say": "New face. New voice. Same script.",
+   "mood": "sly"
+  },
+  {
+   "who": "maker",
+   "say": "So write your lesson, your story, or your product.",
+   "mood": "warm"
+  },
+  {
+   "say": "I'll say it.",
+   "mood": "warm"
+  }
+ ],
+ "acts": [
+  {
+   "do": "pull",
+   "who": "maker",
+   "what": "nose",
+   "at": "1:end+0.22",
+   "until": "1:end+0.72"
+  },
+  {
+   "do": "hand",
+   "who": "maker",
+   "side": "left",
+   "at": "2:camera-0.25",
+   "until": "2:end",
+   "hold": null
+  },
+  {
+   "do": "hand",
+   "who": "maker",
+   "side": "right",
+   "at": "3:typed-0.35",
+   "until": "3:end-0.1",
+   "hold": "paper"
+  },
+  {
+   "do": "turn",
+   "who": "maker",
+   "at": "3:typed-0.35",
+   "until": "3:end-0.1",
+   "x": 0.27,
+   "roll": -0.05,
+   "yaw": -0.1
+  },
+  {
+   "do": "look",
+   "who": "maker",
+   "at": "3:typed",
+   "until": "3:words+0.35",
+   "to": [
+    -0.42,
+    -0.05
+   ]
+  },
+  {
+   "do": "hand",
+   "who": "captain",
+   "side": "right",
+   "at": "4:-0.1",
+   "until": "4:end",
+   "hold": "spyglass",
+   "move": [
+    0.05,
+    0.22,
+    0.1
+   ]
+  },
+  {
+   "do": "hand",
+   "who": "fox",
+   "side": "right",
+   "at": "5:-0.1",
+   "until": "5:end",
+   "hold": "cup",
+   "to": [
+    -1.1,
+    -0.86,
+    0.8
+   ],
+   "move": [
+    0.08,
+    0.1,
+    0.08
+   ]
+  },
+  {
+   "do": "face",
+   "who": "maker",
+   "at": 0.0,
+   "until": "1:exist+0.55",
+   "brow": 0.2,
+   "open": 0.05
+  },
+  {
+   "do": "wink",
+   "who": "maker",
+   "at": "7:end+0.05",
+   "side": "left"
+  },
+  {
+   "do": "turn",
+   "who": "maker",
+   "at": "7:",
+   "until": "end+1",
+   "roll": 0.07,
+   "pitch": -0.02
+  },
+  {
+   "do": "hand",
+   "who": "maker",
+   "side": "right",
+   "at": "6:so-0.05",
+   "until": "7:say-0.25",
+   "hold": "paper",
+   "size": 82,
+   "words": [
+    [
+     "6:lesson-0.05",
+     "your lesson"
+    ],
+    [
+     "6:story-0.05",
+     "your story"
+    ],
+    [
+     "6:product-0.05",
+     "your product"
+    ]
+   ]
+  },
+  {
+   "do": "hand",
+   "who": "maker",
+   "side": "left",
+   "at": "6:write-0.1",
+   "until": "6:product+0.35",
+   "hold": "pencil",
+   "to": [
+    1.16,
+    -1.62,
+    0.85
+   ]
+  },
+  {
+   "do": "turn",
+   "who": "maker",
+   "at": "6:so-0.05",
+   "until": "7:say-0.25",
+   "x": 0.3,
+   "roll": -0.04,
+   "yaw": -0.08
+  },
+  {
+   "do": "look",
+   "who": "maker",
+   "at": "6:write",
+   "until": "6:lesson+0.3",
+   "to": [
+    -0.42,
+    -0.08
+   ]
+  },
+  {
+   "do": "look",
+   "who": "captain",
+   "at": "4:line",
+   "until": "4:and",
+   "to": [
+    -0.35,
+    -0.22
+   ]
+  },
+  {
+   "do": "turn",
+   "who": "captain",
+   "at": "4:somebody-0.1",
+   "until": "4:end",
+   "roll": 0.08,
+   "pitch": -0.03
+  },
+  {
+   "do": "turn",
+   "who": "fox",
+   "at": "5:voice-0.1",
+   "until": "5:same-0.05",
+   "yaw": 0.22,
+   "roll": -0.08
+  },
+  {
+   "do": "wink",
+   "who": "fox",
+   "at": "5:script+0.05"
+  }
+ ],
+ "paper": [
+  "I don't exist.",
+  "No camera, no actor, and nobody recorded this voice.",
+  "Somebody typed these words ..."
+ ],
+ "camera": [
+  {
+   "at": 0,
+   "from": [
+    0.1,
+    0.02,
+    7.6
+   ],
+   "to": [
+    0,
+    -0.12,
+    0
+   ]
+  },
+  {
+   "at": "1:end+0.3",
+   "from": [
+    0.09,
+    0.0,
+    8.2
+   ],
+   "to": [
+    0,
+    -0.2,
+    0
+   ]
+  },
+  {
+   "at": "2:",
+   "from": [
+    0.05,
+    -0.05,
+    9.9
+   ],
+   "to": [
+    0,
+    -0.38,
+    0
+   ]
+  },
+  {
+   "at": "3:words",
+   "from": [
+    -0.1,
+    -0.05,
+    11.0
+   ],
+   "to": [
+    0,
+    -0.42,
+    0
+   ]
+  },
+  {
+   "at": "3:end",
+   "from": [
+    -0.1,
+    -0.05,
+    10.7
+   ],
+   "to": [
+    0,
+    -0.4,
+    0
+   ]
+  },
+  {
+   "at": "4:line",
+   "from": [
+    0.25,
+    -0.1,
+    10.6
+   ],
+   "to": [
+    0,
+    -0.34,
+    0
+   ]
+  },
+  {
+   "at": "5:face",
+   "from": [
+    -0.25,
+    0,
+    10.6
+   ],
+   "to": [
+    0,
+    -0.28,
+    0
+   ]
+  },
+  {
+   "at": "6:write",
+   "from": [
+    -0.05,
+    -0.05,
+    11.0
+   ],
+   "to": [
+    0,
+    -0.42,
+    0
+   ]
+  },
+  {
+   "at": "7:",
+   "from": [
+    -0.05,
+    -0.05,
+    10.6
+   ],
+   "to": [
+    0,
+    -0.4,
+    0
+   ]
+  },
+  {
+   "at": "end",
+   "from": [
+    -0.05,
+    -0.05,
+    8.3
+   ],
+   "to": [
+    0,
+    -0.26,
+    0
+   ]
+  }
+ ]
+}

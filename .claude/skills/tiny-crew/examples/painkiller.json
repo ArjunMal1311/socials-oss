@@ -1,0 +1,108 @@
+{
+  "title": "How a painkiller finds the pain",
+  "voice": {"name": "af_heart", "pause": 0.28, "tail": 1.2},
+  "say": [
+    "A painkiller has no idea where it hurts.",
+    "Your blood carries it everywhere, from your head to your toes.",
+    "But where you're hurt, cells are busy making alarm signals.",
+    "The pill plugs the tiny machines that make them.",
+    "Fewer machines, fewer alarms.",
+    "So the sore spot goes quiet, and it feels like the pill found it."
+  ],
+  "facts": [
+    {
+      "claim": "Ibuprofen blocks an enzyme, COX, so fewer prostaglandins are made after an injury, and pain goes down",
+      "source": "https://theconversation.com/weekly-dose-ibuprofen-just-because-its-freely-available-doesnt-make-it-safe-56346"
+    },
+    {
+      "claim": "It travels through the whole body in the blood and works where cells are damaged",
+      "source": "https://www.mentalfloss.com/science/medicine/how-do-painkillers-find-kill-pain"
+    }
+  ],
+  "world": {
+    "seed": 23,
+    "seats": {"across": 4, "rows": 5, "gap": 1.55, "low": 0.92, "size": 1.1},
+    "colors": {
+      "flesh": "#2d7f86",
+      "deep": "#0b2038",
+      "vein": "#123a6b",
+      "light": "#ff4f38",
+      "dim": "#36e0b8",
+      "cool": "#64b4ff",
+      "far": "#03141f",
+      "villi": "#46c0a4",
+      "nerve": "#2f8f8a",
+      "key": "#ffd9b0"
+    },
+    "planks": [[-1.5, 2.5, -0.7, 1.7]],
+    "strings": [[[-6, 5.0, 0.8], [6, 5.6, 1.2], 0.8, 6]]
+  },
+  "plugs": {"signal": {"shape": "spiky", "color": "#e0301e", "light": 1, "size": 0.85}, "painkiller": {"shape": "pill", "color": "#f0b429", "light": 0}},
+  "crew": [
+    {
+      "name": "ida",
+      "is": 1,
+      "look": {"hat": "#e8e2d2", "rib": "#c8402c", "kit": "#c8402c"},
+      "face": [[-9, 0], ["2:", 160], ["4:", 180], ["5:", 20]],
+      "path": [[-9, [-0.45, 1.3]], ["2:", [-0.45, 1.3]], ["3:", [-0.77, 0.9]], ["4:-0.2", [-0.77, -0.45]]],
+      "acts": [
+        [-9, "stand"],
+        [0.3, "point"],
+        ["2:", "lookup"],
+        ["2:head", "point"],
+        ["3:", "worry"],
+        ["4:-0.2", "carry"],
+        ["4:plugs-0.2", "push"],
+        ["5:", "cheer"],
+        ["6:quiet", "stand"],
+        ["6:feels", "yawn"]
+      ]
+    },
+    {
+      "name": "tom",
+      "is": 2,
+      "hair": 0.7,
+      "face": [[-9, -15], ["3:", 170], ["5:", -20]],
+      "path": [[-9, [0.6, 0.8]], ["3:", [0.6, 0.8]], ["3:making", [1.3, 0.5]]],
+      "acts": [
+        [-9, "stand"],
+        ["1:no", "yawn"],
+        ["3:hurt", "jolt"],
+        ["3:busy", "worry"],
+        ["5:", "cheer"],
+        ["6:sore", "doze"],
+        ["6:quiet", "sleep"],
+        ["6:pill", "drop"]
+      ]
+    },
+    {
+      "name": "leo",
+      "is": 3,
+      "hair": 0.7,
+      "face": 15,
+      "path": [[-9, [-1.5, -0.7, 2.5]]],
+      "acts": [[-9, "stand"], ["3:", "jolt"], ["3:cells", "buzz"], ["6:", "sleep"]]
+    }
+  ],
+  "acts": [
+    {"do": "dock", "at": -5, "kind": "signal", "seats": "all", "every": 0},
+    {"do": "pile", "kind": "painkiller", "place": [1.6, 2.0], "wide": 0.6, "rows": [[0, 26], ["2:", 26], ["2:end", 60], ["end", 62]]},
+    {"do": "undock", "at": "3:hurt", "seats": "all", "every": 0.16},
+    {"do": "dock", "at": "4:plugs+0.1", "kind": "painkiller", "seats": [1], "by": "ida", "long": 0.45},
+    {"do": "dock", "at": "4:tiny", "kind": "painkiller", "seats": "free", "from": "pile", "every": 0.09, "long": 0.9},
+    {"do": "label", "at": "3:alarm", "until": "3:end", "text": "alarm", "to": {"plug": "signal"}, "shift": [0, -180], "color": "#ff9a86"}
+  ],
+  "camera": [
+    {"at": 0, "from": [-0.25, 1.0, 3.9], "to": [-0.2, 0.95, 0.6], "fov": 40, "focus": "ida"},
+    {"at": "2:-0.03", "from": [-0.3, 1.1, 3.7], "to": [-0.25, 1.0, 0.5], "fov": 40, "focus": "ida"},
+    {"at": "2:", "cut": true, "from": [0.4, 1.5, 7.2], "to": [0.2, 1.7, 0], "fov": 45},
+    {"at": "3:-0.03", "from": [0.2, 1.8, 6.6], "to": [0.1, 1.9, 0], "fov": 45},
+    {"at": "3:", "cut": true, "from": [-0.9, 0.9, 3.6], "to": [0.1, 1.9, -1.2], "fov": 50},
+    {"at": "4:-0.03", "from": [-0.6, 1.2, 4.2], "to": [0.1, 2.0, -1.2], "fov": 50},
+    {"at": "4:", "cut": true, "from": [0.9, 1.15, 1.3], "to": [-0.72, 1.0, -0.9], "fov": 42, "focus": "ida"},
+    {"at": "5:-0.03", "from": [0.6, 1.1, 1.8], "to": [-0.4, 1.2, -0.9], "fov": 44, "focus": "ida"},
+    {"at": "5:", "cut": true, "from": [0.1, 1.3, 5.6], "to": [0.0, 1.6, 0], "fov": 45},
+    {"at": "end", "from": [0.0, 1.9, 7.2], "to": [0.0, 2.0, 0], "fov": 45}
+  ],
+  "captionAt": [[0, 0.8], ["3:-0.02", 0.8], ["3:", 0.74], ["4:-0.02", 0.74], ["4:", 0.8], ["5:-0.02", 0.8], ["5:", 0.88]]
+}

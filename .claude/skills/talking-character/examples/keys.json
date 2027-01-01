@@ -1,0 +1,27 @@
+{
+ "title": "The keys in the freezer",
+ "who": {
+  "nan": {
+   "is": "maker", "voice": "bf_emma", "speed": 1.0, "place": "cabin",
+   "skin": "#d8a488", "shade": "#a06a58", "blush": "#d06a5c", "lips": "#b05a58", "hair": "#cfc8c0", "browColor": "#a39a92", "iris": "#5c7a52",
+   "style": "bob", "glasses": "#8a3f52", "earring": false, "freckles": false, "flick": false,
+   "color": "#8f2f3f", "apron": null, "face": {"age": 1, "nose": 1.08, "jaw": 1.02, "cheeks": 1.08}
+  }
+ },
+ "say": [
+  {"say": "Last winter I lost my keys.", "mood": "sad"},
+  {"say": "Yesterday I found them in the freezer, inside a chicken.", "mood": "wide"},
+  {"say": "I live alone.", "mood": "stern", "before": 0.35}
+ ],
+ "acts": [
+  {"do": "hand", "side": "right", "at": 0, "until": "2:inside", "hold": "cup"},
+  {"do": "look", "at": "2:freezer", "until": "2:inside", "to": [0.4, 0.05]},
+  {"do": "shake", "at": "2:chicken+0.1"},
+  {"do": "turn", "at": "3:", "until": "end+1", "pitch": 0.06, "yaw": -0.08}
+ ],
+ "camera": [
+  {"at": 0, "from": [0.1, 0, 10.4], "to": [0, -0.36, 0]},
+  {"at": "2:end", "from": [-0.05, 0, 9.6], "to": [0, -0.3, 0]},
+  {"at": "end", "from": [-0.05, 0.05, 7.6], "to": [0, -0.1, 0]}
+ ]
+}

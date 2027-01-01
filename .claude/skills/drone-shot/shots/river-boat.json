@@ -1,0 +1,13 @@
+{
+  "about": "a small boat drifts towards the arch",
+  "place": "canyon",
+  "holder": "boat",
+  "path": [
+    [0, 205, 1, 1],
+    [12, 283, -1, 1]
+  ],
+  "look": [
+    [0, 0, 7],
+    [12, 0, 9]
+  ]
+}

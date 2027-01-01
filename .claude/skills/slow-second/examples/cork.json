@@ -1,0 +1,44 @@
+{
+  "title": "The first thousandth of a second after the cork",
+  "voice": { "name": "af_heart", "speed": 1.0, "start": 0.1, "pause": 0.2, "tail": 2.1 },
+  "say": [
+    "A champagne cork leaves the bottle like a rocket.",
+    "Behind it comes the gas, at more than twice the speed of sound.",
+    "For the first thousandth of a second, shock waves stand still in the jet.",
+    "The gas falls to almost minus ninety degrees, and freezes into fog.",
+    "Then it's over, before anybody at the table has blinked.",
+    "At real speed, all you get is this."
+  ],
+  "subject": { "is": "cork" },
+  "models": "cork.js",
+  "place": {
+    "look": "ice", "room": 29, "pan": 0, "bubbles": 0, "steam": 0.006, "mist": 420,
+    "drops": [{ "ms": 0.02, "long": 0.5, "at": [0, 0.1, 0], "n": 90, "speed": 4.2, "wide": 0.85, "big": 0.11, "spread": 0.7 }]
+  },
+  "clock": [[0, 0], ["1:end", 0.12], ["2:sound", 0.55], ["3:shock", 1.0], ["4:freezes", 1.6], ["5:end", 2.4], ["6:", 2.45], ["6:end", 0], ["6:end+0.4", 0]],
+  "real": [{ "at": "6:end+0.4", "from": 0, "to": 60, "until": "end+1" }],
+  "marks": [{ "ms": 1.0, "says": "shock waves", "word": "3:shock", "fact": "shock" }],
+  "dial": { "y": 0.165, "end": 2.6, "color": "#dcebff", "glow": "rgba(90,160,255,.6)", "mark": "#59b0ff" },
+  "camera": [
+    { "at": 0, "round": -30, "up": 6, "far": 15, "look": [0, 0.3, 0], "lens": 0.35 },
+    { "at": "2:", "round": -12, "up": 3, "far": 13.5, "look": [0, 0.5, 0], "lens": 0.32 },
+    { "at": "2:twice", "round": 2, "up": 0, "far": 13.5, "look": [0, 0.9, 0], "lens": 0.32 },
+    { "at": "3:first", "round": 9, "up": -3, "far": 14.2, "look": [0, 1.3, 0], "lens": 0.33 },
+    { "at": "3:shock", "round": 14, "up": -4, "far": 16.5, "look": [0, 1.9, 0], "lens": 0.35 },
+    { "at": "4:freezes", "round": 34, "up": 2, "far": 19, "look": [0, 2.5, 0], "lens": 0.4 },
+    { "at": "5:over", "round": 42, "up": 4, "far": 20, "look": [0, 2.8, 0], "lens": 0.43 },
+    { "at": "5:end", "round": 48, "up": 6, "far": 21, "look": [0, 3.0, 0], "lens": 0.45 },
+    { "at": "end", "round": 30, "up": 5, "far": 20, "look": [0, 2.4, 0], "lens": 0.45 }
+  ],
+  "notes": [{ "at": "4:almost", "until": "5:", "text": "-90 °C", "small": "in the jet", "to": [1.6, 1.4, 0], "shift": [160, -260] }],
+  "shakes": [{ "at": "2:gas", "by": 1.0, "fade": 2 }, { "at": "6:end+0.4", "by": 2 }],
+  "sounds": [{ "at": "2:gas", "is": "leap" }, { "at": "3:shock", "is": "burst", "long": 2.6 }, { "at": "6:", "is": "rewind", "long": 1.2 }, { "at": "6:end+0.4", "is": "pop" }],
+  "captionAt": 0.84,
+  "light": 0.8,
+  "facts": [
+    { "id": "rocket", "claim": "The gas leaves the neck like the plume of a rocket", "sources": ["https://www.decanter.com/wine-news/champagne-cork-popping-study-426794/", "https://www.sciencenews.org/article/co2-champagne-bottles-shock-waves-mach-disk"] },
+    { "id": "fast", "claim": "It comes out at more than twice the speed of sound", "sources": ["https://www.livescience.com/champagne-bottle-opening-creates-shockwaves.html", "https://www.sciencenews.org/article/co2-champagne-bottles-shock-waves-mach-disk"] },
+    { "id": "shock", "ms": 1.0, "claim": "Standing shock waves are there during the first millisecond, then the pressure is gone", "sources": ["https://pubmed.ncbi.nlm.nih.gov/31555725/", "https://www.sciencenews.org/article/co2-champagne-bottles-shock-waves-mach-disk"] },
+    { "id": "cold", "claim": "From a bottle at 20 degrees the jet falls to almost minus 90 degrees Celsius and freezes into fog", "sources": ["https://www.decanter.com/wine-news/champagne-cork-popping-study-426794/", "https://news.yahoo.com/bottle-champagne-basically-f-16-210600349.html"] }
+  ]
+}

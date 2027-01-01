@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>the cat</title>
+<!-- The shared clip as code. Open it in Chrome and it plays live. cat.js draws one frame, act.js says what the cat does. -->
+<style>
+  @font-face {
+    font-family: I;
+    src: url(../fonts/inter-700.woff2);
+  }
+  html,
+  body {
+    margin: 0;
+    background: #000;
+  }
+  canvas {
+    display: block;
+    height: 100vh;
+  }
+  #title {
+    display: none;
+  }
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="title"></div>
+<script>
+  window.onerror = (m) => {
+    document.getElementById('title').textContent = m;
+  };
+  window.kitReady = document.fonts.load('800 80px I');
+</script>
+<script src="cat.js"></script>
+<script src="act.js"></script>
+<script>
+  window.DUR = WALL; // the last moment: it is not sorry
+  const cam = { ro: [0, 50.8, 168], at: [-0.3, 17.9, 0], cover: 66 };
+  window.seek = (t, samples) => picture(act, t, samples, Math.round(t * 30), cam, 0);
+  if (!navigator.webdriver) {
+    const t0 = performance.now(),
+      play = () => {
+        seek(((performance.now() - t0) / 1000) % DUR, 1);
+        requestAnimationFrame(play);
+      };
+    play();
+  }
+</script>

@@ -1,0 +1,56 @@
+{
+  "title": "What happens to a freezer you bury",
+  "say": [
+    "Bury a freezer, and one day your lawn sinks.",
+    "You dig a pit, lower it in, and fill the soil back up.",
+    "Now all of that soil sits on the lid.",
+    "Rain makes it wet, and wet soil is heavier.",
+    "The water stays on the steel, and the steel rusts.",
+    {"say": "Until the lid gives way, and the lawn sinks with it.", "after": 0.5},
+    "It was built to keep the cold in, not to hold a garden up."
+  ],
+  "facts": [
+    {"claim": "Steel that is buried in a garden rusts through, gives way under the soil and the ground above it sinks (known from old steel tanks)", "source": "https://www.des.sc.gov/permits-regulations/septic-tanks/homeowner-resources/septic-tank-safety-warnings"},
+    {"claim": "Old steel tanks and rusting covers are the ones that collapse", "source": "https://dsps.wi.gov/Documents/Programs/POWTS/FAQSafety.pdf"}
+  ],
+  "voice": {"name": "am_michael", "speed": 0.98, "pause": 0.3, "tail": 0.9},
+  "ground": {"seed": 12, "stones": 380},
+  "garden": {
+    "house": {"wall": "#d9c3a5", "roof": "#8c4a36", "door": "#7a2f2a", "shutter": "#6d4b3a", "seed": 9},
+    "path": [[0.42, -4.55], [2.9, -0.6], 7]
+  },
+  "things": [
+    {"is": "freezer", "pocket": true, "wide": 1.5, "until": "5:rusts", "at": [["2:", [-1.75, 0, -1.7]], ["2:pit", [-0.9, 1.5, -1.0]], ["2:lower", [0, 1.1, -0.45]], ["2:fill", [0, -2.55, -0.45]]]},
+    {"is": "freezer", "pocket": true, "wide": 1.5, "rust": 0.93, "from": "5:rusts", "until": "6:gives", "at": [0, -2.55, -0.45]},
+    {"is": "freezer", "pocket": true, "wide": 1.5, "rust": 1, "crushed": 1, "from": "6:gives", "at": [0, -2.55, -0.45]},
+    {"is": "parts", "at": [-2.7, 0, -1.1], "turn": [0, 20, 8], "parts": [
+      {"shape": "rod", "size": [0.045, 1.15], "at": [0, 0.75, 0], "color": "#a9793f", "finish": "wood"},
+      {"shape": "rod", "size": [0.05, 0.24], "at": [0, 1.36, 0], "turn": [0, 0, 90], "color": "#23282b", "finish": "rubber"},
+      {"shape": "box", "size": [0.24, 0.34, 0.03], "at": [0, 0.1, 0], "color": "#8b9296", "finish": "metal"}
+    ]}
+  ],
+  "acts": [
+    {"do": "dig", "id": "pit", "x": 0, "wide": 2.5, "back": 1.5, "deep": [["2:dig", 0], ["2:lower", 2.55], ["2:fill", 2.55], ["2:end+0.2", 0]]},
+    {"do": "arrow", "at": "3:soil", "until": "3:end", "path": [[-0.45, -0.35], [-0.45, -1.45]], "color": "#ff7a1c", "every": 1.0},
+    {"do": "arrow", "at": "3:soil", "until": "3:end", "path": [[0.45, -0.35], [0.45, -1.45]], "color": "#ff7a1c", "every": 1.0},
+    {"do": "rain", "at": "4:rain", "until": "5:rusts"},
+    {"do": "wet", "place": [0, -0.9, 0], "r": [["4:rain", 0.2], ["5:", 2.4]], "by": [["4:rain", 0], ["4:wet", 1]]},
+    {"do": "arrow", "at": "4:wet", "until": "5:rusts", "path": [[-1.3, -0.3], [-1.2, -1.2], [-1.05, -2.3]], "every": 1.2},
+    {"do": "arrow", "at": "4:wet", "until": "5:rusts", "path": [[1.3, -0.3], [1.2, -1.2], [1.05, -2.3]], "every": 1.2},
+    {"do": "label", "at": "5:rusts-0.2", "until": "5:end", "text": "rust", "to": [0.4, -1.85, -0.1], "shift": [200, 170]},
+    {"do": "sag", "place": [0, -0.8], "r": 1.5, "by": [["6:gives", 0], ["6:sinks", 0.5]]},
+    {"do": "shake", "at": "6:gives", "shake": 0.5}
+  ],
+  "camera": [
+    {"at": 0, "from": [0.3, 3.6, 17.0], "to": [0, 0.05, 0]},
+    {"at": "2:", "from": [0.2, 2.2, 12.5], "to": [0, -0.6, 0]},
+    {"at": "2:fill", "from": [-0.4, 1.0, 9.5], "to": [0, -1.0, 0]},
+    {"at": "3:lid", "from": [0.2, 0.2, 7.2], "to": [0, -1.5, 0]},
+    {"at": "4:wet", "from": [0.5, 1.6, 10.8], "to": [0, -0.9, 0]},
+    {"at": "5:water", "from": [0.3, -0.6, 6.4], "to": [0, -1.8, 0]},
+    {"at": "6:gives", "from": [-0.2, 1.8, 8.6], "to": [0, -0.9, 0]},
+    {"at": "7:built", "from": [0, 3.4, 10.8], "to": [0, -0.7, -0.4]},
+    {"at": "7:hold", "from": [0.2, 3.6, 9.4], "to": [0, -0.9, -0.3]},
+    {"at": "end", "from": [0.4, 4.2, 13.2], "to": [0, -0.4, 0]}
+  ]
+}

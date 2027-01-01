@@ -1,0 +1,41 @@
+/* Flat, glowing vector shapes on deep purple: rounded shapes with a soft light, pill labels, and light that travels from one
+   step to the next. */
+KITS.glow = () => {
+  const FONT = 'Inter', C = { mint: '#5dffb0', pink: '#ff7fa0', yellow: '#ffd75e', white: '#f6f3ff', violet: '#9a6bff', ink: '#130c3a' };
+  const k = { C, FONT };
+  k.rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
+  const orb = {}; /* one soft light per colour, reused */
+  k.light = (c, x, y, r, color, a = 1) => { if (a <= 0 || r <= 0) return; const s = orb[color] ||= sprite(256, 256, q => { const g = q.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, k.rgba(color, 1)); g.addColorStop(.35, k.rgba(color, .38)); g.addColorStop(1, k.rgba(color, 0)); q.fillStyle = g; q.fillRect(0, 0, 256, 256); }); c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= a; c.drawImage(s, x - r, y - r, r * 2, r * 2); c.restore(); };
+
+  const back = sprite(W, H, c => { const g = c.createLinearGradient(0, 0, W * .3, H); g.addColorStop(0, '#2a1060'); g.addColorStop(.45, '#1c1258'); g.addColorStop(1, '#0d0a35'); c.fillStyle = g; c.fillRect(0, 0, W, H); });
+  const nebula = sprite(W, H, c => { for (const [x, y, r, col, a] of [[120, 420, 620, '#7a2bd0', .42], [980, 900, 700, '#2b3fd6', .4], [260, 1650, 600, '#c02b86', .2], [900, 160, 480, '#d23a8f', .22]]) k.light(c, x, y, r, col, a); });
+  const dust = (() => { const r = rng(9); return Array.from({ length: 70 }, () => [r() * W, r() * H, 1.5 + r() * 4.5, r() * 6.3, .3 + r() * .9]); })();
+  k.space = (c, t) => { c.drawImage(back, 0, 0); c.save(); c.globalAlpha = .85 + .15 * Math.sin(t * .9); c.drawImage(nebula, 0, 0); c.restore();
+    c.fillStyle = '#9db4ff'; for (const [x, y, q, a, v] of dust) { c.globalAlpha = .22 + .3 * (.5 + .5 * Math.sin(t * v * 2 + a)); c.beginPath(); c.arc(x + Math.sin(t * v * .5 + a) * 16, ((y - t * 14 * v) % H + H) % H, q, 0, 7); c.fill(); } c.globalAlpha = 1; };
+
+  /* a round body with slow, uneven edges; stretch it with o.sx, o.sy */
+  k.blob = (c, x, y, r, t, { seed = 1, wob = .035, sx = 1, sy = 1, n = 14 } = {}) => { const f = wave(seed), g = wave(seed + 5); closed(c, Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, q = r * (1 + wob * (f(i * 1.7 + t * .7) + .6 * g(i * .9 - t * .9))); return [x + Math.cos(a) * q * sx, y + Math.sin(a) * q * sy]; })); };
+  /* fill the current path flat, with light around it and a darker rim on the lower right */
+  k.flat = (c, x, y, r, { fill, rim, glow = fill, halo = 60, hi = true }) => { c.save(); c.shadowColor = glow; c.shadowBlur = halo; c.fillStyle = rim; c.fill(); c.shadowColor = 'transparent'; c.clip(); c.fillStyle = fill; c.beginPath(); c.arc(x - r * .1, y - r * .1, r * .985, 0, 7); c.fill(); if (hi) { c.fillStyle = 'rgba(255,255,255,.13)'; c.beginPath(); c.arc(x - r * .22, y - r * .24, r * .72, 0, 7); c.fill(); } c.restore(); };
+
+  /* a spiky ball (virus, pollen, star). grey 0..1 switches it off */
+  k.spiky = (c, x, y, r, t, { color = '#4dff9a', dark = '#17a862', spikes = 14, grey = 0, alpha = 1, rot = 0, halo = 46 } = {}) => { if (alpha <= 0) return; c.save(); c.globalAlpha *= alpha; k.light(c, x, y, r * 2.1, color, .5 * (1 - grey)); const mix = (h, q) => { const n = parseInt(h.slice(1), 16), v = [n >> 16, n >> 8 & 255, n & 255], g = 112; return `rgb(${v.map((z, i) => Math.round(lerp(z, g + (i == 2 ? 26 : 0), q))).join()})`; }; const A = mix(color, grey), B = mix(dark, grey);
+    c.translate(x, y); c.rotate(rot + t * .35 * (1 - grey)); c.strokeStyle = B; c.lineWidth = r * .1; c.lineCap = 'round'; for (let i = 0; i < spikes; i++) { const a = i / spikes * Math.PI * 2, q = r * (1.38 + .05 * Math.sin(t * 5 + i * 2) * (1 - grey)); c.beginPath(); c.moveTo(Math.cos(a) * r * .8, Math.sin(a) * r * .8); c.lineTo(Math.cos(a) * q, Math.sin(a) * q); c.stroke(); c.fillStyle = A; c.beginPath(); c.arc(Math.cos(a) * q, Math.sin(a) * q, r * .135, 0, 7); c.fill(); }
+    c.shadowColor = A; c.shadowBlur = halo * (1 - grey); c.fillStyle = B; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = A; c.beginPath(); c.arc(-r * .08, -r * .08, r * .84, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.45)'; c.beginPath(); c.arc(-r * .3, -r * .32, r * .24, 0, 7); c.fill(); c.restore(); };
+
+  /* light travelling from one step to the next: a = p at the head, trail behind it */
+  k.beam = (c, from, bend, to, p, color = C.yellow) => { if (p <= 0) return; const f = quad(from, bend, to), head = Math.min(1, p), out = clamp((1.5 - p) / .5); c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+    for (const [w, a] of [[26, .1], [13, .24], [5, .95]]) { c.lineWidth = w; const from0 = Math.max(0, head - .55), N = 26; for (let i = 0; i < N; i++) { const u = lerp(from0, head, i / N), v = lerp(from0, head, (i + 1.2) / N); c.strokeStyle = k.rgba(color, a * Math.pow(i / N, 1.5) * out); c.beginPath(); c.moveTo(...f(u)); c.lineTo(...f(Math.min(v, head))); c.stroke(); } }
+    c.setLineDash([2, 18]); c.lineWidth = 5; c.strokeStyle = k.rgba(color, .5 * out); trace(c, f, 0, head); c.stroke(); c.restore(); const [x, y] = f(head); if (p < 1) { k.light(c, x, y, 95, color, .95); k.light(c, x, y, 34, '#ffffff', 1); } };
+  /* rings and sparks where the light lands */
+  k.burst = (c, x, y, p, color = C.yellow, r = 170) => { if (p <= 0 || p >= 1) return; const q = EASE.out(p); k.light(c, x, y, r * 1.3, color, (1 - p) * .9); c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = k.rgba(color, 1 - p); c.lineWidth = 10 * (1 - p) + 1; c.beginPath(); c.arc(x, y, r * q, 0, 7); c.stroke(); for (let i = 0; i < 10; i++) { const a = i * .628 + .3, d = r * (.5 + .9 * q); c.fillStyle = k.rgba(color, 1 - p); c.beginPath(); c.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, 7 * (1 - p) + 1, 0, 7); c.fill(); } c.restore(); };
+  k.sparkle = (c, x, y, r, a = 1) => { if (a <= 0) return; k.light(c, x, y, r * 1.6, '#ffffff', .5 * a); c.save(); c.globalAlpha *= a; c.fillStyle = '#fff'; c.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .2 : r, an = i * Math.PI / 4; c.lineTo(x + Math.cos(an) * q, y + Math.sin(an) * q); } c.fill(); c.restore(); };
+
+  /* pill label popping up at x,y with a line to the thing it names. num adds a coloured step number */
+  k.pill = (c, text, x, y, p, { to, num, color = C.mint, size = 40 } = {}) => { if (p <= 0) return; const q = EASE.back(clamp(p)); c.save(); c.globalAlpha *= clamp(p * 2.5); if (to) { c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, y); c.lineTo(lerp(x, to[0], clamp(p)), lerp(y, to[1], clamp(p))); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.arc(lerp(x, to[0], clamp(p)), lerp(y, to[1], clamp(p)), 7, 0, 7); c.fill(); }
+    c.translate(x, y); c.scale(q, q); c.font = `800 ${size}px ${FONT}`; const h = size * 1.75, n = num ? h * .82 : 0, w = c.measureText(text).width + size * 1.3 + n; c.shadowColor = k.rgba(color, .6); c.shadowBlur = 26; c.fillStyle = '#150d40'; c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, h / 2); c.fill(); c.shadowColor = 'transparent'; c.strokeStyle = k.rgba(color, .75); c.lineWidth = 3; c.stroke(); c.textBaseline = 'middle'; if (num) { c.fillStyle = color; c.beginPath(); c.arc(-w / 2 + h / 2, 0, h * .36, 0, 7); c.fill(); c.fillStyle = C.ink; c.textAlign = 'center'; c.font = `900 ${size * .86}px ${FONT}`; c.fillText(num, -w / 2 + h / 2, 2); c.font = `800 ${size}px ${FONT}`; } c.fillStyle = '#fff'; c.textAlign = 'left'; c.fillText(text, -w / 2 + size * .65 + n, 2); c.restore(); };
+  /* headline: lines of [text, colour] pieces, centred */
+  k.title = (c, lines, y, p, size = 104) => { c.save(); c.textBaseline = 'alphabetic'; c.font = `900 ${size}px ${FONT}`; c.letterSpacing = `${-size * .025}px`; lines.forEach((ln, i) => { const q = EASE.out(clamp(p * 1.6 - i * .35)); let x = W / 2 - ln.reduce((a, [s]) => a + c.measureText(s).width, 0) / 2; c.globalAlpha = q; for (const [s, col] of ln) { c.shadowColor = col && col !== '#fff' ? k.rgba(col, .9) : 'rgba(10,4,40,.8)'; c.shadowBlur = 30; c.fillStyle = col || '#fff'; c.fillText(s, x, y + i * size * 1.1 + (1 - q) * 40); x += c.measureText(s).width; } }); c.restore(); };
+  k.finish = c => {};
+  return k;
+};

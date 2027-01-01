@@ -1,0 +1,114 @@
+{
+ "headline": "The United States has struck Cuba",
+ "say": [
+  "The United States | has struck Cuba. | The target: Havana's port.",
+  "Before dawn | on December 28, | American jets hit | a naval shipyard.",
+  "Washington says | it held attack drones. | Cuba calls that a lie, | and reports | one person hurt.",
+  "But why now?",
+  "The pressure had grown | for months: | sanctions, an oil blockade, | a US warship | off the coast.",
+  "Now Cuba has cut | diplomatic ties. | Trump warns: strike back, | and the next attack | will be stronger.",
+  "Ninety miles of water | lie between them. | Is this the end, | or the beginning?"
+ ],
+ "voice": {"name": "am_michael", "speed": 1.16, "start": 0.1, "pause": 0.13, "tail": 0.8, "sounds": {"28": "twenty-eighth"}},
+ "places": {"Havana": [23.14, -82.33], "Key West": [24.56, -81.78], "Washington": [38.9, -77.04]},
+ "islands": {"at": [23.2, -82.0], "km": 560},
+ "camera": [
+  {"at": 0, "look": [34.5, -92], "wide": 60, "tilt": 10, "turn": -4},
+  {"at": "struck-0.05", "look": [33, -91], "wide": 54, "tilt": 14, "turn": -2},
+  {"at": "1:cuba+0.35", "look": [23.4, -80.6], "wide": 21, "tilt": 20, "turn": 4},
+  {"at": "target+0.1", "look": [23.2, -81.2], "wide": 18.5, "tilt": 22, "turn": 5},
+  {"at": "1:havana's+0.05", "look": [23.0, -82.3], "wide": 5.4, "tilt": 30, "turn": -5},
+  {"at": "2:dawn", "look": [23.05, -82.3], "wide": 5.0, "tilt": 32, "turn": -6},
+  {"at": "2:american+0.1", "look": [24.0, -82.4], "wide": 9, "tilt": 26, "turn": 2},
+  {"at": "2:hit+0.3", "look": [22.85, -82.35], "wide": 4.2, "tilt": 34, "turn": 6},
+  {"at": "2:end", "look": [22.85, -82.35], "wide": 3.9, "tilt": 35, "turn": 7},
+  {"at": "washington+0.45", "look": [36.5, -92.5], "wide": 47, "tilt": 12, "turn": -2},
+  {"at": "3:end", "look": [36.2, -92.2], "wide": 43, "tilt": 15, "turn": 2},
+  {"at": "4:end", "look": [30, -86], "wide": 36, "tilt": 8, "turn": 0},
+  {"at": "grown+0.2", "look": [23, -80], "wide": 24, "tilt": 18, "turn": -4},
+  {"at": "blockade", "look": [22.4, -79.8], "wide": 22.5, "tilt": 22, "turn": -1},
+  {"at": "warship+0.2", "look": [21.9, -75.7], "wide": 6.4, "tilt": 32, "turn": 8},
+  {"at": "5:end", "look": [21.95, -75.8], "wide": 5.8, "tilt": 34, "turn": 9},
+  {"at": "6:cuba+0.45", "look": [28, -84], "wide": 38, "tilt": 12, "turn": -3},
+  {"at": "ties", "look": [28.2, -84], "wide": 36, "tilt": 14, "turn": -1},
+  {"at": "warns", "look": [35.5, -90], "wide": 44, "tilt": 12, "turn": 2},
+  {"at": "strike", "look": [34.5, -89], "wide": 41, "tilt": 15, "turn": 4},
+  {"at": "stronger", "look": [25, -82], "wide": 22, "tilt": 22, "turn": 6},
+  {"at": "water", "look": [22.85, -82.1], "wide": 4.8, "tilt": 26, "turn": -4},
+  {"at": "7:end-1.6", "look": [22.85, -82.1], "wide": 5.1000000000000005, "tilt": 24, "turn": -2},
+  {"at": "beginning", "look": [29.5, -85.5], "wide": 44, "tilt": 10, "turn": 3},
+  {"at": "end", "look": [29.8, -85.5], "wide": 52, "tilt": 8, "turn": 4}
+ ],
+ "flags": [
+  {"is": "united states", "at": 0},
+  {"is": "cuba", "at": "1:cuba-0.05"}
+ ],
+ "arrows": [
+  {"at": -0.35, "until": 1.7, "from": [38.5, -106], "to": [36.8, -92], "bow": 0.16, "size": 0.014, "long": 0.8},
+  {"at": -0.2, "until": 1.8, "from": [34.6, -104], "to": [33.2, -89], "bow": 0.12, "size": 0.014, "long": 0.8},
+  {"at": "target", "until": "2:dawn+0.4", "from": [26.2, -85.6], "to": [23.35, -82.5], "bow": 0.26, "size": 0.017, "long": 0.55},
+  {"at": "target+0.15", "until": "2:dawn+0.4", "from": [26.6, -83.2], "to": [23.35, -82.25], "bow": 0.1, "size": 0.017, "long": 0.55},
+  {"at": "next-0.2", "until": "7:miles", "from": [31.5, -84.5], "to": [23.6, -81.2], "bow": -0.24, "size": 0.03, "long": 0.5, "tone": "#ff3b12", "core": "#ffd0a0"}
+ ],
+ "movers": [
+  {"is": "jet", "at": 0, "until": 2.2, "from": [33.5, -91], "to": [26, -87.2], "size": 0.072, "start": 0.05},
+  {"is": "jet", "at": 0, "until": 2.2, "from": [33, -83.5], "to": [25.4, -79.0], "size": 0.072, "start": 0.12},
+  {"is": "jet", "at": 0, "until": 2.2, "from": [30.6, -87.4], "to": [25, -83.8], "size": 0.072, "start": 0.05},
+  {"is": "jet", "at": "american-0.1", "until": "naval", "from": [27.2, -86.4], "to": [24.3, -81.2], "size": 0.15},
+  {"is": "jet", "at": "american+0.05", "until": "naval", "from": [27.9, -85.2], "to": [24.9, -79.8], "size": 0.15},
+  {"is": "ship", "at": "oil-0.3", "until": "warship", "from": [17.6, -71.5], "to": [19.6, -77.4], "size": 0.026},
+  {"is": "warship", "at": "blockade+0.3", "until": "6:cuba", "from": [22.25, -74.3], "to": [21.7, -76.2], "size": 0.075, "start": 0.2}
+ ],
+ "smokes": [
+  {"spot": "Havana", "at": "1:havana's-0.1", "until": "2:american+0.3", "size": 0.52, "settled": "2:dawn"},
+  {"spot": "Havana", "at": "2:hit", "until": "washington+0.3", "size": 0.6, "seed": 4, "settled": "2:end"}
+ ],
+ "lines": [
+  {"at": "reports-0.05", "until": "4:", "path": [[24.4, -86.3], [25.0, -81], [23.6, -75.6], [20.6, -72.8], [18.6, -74.2], [19.0, -79], [20.6, -84.6], [22.6, -87], [24.4, -86.3], [25.0, -81.2]], "size": 0.012, "tone": "#ffd21f"},
+  {"at": "oil", "until": "5:us", "path": [[23.9, -86], [24.6, -82.5], [24, -78], [21.8, -73.4], [19.4, -73.4], [18.9, -77.5], [20.6, -82.5], [21.2, -85.6], [23.9, -86], [24.6, -82.6]], "size": 0.024, "tone": "#ff1f14"}
+ ],
+ "words": [
+  {"says": "DECEMBER 28", "style": "block", "at": "december-0.1", "until": "2:american+0.2", "spot": [24.75, -82.3], "size": 0.105, "turn": 3, "settled": "2:dawn"},
+  {"says": "SANCTIONS", "at": "sanctions-0.05", "until": "oil-0.05", "spot": [26.2, -80], "size": 0.112, "turn": 3},
+  {"says": "OIL BLOCKADE", "at": "oil-0.05", "until": "warship", "spot": [26.0, -80], "size": 0.092, "turn": -2, "tone": "#ff2a1c"},
+  {"says": "90 MILES", "at": "7:miles-0.15", "until": "7:end-1.3", "spot": [23.9, -82.1], "size": 0.15, "turn": 2},
+  {"says": "WHAT NEXT?", "at": "beginning-0.05", "spot": [51.5, -87], "size": 0.108, "turn": 3, "settled": "end"}
+ ],
+ "strips": [
+  {"says": "Washington: *attack drones* were kept in Havana's port", "color": "red", "at": "washington+0.3", "until": "4:", "spot": [36.4, -92.3], "shift": [0, 0.6], "size": 0.72, "turn": -1.5, "side": -1},
+  {"says": "Cuba calls the claim *“slanderous and false”*", "color": "black", "at": "3:cuba+0.05", "until": "4:", "spot": [36.4, -92.3], "shift": [0.01, 0.43], "size": 0.72, "turn": 1.2, "side": 1},
+  {"says": "Cuba: *one person hurt.* No outside proof of the drones yet", "color": "white", "at": "3:calls+0.35", "until": "4:", "spot": [36.4, -92.3], "shift": [-0.01, 0.245], "size": 0.72, "turn": -0.8, "side": -1},
+  {"says": "“A much more *powerful and severe* attack”", "color": "red", "at": "warns+0.15", "until": "next+0.15", "spot": [41, -91], "shift": [0, 0.1], "size": 0.76, "turn": -2, "side": 1}
+ ],
+ "flyers": [
+  {"says": "Cuba cuts *diplomatic ties* with the US", "color": "white", "at": "6:cuba+0.1", "until": "warns", "spot": [27, -84], "from": [-0.75, 0.42], "to": [0.62, 0.02], "size": 0.62, "turn": -26, "turned": 10}
+ ],
+ "calendars": [
+  {"at": "drones-0.25", "until": "4:", "spot": [36.4, -92.3], "shift": [0, -0.33], "size": 0.36, "turn": -3, "leaves": [{"top": "DECEMBER", "big": "27", "low": "SUNDAY", "goes": "drones+0.35"}, {"top": "DECEMBER", "big": "28", "low": "MONDAY"}]}
+ ],
+ "chips": [
+  {"says": "HAVANA", "at": "1:havana's", "until": "washington+0.2", "spot": "Havana", "shift": [0.17, -0.05]},
+  {"says": "CUBA", "at": "warship+0.1", "until": "6:cuba", "spot": [20.9, -76.4], "dot": false, "shift": [0, 0]},
+  {"says": "US WARSHIP", "at": "warship+0.2", "until": "6:cuba", "spot": [22.6, -75.4], "dot": false, "shift": [0, 0]},
+  {"says": "KEY WEST", "at": "ninety", "until": "7:end-1.2", "spot": "Key West", "shift": [0.02, 0.08]},
+  {"says": "HAVANA", "at": "ninety+0.1", "until": "7:end-1.2", "spot": "Havana", "shift": [0, -0.08]}
+ ],
+ "titles": [
+  {"says": "But why\nnow?", "at": "4:", "until": "5:pressure"}
+ ],
+ "facts": [
+  {"claim": "The United States struck a naval shipyard in the port of Havana on Monday 28 December 2026", "who": "both sides say so", "from": ["https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba", "https://www.pbs.org/newshour/world/what-we-know-about-the-u-s-military-strike-on-cuba", "https://www.nbcnews.com/world/latin-america/us-launches-military-strike-cuba-rcna616710", "https://www.cbsnews.com/news/cuba-us-military-strikes/"]},
+  {"claim": "It happened before dawn", "who": "US officials: about 07:00 UTC, still night in Havana", "from": ["https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba", "https://www.pbs.org/newshour/world/what-we-know-about-the-u-s-military-strike-on-cuba", "https://www.aljazeera.com/news/2026/12/28/us-launches-strike-on-cuba-what-we-know", "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/"]},
+  {"claim": "American jets did it: F-35, by the word of the US defense secretary", "who": "the US says", "from": ["https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba", "https://www.nbcnews.com/world/latin-america/us-launches-military-strike-cuba-rcna616710", "https://www.cbsnews.com/news/cuba-us-military-strikes/"]},
+  {"claim": "The place held attack drones", "who": "only the US claims it; Cuba denies it", "from": ["https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba", "https://www.pbs.org/newshour/world/what-we-know-about-the-u-s-military-strike-on-cuba", "https://www.cbsnews.com/news/cuba-us-military-strikes/"]},
+  {"claim": "Cuba calls the reason 'slanderous and false'", "who": "Cuba's president", "from": ["https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba", "https://www.nbcnews.com/world/latin-america/us-launches-military-strike-cuba-rcna616710", "https://www.pbs.org/newshour/world/what-we-know-about-the-u-s-military-strike-on-cuba"]},
+  {"claim": "One person was hurt", "who": "Cuba's president. The US says nobody was hurt. No deaths reported", "from": ["https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba", "https://www.pbs.org/newshour/world/what-we-know-about-the-u-s-military-strike-on-cuba", "https://www.nbcnews.com/world/latin-america/us-launches-military-strike-cuba-rcna616710", "https://www.cbsnews.com/news/cuba-us-military-strikes/", "https://www.aljazeera.com/news/2026/12/28/us-launches-strike-on-cuba-what-we-know"]},
+  {"claim": "No outside proof of the drones so far: a few pictures that newsrooms could not verify", "who": "reporters", "from": ["https://www.nbcnews.com/world/latin-america/us-launches-military-strike-cuba-rcna616710", "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html", "https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba", "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/", "https://www.nbcnews.com/world/latin-america/live-blog/live-updates-trump-cuba-attack-scrutiny-congress-world-havana-strikes-rcna616873"]},
+  {"claim": "Sanctions and an oil blockade came before the strike, for months", "who": "reporters", "from": ["https://www.nbcnews.com/world/latin-america/us-launches-military-strike-cuba-rcna616710", "https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba"]},
+  {"claim": "A US warship, the Hershel 'Woody' Williams, was seen off Cuba in the week before", "who": "reporters", "from": ["https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba", "https://www.cbsnews.com/news/cuba-us-military-strikes/"]},
+  {"claim": "Cuba has cut diplomatic ties with the United States", "who": "Cuba's foreign ministry", "from": ["https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba", "https://www.nbcnews.com/world/latin-america/us-launches-military-strike-cuba-rcna616710", "https://www.pbs.org/newshour/world/what-we-know-about-the-u-s-military-strike-on-cuba", "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/"]},
+  {"claim": "Trump warns of 'a much more powerful and severe attack' if Cuba makes a move against the US", "who": "his own post", "from": ["https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba", "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html", "https://www.aljazeera.com/news/2026/12/28/us-launches-strike-on-cuba-what-we-know", "https://abc7ny.com/live-updates/us-launches-strike-cuba-trump-says-targeted-cuban-drones-missiles-havana/20201529/"]},
+  {"claim": "Cuba lies about 90 miles from Florida", "who": "reporters", "from": ["https://www.pbs.org/newshour/world/what-we-know-about-the-u-s-military-strike-on-cuba", "https://www.cbsnews.com/news/cuba-us-military-strikes/"]}
+ ],
+ "checked": "2026-12-30"
+}

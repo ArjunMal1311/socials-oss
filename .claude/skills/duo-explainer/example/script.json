@@ -1,0 +1,18 @@
+{
+  "keyword": "DUO",
+  "background": "minecraft-parkour.mp4",
+  "a": "../characters/a.png",
+  "b": "../characters/b.png",
+  "lines": [
+    {"who": "A", "text": "Wait, how are these cartoon videos even made?", "card": "HOW IS THIS\nMADE?"},
+    {"who": "B", "text": "Three free tools. The background is real Minecraft parkour, free to use from Orbital.", "card": {"image": "cards/youtube-card.png"}},
+    {"who": "A", "text": "And the two of us?", "card": {"image": "cards/flux-card.png"}},
+    {"who": "B", "text": "Made with FLUX on Hugging Face, then cut out of the white background.", "card": {"image": "cards/flux-card.png"}},
+    {"who": "A", "text": "Okay, and these voices?", "card": {"image": "cards/kokoro-card.png"}},
+    {"who": "B", "text": "Kokoro. A free voice model that runs right on your laptop.", "card": {"image": "cards/kokoro-card.png"}},
+    {"who": "A", "text": "So who puts it all together?", "card": "ONE\nSCRIPT"},
+    {"who": "B", "text": "One script. A card for every point, and one word at a time.", "card": "ONE\nSCRIPT"},
+    {"who": "A", "text": "Can I get it?", "card": "COMMENT\n\"DUO\""},
+    {"who": "B", "text": "Comment duo, and I'll send you the skill.", "card": "COMMENT\n\"DUO\""}
+  ]
+}

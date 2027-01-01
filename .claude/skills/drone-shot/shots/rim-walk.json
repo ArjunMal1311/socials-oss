@@ -1,0 +1,16 @@
+{
+  "about": "somebody walks along the edge and looks down into the canyon",
+  "place": "canyon",
+  "holder": "hand",
+  "path": [
+    [0, 654, -98.2, 160],
+    [6, 657.5, -96, 160],
+    [12, 661, -94, 160]
+  ],
+  "look": [
+    [0, 30, -6],
+    [4, 48, -11],
+    [8, 40, -15],
+    [12, 22, -7]
+  ]
+}

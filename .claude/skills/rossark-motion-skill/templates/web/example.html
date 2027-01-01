@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- A small acted scene for a video (added by socials-oss): a robot drops in, lands, looks around and waves.
+     It shows the method of SKILL.md section 5: key poses through flow(), idle waves on top, follow-through by delay. -->
+<html lang="en"><head><meta charset="utf-8"><title>Motion example</title>
+<style>html,body{margin:0;background:#f3c969}canvas{display:block;width:1080px;height:1920px}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { track, flow, seg, wave } from './motion.js';
+const g = document.getElementById('c').getContext('2d'), FLOOR = 1430;
+const INK = '#23304a', BODY = '#f7f3ea', ACCENT = '#e4572e';
+const part = (x, y, deg, draw) => { g.save(); g.translate(x, y); g.rotate(deg * Math.PI / 180); draw(); g.restore(); };
+const box = (x, y, w, h, r, fill) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); g.lineWidth = 12; g.strokeStyle = INK; g.stroke(); };
+const LEAN = [[0, 0], [900, 0], [1500, -5], [2100, 4], [2900, 4], [3500, -3], [5200, -3], [6000, 0]];
+const LOOK = [[0, 0], [1300, 0], [1700, -1], [2300, -1], [2800, 1], [3300, 0], [6000, 0]];
+const ARM = [[0, 20], [450, 95], [720, 100], [1100, 14], [3000, 14], [3500, 62], [5000, 62], [5500, 14], [6000, 14]];
+const BEND = [[0, 0], [3000, 8], [3500, 108], [5000, 108], [5500, 8], [6000, 8]];
+const LID = [[0, 0], [1400, 0], [1510, 1], [1550, 1], [1740, 0, 'out'], [3300, 0], [3410, 1], [3450, 1], [3640, 0, 'out'], [6000, 0]];
+
+function arm(side, a, e) {                       // two segments sharing one round elbow
+  part(side * 158, -330, -side * a, () => {
+    g.lineCap = 'round'; g.lineWidth = 58; g.strokeStyle = INK;
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 128); g.stroke();
+    part(0, 128, -side * e, () => { g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 118); g.stroke();
+      g.beginPath(); g.arc(0, 142, 42, 0, 7); g.fillStyle = ACCENT; g.fill(); g.lineWidth = 12; g.stroke(); });
+  });
+}
+window.renderAt = (t) => {
+  const fall = Math.min(1, Math.max(0, (t - 100) / 520)), lift = 1500 * (1 - fall * fall);
+  const squash = flow(t, [[0, 1.08], [600, 1.08], [700, .82], [900, 1.05], [1100, 1], [6000, 1]]);
+  const idle = seg(t, 900, 1500), sy = squash * (1 + .012 * wave(t, 2600) * idle), sx = 1 / sy ** .6;
+  const lean = flow(t, LEAN) + 1.2 * wave(t, 4500) * idle;
+  const head = -.45 * (flow(t - 110, LEAN)) + 2 * wave(t, 4000, .3) * idle, look = flow(t, LOOK);
+  const waving = seg(t, 3450, 3650) * (1 - seg(t, 4900, 5100));
+  g.fillStyle = '#f3c969'; g.fillRect(0, 0, 1080, 1920); g.fillStyle = '#e8b04b'; g.fillRect(0, FLOOR - 40, 1080, 600);
+  const sh = Math.max(.15, 1 - lift / 1100); g.fillStyle = '#23304a55'; g.beginPath(); g.ellipse(540, FLOOR + 14, 250 * sh, 34 * sh, 0, 0, 7); g.fill();
+  g.save(); g.translate(540, FLOOR - lift); g.scale(sx * 1.25, sy * 1.25);
+  for (const s of [-1, 1]) box(s * 78 - 42, -200, 84, 198, 30, INK);
+  part(0, -100, lean, () => {
+    arm(-1, flow(t, ARM.map(([a, v]) => [a, a > 2000 ? 14 : v])) + 4 * wave(t, 3000) * idle, 10 + 5 * wave(t, 2250) * idle);
+    box(-160, -380, 320, 320, 64, BODY); box(-70, -270, 140, 96, 24, ACCENT);
+    part(0, -370, head, () => {
+      part(0, -330, flow(t - 90, LEAN) * -2 + 5 * wave(t, 1900) * idle, () => { g.lineWidth = 14; g.strokeStyle = INK; g.beginPath(); g.moveTo(0, 20); g.lineTo(0, -80); g.stroke(); g.beginPath(); g.arc(0, -100, 26, 0, 7); g.fillStyle = ACCENT; g.fill(); g.stroke(); });
+      box(-200, -330, 400, 320, 90, BODY); box(-156, -282, 312, 190, 60, INK);
+      for (const s of [-1, 1]) { const open = Math.max(.08, 1 - track(t, LID)); g.beginPath(); g.ellipse(s * 72 + look * 34, -188, 34, 44 * open, 0, 0, 7); g.fillStyle = '#9ff0dc'; g.fill(); }
+      g.beginPath(); g.arc(look * 26, -72, 34, .15 * Math.PI, .85 * Math.PI); g.lineWidth = 12; g.strokeStyle = INK; g.stroke();
+    });
+    arm(1, flow(t, ARM) + 4 * wave(t, 3000, .4) * idle, flow(t, BEND) + 14 * wave(t, 700) * waving);
+  });
+  g.restore();
+};
+if (!navigator.webdriver) { const t0 = performance.now(); (function go() { window.renderAt((performance.now() - t0) % 6000); requestAnimationFrame(go); })(); }
+</script></body></html>

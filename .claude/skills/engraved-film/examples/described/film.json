@@ -1,0 +1,13 @@
+{"product": {"name": "Keyring", "color": "#e8a317", "second": "#1d5f8a", "ink": "#14161b", "paper": "#f7f1e1"},
+ "scenes": [
+  {"do": "flip", "say": "Who has the spare key?", "pics": [{"thing": "key"}, {"thing": "vault"}, {"thing": "clock"}, {"thing": "letters"}]},
+  {"do": "world", "say": "Every key, in one place", "show": [
+    {"title": "Front door", "sub": "4 of 4 at home", "icon": "lock", "text": "Nobody is waiting outside."}, {"title": "Bike shed", "sub": "with Mia", "icon": "person", "text": "Back tonight."}, {"title": "Holiday flat", "sub": "in the post", "icon": "mail", "text": "On its way to the cleaner."}, {"title": "Studio B", "sub": "with nobody", "icon": "question", "text": "Last seen on the piano."}, {"title": "Letter box", "sub": "at home", "icon": "check", "text": "On the hook."}]},
+  {"do": "ring", "say": "for the whole house", "around": ["lock", "person", "mail", "bell", "calendar", "phone", "heart"]},
+  {"do": "burst", "pics": [{"thing": "vault"}, {"thing": "letters"}, {"thing": "key"}, {"thing": "clock"}]},
+  {"do": "ask", "say": "Who has the shed key?", "rows": [["Front door", "at home"], ["Studio B", "with nobody"], ["Holiday flat", "in the post"], ["Letter box", "at home"]], "tags": ["your keys", "no labels"]},
+  {"do": "tunnel"},
+  {"do": "count", "value": "1", "say": "answer", "chips": ["Mia", "Back tonight"], "cards": [{"title": "Studio B", "icon": "question", "sub": "with nobody"}, {"title": "Front door", "icon": "lock", "sub": "at home"}, {"title": "Bike shed", "icon": "person", "sub": "with Mia", "text": "She has it since Tuesday and brings it back tonight."}]},
+  {"do": "name", "say": "Lend it. Find it.", "strip": [{"thing": "key"}, {"thing": "vault"}, {"thing": "clock"}, {"thing": "letters"}]},
+  {"do": "end", "url": "Keyring", "say": "The house keys, sorted"}],
+ "facts": [{"claim": "4 of 4 keys, 1 answer", "source": "an invented product, to show a film made from one sentence"}]}

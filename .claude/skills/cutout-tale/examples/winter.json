@@ -1,0 +1,93 @@
+{
+ "say": [
+  "The mayor was cold, so he banned winter.",
+  {"say": "He signed the paper. He stamped it twice.", "after": 0.4},
+  "Then he gave away his coat.",
+  {"say": "Winter had not read the paper.", "after": 0.45},
+  "So the mayor went out to fine it.",
+  {"say": "In spring they found him, still holding out the bill.", "after": 0.4},
+  "Winter had paid in full."
+ ],
+ "voice": {"start": 0.15, "pause": 0.28, "tail": 1.2},
+ "captionAt": 0.752,
+ "music": {"tempo": 96, "alone": "6:-0.2", "last": "7:end+0.15"},
+ "people": {
+  "mayor": {"head": "egg", "nose": "bulb", "noseCol": "#b8483c", "tash": "walrus", "hairCol": "#8a8172", "hat": "bowler", "hatCol": "#3d3a3c", "skin": "#c9a08a", "blush": 0.8, "collar": "fur", "collarCol": "#8f8266", "coatCol": "#6a2f2a", "wide": 1.18},
+  "bare": {"head": "egg", "nose": "bulb", "noseCol": "#b8483c", "tash": "walrus", "hairCol": "#8a8172", "hat": "bowler", "hatCol": "#3d3a3c", "skin": "#c9a08a", "blush": 0.8, "collar": "shirt", "collarCol": "#e0d6ba", "bow": "#a8231f", "coatCol": "#b9ae92", "wide": 1.04, "belt": 0},
+  "frozen": {"head": "egg", "nose": "bulb", "noseCol": "#7f9aa6", "tash": "walrus", "hairCol": "#d5dcd8", "hat": "bowler", "hatCol": "#3d3a3c", "skin": "#93aab0", "collar": "shirt", "collarCol": "#dfe5e0", "bow": "#a8231f", "coatCol": "#8fa2a4", "wide": 1.04, "belt": 0},
+  "clerk": {"head": "tall", "nose": "beam", "noseCol": "#bd5f4a", "tash": "pencil", "skin": "#b9a58a", "collar": "shirt", "collarCol": "#cfc5a8", "tie": "#2b3a3a", "coatCol": "#4d5f59", "wide": 0.84, "stubble": 0.3, "hairCol": "#3a332c", "belt": 0, "mouth": true},
+  "warm": {"head": "tall", "nose": "beam", "noseCol": "#bd5f4a", "tash": "pencil", "skin": "#b9a58a", "collar": "fur", "collarCol": "#8f8266", "coatCol": "#6a2f2a", "wide": 0.98, "stubble": 0.3, "hairCol": "#3a332c", "mouth": true},
+  "aunt": {"head": "slab", "nose": "hook", "noseCol": "#c4584a", "hair": "none", "hat": "scarf", "hatCol": "#5b7a4a", "skin": "#d0a68a", "stubble": 0, "blush": 0.7, "mouth": true, "collar": "lapel", "collarCol": "#cfc3a2", "coatCol": "#7b6233", "belt": 0},
+  "crow": {"is": "crow"}
+ },
+ "scenes": [
+  {"at": 0, "air": "#7a837a", "camera": [[0, [0, -640, 1.4]], [0, [0, -660, 1.55], 2.6], ["2:-0.1", [20, -430, 2.0], 0.01], ["2:", [20, -440, 2.2], 1.8], ["2:stamped-0.1", [0, -560, 1.35], 0.01], ["2:stamped", [0, -570, 1.45], 1.6]], "home": [0, -560, 1.3], "res": 2.1,
+   "stage": [
+    {"part": "wall", "y": -100, "col": "#6f7a62", "low": "#46403a", "lowH": 330},
+    {"part": "floor", "y": 440, "h": 545, "col": "#4c443c"},
+    {"part": "window", "x": -270, "y": -640, "w": 300, "h": 500, "curtain": "#8a7a52"},
+    {"fx": "snow", "seed": 4, "count": 30, "size": 0.5, "clip": [-400, -1120, 260, 470]},
+    {"part": "frame", "x": 300, "y": -900, "w": 190, "h": 230, "rot": 0.04},
+    {"who": "crow", "x": -270, "y": -655, "size": 0.7, "face": 1, "keys": {"head": [[0, 0.1], ["1:banned", 0.35, 0.2], ["2:signed", -0.1, 0.2]]}},
+    {"who": "clerk", "x": 262, "y": 60, "size": 0.86, "face": -1, "keys": {"look": [[0, [0.7, 0.2]], ["2:signed", [0.8, 0.8], 0.1]], "lids": [[0, 2], ["1:banned", 0, 0.1], ["2:", 3, 0.1]], "mouth": [[0, 0], ["1:banned", 2, 0.05], ["2:", 0, 0.1]], "head": [[0, 0], ["1:banned", -0.1, 0.2], ["2:signed", 0.1, 0.2]]}, "acts": [["2:stamped+0.5", "nod", {"long": 0.8}]]},
+    {"who": "mayor", "x": 0, "y": 40, "pose": {"frontB": 1}, "keys": {"lids": [[0, 3], ["1:so", 0, 0.1], ["1:winter", 3, 0.2]], "look": [[0, [-0.8, -0.2]], ["1:so", [0.4, 0], 0.1], ["2:", [0.2, 0.9], 0.1]], "brow": [[0, 0.6], ["1:banned", -0.4, 0.1], ["2:", 0.2, 0.2]], "head": [[0, -0.05], ["1:banned", 0.06, 0.1], ["2:signed", 0.1, 0.2]], "armA": [[0, [0.7, -2.2, 0]], ["2:", [0.35, -1.2, 0], 0.2]], "armB": [[0, [-0.7, 2.2, 0]], ["1:banned", [-1.5, -0.9, 0], 0.15], ["2:", [-0.4, 1.2, 0], 0.2], ["2:signed", [-0.5, 0.9, 0], 0.1], ["2:signed+0.2", [-0.35, 1.3, 0], 0.15], ["2:the+0.1", [-0.5, 0.9, 0], 0.15], ["2:stamped-0.1", [-1.1, 2.1, 0], 0.15], ["2:stamped+0.1", [-0.4, 1.0, 0], 0.07], ["2:it", [-1.1, 2.1, 0], 0.15], ["2:twice+0.05", [-0.4, 1.0, 0], 0.07]], "handB": [[0, "open"], ["1:banned", "point", 0.01], ["2:", "fist", 0.01]]}, "acts": [[0, "shiver", {"long": 1.2}]]},
+    {"part": "desk", "x": 0, "y": 140, "w": 620, "h": 380},
+    {"part": "papers", "x": -170, "y": -245, "h": 90},
+    {"part": "papers", "x": 60, "y": -245, "h": 20, "seed": 9}
+   ]},
+  {"at": "3:-0.12", "air": "#7a837a", "camera": [["3:-0.12", [0, -560, 1.05]], ["3:-0.1", [0, -580, 1.2], 1.8]], "home": [0, -560, 1.05], "res": 1.7,
+   "stage": [
+    {"part": "wall", "y": -100, "col": "#6f7a62", "low": "#46403a", "lowH": 330},
+    {"part": "floor", "y": 440, "h": 545, "col": "#4c443c"},
+    {"part": "window", "x": 0, "y": -620, "w": 330, "h": 540, "curtain": "#8a7a52"},
+    {"who": "crow", "x": 0, "y": -635, "size": 0.7, "face": -1, "keys": {"head": [["3:", 0.1], ["3:away", 0.4, 0.2]]}},
+    {"part": "rug", "x": 0, "y": 130, "w": 900, "h": 180},
+    {"who": "warm", "x": 230, "y": 60, "face": -1, "pose": {"frontB": 1}, "keys": {"look": [["3:", [0.2, 0.9]], ["3:coat", [0.8, 0], 0.1]], "lids": [["3:", 0], ["3:coat", 3, 0.1]], "mouth": [["3:", 2], ["3:coat", 1, 0.1]], "armA": [["3:", [0.2, 0.1, 0]], ["3:gave", [0.7, -2.0, 0], 0.2]], "armB": [["3:", [-0.2, -0.1, 0]], ["3:gave", [-1.0, 1.9, 0], 0.2]]}, "acts": [["3:coat", "pat", {"long": 0.8}]]},
+    {"who": "bare", "x": -220, "y": 60, "pose": {"frontB": 1, "proud": 1}, "keys": {"look": [["3:", [0.8, 0]], ["3:away", [0.1, -0.4], 0.1]], "lids": [["3:", 2], ["3:away", 4, 0.1]], "armB": [["3:", [-1.5, -0.2, 0]], ["3:away", [-0.3, -0.1, 0], 0.3]], "head": [["3:", 0.04], ["3:away", -0.08, 0.3]]}, "acts": [["3:coat", "bow", {"long": 0.7}]]}
+   ]},
+  {"at": "4:-0.12", "air": "#83a4a2", "camera": [["4:-0.12", [0, -700, 1.02]], ["4:-0.1", [0, -660, 1.12], 1.0], ["4:read", [-20, -470, 2.1], 0.01], ["4:read+0.02", [-10, -480, 2.3], 1.4]], "home": [0, -600, 1.05], "res": 2.3,
+   "stage": [
+    {"part": "sky", "y": 420, "depth": 0.2, "seed": 8},
+    {"part": "house", "x": -330, "y": -230, "w": 400, "h": 820, "col": "#4f5a50", "lean": 0.06, "depth": 0.5, "haze": 0.3, "soft": 0.7, "seed": 5},
+    {"part": "house", "x": 350, "y": -240, "w": 340, "h": 620, "col": "#6a4034", "lean": -0.05, "depth": 0.5, "haze": 0.34, "soft": 0.7, "seed": 12},
+    {"fx": "smoke", "x": -260, "y": -1080, "depth": 0.5, "h": 340, "w": 80, "seed": 3},
+    {"part": "ground", "y": 460, "h": 720, "col": "#b9bcb0"},
+    {"part": "fence", "x": 0, "y": -190, "w": 1700, "h": 330, "haze": 0.08},
+    {"part": "page", "x": 0, "y": -330, "w": 210, "h": 260, "text": "NO", "rot": -0.05, "sway": 0.05},
+    {"who": "crow", "x": 60, "y": -606, "size": 0.85, "face": -1, "keys": {"head": [["4:", 0.1], ["4:not", 0.5, 0.2], ["4:paper", 0.1, 0.2]], "lids": [["4:", 0], ["4:paper+0.1", 3, 0.1]]}},
+    {"fx": "snow", "seed": 5, "count": 70, "size": 1.0},
+    {"fx": "snow", "seed": 15, "count": 22, "size": 2.2}
+   ]},
+  {"at": "5:-0.12", "air": "#83a4a2", "camera": [["5:-0.12", [-60, -560, 1.05]], ["5:-0.1", [60, -560, 1.15], 2.6]], "home": [0, -560, 1.05], "res": 1.6,
+   "stage": [
+    {"part": "sky", "y": 420, "depth": 0.2, "seed": 18},
+    {"part": "house", "x": -390, "y": -230, "w": 420, "h": 900, "col": "#5d3a31", "lean": 0.05, "depth": 0.5, "haze": 0.3, "soft": 0.7, "seed": 24},
+    {"part": "tree", "x": 330, "y": -230, "w": 300, "h": 860, "depth": 0.6, "haze": 0.2, "seed": 6},
+    {"part": "ground", "y": 460, "h": 720, "col": "#b9bcb0"},
+    {"part": "fence", "x": 0, "y": -205, "w": 1700, "h": 190, "depth": 0.8, "haze": 0.12},
+    {"who": "crow", "x": 330, "y": -385, "size": 0.75, "face": -1, "keys": {"head": [["5:", 0.1], ["5:went", 0.4, 0.2], ["5:fine", -0.1, 0.2]]}},
+    {"who": "bare", "y": 60, "keys": {"x": [["5:", -330]], "lids": [["5:", 1], ["5:fine", 0, 0.1]], "look": [["5:", [0.9, 0]], ["5:fine", [0.6, -0.8], 0.1]], "brow": [["5:", -0.4]], "lean": [["5:", 0.05]]}, "acts": [["5:", "walk", {"to": 60, "long": 1.5, "step": 130}], ["5:fine", "wave", {"long": 1.2}]]},
+    {"fx": "snow", "seed": 25, "count": 80, "size": 1.0},
+    {"fx": "snow", "seed": 16, "count": 26, "size": 2.4}
+   ]},
+  {"at": "6:-0.12", "air": "#a9b48c", "camera": [["6:-0.12", [0, -560, 1.02]], ["6:-0.1", [0, -580, 1.12], 1.6], ["6:still", [60, -640, 1.7], 0.01], ["6:still+0.02", [70, -650, 1.85], 1.5], ["7:-0.1", [0, -560, 1.15], 0.01], ["7:", [10, -640, 1.4], 2.6]], "home": [0, -560, 1.05], "res": 2.0,
+   "stage": [
+    {"part": "sky", "y": 420, "depth": 0.2, "seed": 28, "col": "#b7c2a0"},
+    {"part": "house", "x": -400, "y": -230, "w": 400, "h": 840, "col": "#5d3a31", "lean": 0.05, "depth": 0.5, "haze": 0.24, "soft": 0.7, "seed": 24},
+    {"part": "tree", "x": 380, "y": -230, "w": 300, "h": 860, "depth": 0.6, "haze": 0.15, "seed": 6},
+    {"part": "ground", "y": 460, "h": 720, "col": "#7f8a5c", "drifts": 3, "grass": 110},
+    {"part": "fence", "x": 0, "y": -205, "w": 1700, "h": 190, "depth": 0.8, "haze": 0.1},
+    {"who": "frozen", "x": -40, "y": 50, "pose": {"frontB": 1, "lids": 0, "look": [0.7, -0.4], "armB": [-1.55, 0, 0], "handB": "fist"}, "keys": {"head": [["6:", 0.02], ["7:", -0.02, 0.2], ["7:full", 0.05, 0.3]], "look": [["6:", [0.7, -0.4]], ["7:paid", [0.8, 0.5], 0.1]]}},
+    {"part": "page", "x": 226, "y": -420, "w": 180, "h": 220, "text": "BILL", "rot": 0.05, "sway": 0.06},
+    {"part": "page", "x": -110, "y": -345, "w": 190, "h": 170, "text": "PAID", "rot": -0.12, "sway": 0.03, "from": "7:paid"},
+    {"who": "crow", "size": 0.95, "face": -1, "flap": true, "keys": {"x": [["6:", 560], ["6:spring", -16, 1.0]], "y": [["6:", -1420], ["6:spring", -828, 1.0]], "flap": [["6:", 0.2], ["6:spring+1.0", null, 0.01]], "head": [["6:", 0.1], ["7:", 0.45, 0.2], ["7:full", 0, 0.2]], "open": [["6:", 0], ["7:full+0.35", 1, 0.06], ["7:full+0.65", 0, 0.06]]}},
+    {"who": "aunt", "x": -350, "y": 130, "size": 0.86, "keys": {"look": [["6:", [0.8, -0.2]], ["7:paid", [0.8, 0.3], 0.1]], "lids": [["6:", 1], ["7:paid", 3, 0.1]], "mouth": [["6:", 0], ["6:found", 2, 0.05], ["6:holding", 0, 0.1]], "head": [["6:", 0], ["6:holding", -0.08, 0.3]]}, "acts": [["7:paid", "nod", {"long": 0.8}]]},
+    {"who": "warm", "x": 455, "y": 130, "size": 0.86, "face": -1, "keys": {"look": [["6:", [0.8, -0.2]]], "lids": [["6:", 3], ["6:found", 0, 0.1], ["7:", 3, 0.2]], "head": [["6:", 0], ["6:found", -0.1, 0.2], ["7:full", 0.08, 0.3]]}, "acts": [["6:still", "nod", {"long": 0.9}]]}
+   ]}
+ ],
+ "sounds": [
+  [0, "caw", {"loud": 0.3, "side": -0.4}], ["2:signed", "rustle", {"loud": 0.5}], ["2:stamped+0.12", "stamp"], ["2:twice+0.08", "stamp"], ["3:gave", "rustle", {"loud": 0.9}],
+  ["4:read", "rustle", {"loud": 0.6}], ["5:+0.25", "step"], ["5:+0.55", "step"], ["5:+0.85", "step"], ["5:+1.15", "step"], ["6:", "flutter", {"loud": 0.7, "side": 0.3}], ["6:spring+1.0", "plop", {"loud": 0.6}],
+  ["7:paid", "stamp"], ["7:full+0.35", "caw", {"loud": 0.6, "times": 1}]
+ ]
+}

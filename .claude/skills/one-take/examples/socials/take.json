@@ -1,0 +1,14 @@
+{"product": {"name": "socials", "color": "#d9532c", "ink": "#17130f", "paper": "#f5f1ec"},
+ "steps": [
+  {"do": "name", "button": "What do I film?"},
+  {"do": "open", "shot": "screens/home", "look": [240, 638, 672, 434], "text": "What already works", "beats": 3, "wide": {"look": [236, 634, 966, 442]}, "tall": {"shot": "screens/phone", "look": [14, 478, 402, 304]}},
+  {"do": "click", "on": "Make the agent write a plan before it touches a single file @demo_agent_lab 5.9× usual views", "beats": 3, "push": 1.07},
+  {"do": "open", "shot": "screens/home", "look": [918, 655, 272, 322], "text": "And why", "beats": 3},
+  {"do": "click", "on": [940, 870, 226, 96], "beats": 2, "push": 1.06},
+  {"do": "open", "clip": "clips/paper-collage.mp4", "beats": 3},
+  {"do": "wall", "clips": ["clips/storybook.mp4", "clips/paper-collage.mp4", "clips/sims.mp4", "clips/vox.mp4", "clips/flat-glow.mp4", "clips/low-poly.mp4", "clips/minecraft.mp4", "clips/map-route.mp4"], "pick": "clips/minecraft.mp4", "text": "Your edit, in any look"},
+  {"do": "open", "beats": 2},
+  {"do": "page", "shot": "screens/home", "at": [814, 1397.8, 292, 519.1], "look": [150, 1330, 1140, 640], "beats": 3, "tall": {"shot": "screens/phone", "at": [99, 1495.1, 232, 412.4], "look": [0, 1165, 430, 764]}},
+  {"do": "click", "on": "Get it on GitHub", "to": [360, 120, 720, 420], "beats": 4, "tall": {"to": [0, 0, 430, 764]}},
+  {"do": "close"}
+ ]}

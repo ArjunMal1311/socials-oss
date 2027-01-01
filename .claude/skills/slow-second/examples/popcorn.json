@@ -1,0 +1,70 @@
+{
+  "title": "The split second in which popcorn pops",
+  "voice": { "name": "af_heart", "speed": 1.0, "start": 0.1, "pause": 0.16, "tail": 2.1 },
+  "say": [
+    "The pop in popcorn isn't the shell breaking.",
+    "At a hundred and eighty degrees, trapped water pushes with almost ten times normal pressure.",
+    "The shell cracks. No sound yet.",
+    "A leg of starch hits the pan, and kicks.",
+    "The kernel somersaults, and foams into a flake.",
+    "Only now, a tenth of a second in, steam bursts out. That's the pop.",
+    { "say": "And all of it takes this long.", "before": 0.1 }
+  ],
+  "subject": { "is": "kernel", "with": { "seed": 5 }, "see": [["2:", 0], ["2:trapped", 1], ["2:end", 1], ["3:cracks", 0.25]] },
+  "place": {
+    "look": "oil", "room": 11, "steam": 0.014,
+    "others": [[-2.3, -2.2, 0.7], [1.9, -3.1, 2.2], [3.6, -1.2, 4.0], [-4.3, -4.4, 5.1], [0.3, -5.4, 1.1], [-3.4, 0.9, 3.0], [2.7, 1.9, 0.2], [4.9, -5.2, 2.9], [-6.2, -1.6, 1.9], [-1.4, 3.4, 5.6], [6.3, 0.6, 3.5]],
+    "drops": [
+      { "ms": -34, "long": 16, "at": [-0.1, 0, 0], "n": 34, "speed": 0.046, "wide": 0.42, "big": 0.05, "spread": 0.5 },
+      { "ms": -12, "long": 14, "at": [0.1, 0, 0], "n": 26, "speed": 0.05, "wide": 0.6, "big": 0.04, "spread": 0.45 },
+      { "ms": 7, "long": 4, "at": [-0.3, 0, 0.1], "n": 16, "speed": 0.05, "wide": 0.55, "big": 0.035, "spread": 0.2 },
+      { "ms": 19.5, "long": 3, "at": [-0.3, 0, 0.07], "n": 70, "speed": 0.075, "wide": 0.6, "big": 0.055, "spread": 0.22 },
+      { "ms": 44, "long": 30, "at": [0.2, 0, -0.3], "n": 50, "speed": 0.07, "wide": 0.5, "big": 0.045, "spread": 0.9 },
+      { "ms": 80, "long": 36, "at": [0, 0, -0.2], "n": 44, "speed": 0.066, "wide": 0.5, "big": 0.045, "spread": 1.0 },
+      { "ms": 106, "long": 12, "at": [0.15, 2.9, 0], "n": 60, "speed": 0.075, "wide": 0.95, "big": 0.03, "spread": 0.7 }
+    ]
+  },
+  "clock": [[-1.2, -0.4], ["2:", 1.8], ["2:pressure", 5.7], ["3:cracks", 6.9], ["4:hits+0.1", 13.8], ["4:kicks+0.1", 20.7], ["5:foams", 56], ["6:", 98], ["6:steam+0.1", 106], ["6:pop", 121], ["6:end+0.12", 123], ["7:it", 0], ["7:end+0.45", 0]],
+  "real": [{ "at": "7:end+0.45", "from": 0, "to": 156, "until": "end+1" }],
+  "marks": [
+    { "ms": 6.9, "says": "shell cracks", "word": "3:cracks", "fact": "crack" },
+    { "ms": 13.8, "says": "leg hits the pan", "until": 24, "word": "4:hits", "fact": "leg" },
+    { "ms": 106, "says": "POP", "word": "6:steam", "fact": "pop" }
+  ],
+  "dial": { "y": 0.165, "end": 125 },
+  "camera": [
+    { "at": -1.4, "round": -26, "up": 8, "far": 3.9, "look": [0.02, 0.12, 0], "follow": 1 },
+    { "at": "2:", "round": 8, "up": 13, "far": 3.4, "look": [0.02, 0.12, 0], "follow": 1 },
+    { "at": "2:pressure", "round": 30, "up": 8, "far": 2.9, "look": [0.0, 0.10, 0], "follow": 1 },
+    { "at": "3:end", "round": 36, "up": 4, "far": 3.9, "look": [0.0, -0.12, 0], "follow": 1 },
+    { "at": "4:kicks", "round": 18, "up": 3, "far": 5.0, "look": [-0.02, -0.04, 0], "follow": 0.8 },
+    { "at": "5:foams", "round": -22, "up": 1, "far": 8.0, "look": [0, 0.3, 0], "follow": 0.9 },
+    { "at": "6:", "round": -46, "up": 5, "far": 8.2, "look": [0, 0.35, 0], "follow": 0.95 },
+    { "at": "6:pop", "round": -12, "up": 2, "far": 8.4, "look": [0, 0.4, 0], "follow": 0.95 },
+    { "at": "7:it", "round": 10, "up": 9, "far": 7.8, "look": [0.05, 0.70, 0], "follow": 0.1 },
+    { "at": "7:end+0.45", "round": 13, "up": 8, "far": 9.0, "look": [0.05, 1.05, 0], "follow": 0.1 },
+    { "at": "end", "round": 30, "up": 9, "far": 7.7, "look": [0.24, 0.72, 0], "follow": 0.1 }
+  ],
+  "notes": [
+    { "at": "2:hundred", "until": "2:trapped+0.3", "text": "180 °C", "small": "inside the shell", "to": [0.25, 0.15, 0], "shift": [210, -330] },
+    { "at": "2:almost", "until": "3:", "text": "~10×", "small": "normal pressure", "to": [0.2, 0.1, 0.1], "shift": [230, -330] }
+  ],
+  "shakes": [{ "at": "3:cracks", "by": 0.8 }, { "at": "4:kicks+0.1", "by": 1.0 }, { "at": "6:steam+0.1", "by": 1.6, "fade": 2.5 }, { "at": "7:end+0.55", "by": 2.2, "fade": 6 }],
+  "sounds": [
+    { "at": "3:cracks", "is": "crack" }, { "at": "4:hits+0.1", "is": "thud" }, { "at": "4:kicks+0.1", "is": "leap" }, { "at": "6:steam+0.1", "is": "burst", "long": 2.4 },
+    { "at": "6:end+0.12", "is": "rewind", "long": 0.9 }, { "at": "7:end+0.55", "is": "pop" }, { "at": "7:end+0.62", "is": "land" }
+  ],
+  "captionAt": 0.82,
+  "light": [["1:", 0.72], ["7:end+0.45", 0.72], ["end", 0.62]],
+  "facts": [
+    { "id": "sound", "claim": "The pop is not the shell breaking: it is caused by water vapour being released", "sources": ["https://www.scientificamerican.com/article/popcorn-physics-101-how-a-kernel-pops/", "https://physicstoday.aip.org/news/high-speed-cameras-reveal-secrets-of-popcorns-pop", "https://www.iflscience.com/why-does-popcorn-pop-27216", "https://royalsociety.org/blog/2015/02/the-science-of-popcorn"] },
+    { "id": "heat", "claim": "Kernels pop at about 180 degrees Celsius, whatever their size or shape", "sources": ["https://physicstoday.aip.org/backscatter/popcorn-gymnastics", "https://www.abc.net.au/science/archive/articles/2015/02/11/4177927.htm"] },
+    { "id": "pressure", "claim": "The water sealed in the kernel reaches about 9 times normal pressure in one account, around 10 bar in another: almost ten times", "sources": ["https://edspace.american.edu/hartingslab/2018/06/19/sciencegeist-my-mojo-popped/", "https://www.abc.net.au/science/archive/articles/2015/02/11/4177927.htm"] },
+    { "id": "crack", "ms": 6.9, "claim": "The shell begins to fracture at 6.9 ms, filmed at 2,900 pictures a second; there is no sound at that moment", "sources": ["https://www.iflscience.com/why-does-popcorn-pop-27216", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489"] },
+    { "id": "leg", "ms": 13.8, "claim": "At 13.8 ms a leg of starch is pressed against the plate", "sources": ["https://www.iflscience.com/why-does-popcorn-pop-27216", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489"] },
+    { "id": "jump", "claim": "The pressed leg springs back and kicks the popcorn into the air, at most a fifteenth of a second after the tear. Only one page we could read gives the exact time, 20.7 ms, so that has no mark on the clock", "sources": ["https://www.iflscience.com/why-does-popcorn-pop-27216", "https://www.techtimes.com/articles/32244/20150212/researchers-reveal-the-secrets-behind-the-science-of-popping-corn.htm"] },
+    { "id": "turn", "claim": "It turns over like a gymnast, by about 490 to 500 degrees, and rises from a few millimetres to a few centimetres", "sources": ["https://www.iflscience.com/why-does-popcorn-pop-27216", "https://physicstoday.aip.org/backscatter/popcorn-gymnastics", "https://royalsociety.org/blog/2015/02/the-science-of-popcorn"] },
+    { "id": "foam", "claim": "The starch swells into a foamy flake and sets as it cools", "sources": ["https://www.scientificamerican.com/article/explore-the-pop-in-popcorn", "https://www.mentalfloss.com/science/physics/why-does-popcorn-pop"] },
+    { "id": "pop", "ms": 106, "claim": "A second fracture comes after about 100 ms, the sound starts 6 ms later and lasts about 50 ms, in bursts at 110, 115 and 121 ms; so it is over at about 156 ms, where the clock stops", "sources": ["https://www.iflscience.com/why-does-popcorn-pop-27216", "https://www.abc.net.au/science/archive/articles/2015/02/11/4177927.htm", "https://www.techtimes.com/articles/32244/20150212/researchers-reveal-the-secrets-behind-the-science-of-popping-corn.htm"] }
+  ]
+}

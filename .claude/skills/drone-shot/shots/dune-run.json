@@ -1,0 +1,16 @@
+{
+  "about": "low over the sand and over one crest after the other, towards the sun",
+  "place": "dunes",
+  "holder": "drone",
+  "above": "ground",
+  "path": [
+    [-1, -60, 6, 16],
+    [0, 0, 0, 13],
+    [2.5, 110, -22, 4],
+    [5, 220, 16, 4],
+    [7.5, 330, -18, 5],
+    [10, 430, 10, 5],
+    [12, 510, 0, 22],
+    [14, 580, -10, 48]
+  ]
+}

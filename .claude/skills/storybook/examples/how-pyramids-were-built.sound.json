@@ -1,0 +1,40 @@
+{
+ "effects": {
+  "water": {
+   "prompt": "water poured steadily from a clay jug onto sand",
+   "seconds": 3.5,
+   "gain": -13
+  },
+  "drag": {
+   "prompt": "heavy wooden sledge dragged slowly over sand, low scrape",
+   "seconds": 3.5,
+   "gain": -13
+  },
+  "strip": {
+   "prompt": "strip of paper torn quickly, short rip",
+   "seconds": 0.5,
+   "gain": -9
+  },
+  "whoosh": {
+   "prompt": "soft airy whoosh, short",
+   "seconds": 0.7,
+   "gain": -12
+  },
+  "stone": {
+   "prompt": "heavy stone block set down on stone, deep dull thud",
+   "seconds": 0.8,
+   "gain": -7
+  },
+  "shine": {
+   "prompt": "golden shimmer chime, warm, hopeful",
+   "seconds": 1.4,
+   "gain": -10
+  }
+ },
+ "music": {
+  "prompt": "minimal upbeat lo-fi electronic background loop, soft plucks and light percussion, curious mood, instrumental, no vocals",
+  "seconds": 22,
+  "influence": 0.4,
+  "gain": -17
+ }
+}
